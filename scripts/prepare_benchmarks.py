@@ -317,13 +317,44 @@ def make_questions(annotations):
       ('What other-party driver is named in the C-1025 accident statement?','DOC-C-1025-ACCIDENT',1,'other_party_driver','The statement explicitly says No third party involved; the Vehicle B signature is a dash.'),
       ('What settlement payment amount is stated in the C-1056 denial letter?','DOC-C-1056-DENIAL',1,'settlement_amount','The letter denies the claim and states no settlement payment amount.')]
     for q,doc,page,field,reason in negatives:add(q,[(doc,page,field)],absence=reason)
+    # Append to the existing set; original question IDs, records and partitions stay fixed.
+    extra_singles=[
+      ('On what date was C-1049 reported according to its FNOL?','DOC-C-1049-FNOL',1,'reported_date'),
+      ('Which adjuster is assigned to C-1049 in its FNOL?','DOC-C-1049-FNOL',1,'adjuster'),
+      ('What insured vehicle registration is recorded in the FNOL for C-1020?','DOC-C-1020-FNOL',1,'vehicle_registration'),
+      ('On what date was C-1020 reported according to its FNOL?','DOC-C-1020-FNOL',1,'reported_date'),
+      ('Who signs the settlement letter for C-1040 as claims adjuster?','DOC-C-1040-SETTLEMENT',1,'signing_adjuster'),
+      ('What accident date is printed in the C-1025 accident statement?','DOC-C-1025-ACCIDENT',1,'accident_date'),
+      ('What identity-card document number is printed on synthetic specimen PH-00044?','DOC-PH-00044-IDCARD',1,'document_number'),
+      ('What date of birth is printed on synthetic specimen PH-00009?','DOC-PH-00009-IDCARD',1,'birth_date'),
+      ('What bodily injury limit per accident appears on the MOT-0000105 declarations?','DOC-MOT-0000105-DEC',1,'limit:Bodily injury — per accident'),
+      ('What policy deductible appears on the HH-0000005 declarations?','DOC-HH-0000005-DEC',1,'deductible'),
+      ('What annual premium is stated in coverage schedule COM-0000079?','DOC-COM-0000079-SCHEDULE',1,'annual_premium'),
+      ('What bodily injury limit per person is stated in coverage schedule MOT-0000087?','DOC-MOT-0000087-SCHEDULE',1,'limit:Bodily injury — per person')]
+    for question,doc,page,field in extra_singles:add(question,[(doc,page,field)])
+    extra_multis=[
+      ('Compare the loss dates recorded in the separate FNOLs for C-1049 and C-1020.',
+       [('DOC-C-1049-FNOL',1,'loss_date'),('DOC-C-1020-FNOL',1,'loss_date')],'explicit_comparison'),
+      ('Using C-1025\'s accident statement and settlement letter, name the driver and the adjuster who signs the letter.',
+       [('DOC-C-1025-ACCIDENT',1,'driver'),('DOC-C-1025-SETTLEMENT',1,'signing_adjuster')],'explicit_claim_identifier'),
+      ('Give the policy numbers recorded separately for C-1020 in its FNOL and C-1056 in its denial letter; do not merge these claims.',
+       [('DOC-C-1020-FNOL',1,'policy_number'),('DOC-C-1056-DENIAL',1,'policy_number')],'explicit_comparison'),
+      ('Compare the Building limit in schedule COM-0000079 with the Property damage limit in schedule MOT-0000087.',
+       [('DOC-COM-0000079-SCHEDULE',1,'limit:Building'),('DOC-MOT-0000087-SCHEDULE',1,'limit:Property damage')],'explicit_comparison')]
+    for question,facts,join in extra_multis:add(question,facts,'multi_document',join)
+    add('What client name is filled in on FUNSD creative input form 86079776?',
+        [('funsd-86079776_9777',1,'client_name')],absence='The Client Name field is blank; the timestamp does not identify a client.')
+    add('What passport number is stated on synthetic identity-card specimen PH-00044?',
+        [('DOC-PH-00044-IDCARD',1,'passport_number')],absence='This is an identity-card specimen; it supplies an identity-card document number but no passport number.')
     return questions
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--freeze',action='store_true',help='Seal the validated references after source review')
+    parser.add_argument('--revision-reason',help='Explicit reason for a versioned, append-only QA extension of an existing frozen set')
     args=parser.parse_args()
+    if args.revision_reason and not args.freeze:parser.error('--revision-reason requires --freeze')
     schema_path=ROOT/'config/reference_schema.json'
     schema=json.loads(schema_path.read_text())
     protocol_path=ROOT/'data/selection/evaluation_protocol.json'
@@ -383,7 +414,7 @@ def main():
     questions=make_questions(annotations)
     by_id={r['benchmark_chunk_id']:r for r in annotations}
     for question in questions:validate_question(question,by_id)
-    if len(questions)!=50 or sum(q['kind']=='multi_document' for q in questions)!=10:
+    if len(questions)!=68 or sum(q['split']=='test' for q in questions)!=40:
         raise ValueError('Incomplete question set')
     for group in {r['group_id'] for r in annotations}:
         if len({r['split'] for r in annotations if r['group_id']==group})!=1:raise ValueError('Group leakage')
@@ -395,18 +426,41 @@ def main():
     hashes={name:text_sha(text) for name,text in payloads.items()}
     frozen_path=directory/'freeze.json'
     current_inputs={str(p.relative_to(ROOT)):digest(p) for p in inputs}
+    previous=None;revision=False;parent_sha=None
     if frozen_path.exists():
         previous=json.loads(frozen_path.read_text())
-        if previous['artifacts_sha256']!=hashes:raise ValueError('Refusing to overwrite a changed frozen reference set')
-        if previous['inputs_sha256']!=current_inputs:raise ValueError('Frozen benchmark construction inputs changed')
+        revision=previous['artifacts_sha256']!=hashes or previous['inputs_sha256']!=current_inputs
+        if revision:
+            if not args.revision_reason:raise ValueError('Frozen reference change requires an explicit versioned revision reason')
+            parent_sha=digest(frozen_path)
+            archive=directory/'versions'/f"v{previous.get('reference_version',1)}"
+            if not (archive/'freeze.json').exists() or digest(archive/'freeze.json')!=parent_sha:
+                raise ValueError('Preserve the prior frozen version and its construction inputs before revising')
+            for name,sha in previous['artifacts_sha256'].items():
+                if digest(directory/name)!=sha or digest(archive/name)!=sha:
+                    raise ValueError('Previous frozen artifact changed before revision: '+name)
+            for name,sha in previous['inputs_sha256'].items():
+                if digest(archive/'construction_inputs'/name)!=sha:raise ValueError('Historical construction snapshot mismatch')
+            for name in ['extraction_development.jsonl','extraction_test.jsonl','qa_development.jsonl']:
+                if hashes[name]!=previous['artifacts_sha256'][name]:raise ValueError('This revision may only append held-out questions')
+            old_questions=list(map(json.loads,(archive/'qa_test.jsonl').read_text().splitlines()))
+            new_questions={q['question_id']:q for q in questions if q['split']=='test'}
+            if any(new_questions.get(q['question_id'])!=q for q in old_questions):
+                raise ValueError('Existing held-out questions must remain unchanged')
     for name,text in payloads.items():(directory/name).write_text(text)
     frozen=dict(schema_version=1,purpose='Future extraction/retrieval evaluation, not ingestion or parser selection',
-        frozen_at_utc=json.loads(frozen_path.read_text())['frozen_at_utc'] if frozen_path.exists() else datetime.now(timezone.utc).isoformat(),
+        reference_version=(previous.get('reference_version',1)+int(revision)) if previous else 1,
+        frozen_at_utc=previous['frozen_at_utc'] if previous and not revision else datetime.now(timezone.utc).isoformat(),
         annotation_status='source_checked',independent_human_review=False,
         constructed_after_parser_test=True,parser_protocol_sha256=digest(protocol_path),
         artifacts_sha256=hashes,inputs_sha256=current_inputs,
         source_documents_sha256=source_hashes,reference_text_sha256=reference_hashes)
-    if args.freeze and not frozen_path.exists():frozen_path.write_text(json.dumps(frozen,indent=2)+'\n')
+    if revision:frozen.update(supersedes_freeze_sha256=parent_sha,revision_reason=args.revision_reason,
+        revision_scope='18 held-out questions appended; existing 50 questions, 65 extraction chunks and parser settings unchanged')
+    elif previous:
+        for key in ['supersedes_freeze_sha256','revision_reason','revision_scope']:
+            if key in previous:frozen[key]=previous[key]
+    if args.freeze and (not frozen_path.exists() or revision):frozen_path.write_text(json.dumps(frozen,indent=2)+'\n')
     report=dict(scope='Source-checked Phase 1 extraction and QA reference preparation',
         extraction_chunks=len(annotations),source_pages=len(annotations),
         by_split=dict(Counter(r['split'] for r in annotations)),by_dataset=dict(Counter(r['dataset'] for r in annotations)),
@@ -420,6 +474,7 @@ def main():
         source_groups=len({r['group_id'] for r in annotations}),independent_human_review=False,
         inter_rater_agreement=dict(status='not_measured',reason='No independent second annotation is available; no Cohen kappa is claimed.'),
         freeze_status='frozen' if frozen_path.exists() else 'draft',
+        reference_version=frozen['reference_version'],
         artifacts_sha256={str((directory/n).relative_to(ROOT)):digest(directory/n) for n in [*payloads,*(['freeze.json'] if frozen_path.exists() else [])]},
         inputs_sha256={str(p.relative_to(ROOT)):digest(p) for p in inputs},
         limitations=['References are source-checked with template-assisted span selection, not independent human gold.',

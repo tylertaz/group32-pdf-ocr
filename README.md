@@ -54,6 +54,23 @@ and select a pilot before writing the native parser.
 
 ## Aarav's parsing pilot
 
+For ordinary project parsing, use the learned-router entry point:
+
+```sh
+.venv/bin/python scripts/parse_project.py
+# Or pass a different frozen selection and an isolated output directory.
+.venv/bin/python scripts/parse_project.py --selection data/selection/reference_pool.json --output-root data/processed/project_reference_pool
+```
+
+The default output is `data/processed/project/auto/`. The command explicitly loads
+`config/page_router.json` at 300 dpi, English and baseline preprocessing, and
+fails if the model is missing. `scripts/check_project_entrypoint.py` verifies this
+path with real OCR on native, image-only and mixed PDFs. The legacy text-length
+heuristic can miss a scanned body when a digital header supplies enough native
+text; the standard project command uses the learned router.
+
+The baseline commands below reproduce the original pilot experiments.
+
 The frozen pilot is `data/selection/pilot.json`: nine related Strata policy/claim
 files, the six-page MassMutual proposal and five FUNSD training forms (20 pages).
 All pilot records are development data. The parser reads source documents only.
@@ -81,7 +98,7 @@ box. Tesseract line confidence is an OCR score, not a probability of factual tru
 Chunks are at most 800 tokens; short pages and final tails are kept. To re-chunk
 saved output without repeating OCR, run `scripts/chunk_pages.py --mode auto`.
 
-`auto` defaults to a text-length heuristic. Pass
+The legacy `scripts/parse_documents.py --mode auto` defaults to a text-length heuristic. Pass
 `--router-model config/page_router.json` to use the trained logistic regression router described
 below. OCR applies grayscale, contrast normalization and a
 median filter; the deskewing and threshold comparisons below evaluate additional
@@ -664,8 +681,9 @@ annotation of every free-text mention. Five ambiguous source pages remain
 excluded. The starter schema is `config/reference_schema.json`, and
 `docs/annotation_guide.md` defines scope, offsets, evidence and scoring rules.
 
-The 50 document-scoped questions include 30 single-page, 10 requiring distinct
-documents and 10 unanswerable cases. The development/test counts are 28/22.
+Reference version 2 contains **40 held-out test questions**, meeting the proposal's
+40-60 target, plus 28 development questions. Across the 68 questions there are 42
+single-page, 14 requiring distinct documents and 12 unanswerable cases.
 Answers contain source passages, and negative cases have null answers with
 explicit absence reasons. Clean/scan twins do not count as two reasoning hops.
 These references were prepared after the parser experiment for future extraction
@@ -682,12 +700,18 @@ silently repair parser evidence using reference answers.
 ```sh
 # Prepare ingestion inputs first when rebuilding the handoff from saved parses.
 .venv/bin/python scripts/build_handoff.py --inputs-only
-# Build and validate draft source annotations, then seal after source checking.
+# Build/check the current reference version; exact reruns preserve its freeze.
 .venv/bin/python scripts/prepare_benchmarks.py
 .venv/bin/python scripts/prepare_benchmarks.py --freeze
 ```
 
-Sealed references reject changes to their content or construction inputs.
+Sealed references reject unversioned changes to their content or construction inputs.
+The authorized version 2 extension appended 18 test questions, preserving the
+original 50 questions, 65 extraction chunks and all source partitions. Version 1
+and its exact construction inputs remain in `data/reference/benchmarks/versions/v1/`.
+The version 2 freeze records its parent hash and revision reason. A changed freeze
+requires `--freeze --revision-reason` and an archived prior version; this revision
+path only permits an append-only test-question extension.
 `reports/reference_benchmarks.json` records counts, hashes, scope and limitations.
 The reference schema is a starter evaluation schema; any mapping to the
 extraction owner's ontology must be documented separately.
@@ -722,6 +746,32 @@ reuses only matching cached predictions. Results are in
 `reports/scan_degradation.json`; original sources and the sealed parser protocol
 remain unchanged.
 
+### Statistical coverage of saved comparisons
+
+```sh
+.venv/bin/python scripts/statistical_comparisons.py
+.venv/bin/python scripts/check_project_entrypoint.py
+```
+
+`reports/statistical_comparisons.json` adds 5,000 source-group bootstrap resamples
+for CER/WER estimates and paired corpus differences. All saved methods are
+compared: 28 pairs on the 39-page development parser pool, 15 pairs on 16 scored
+development image pages, six pairs on the 26-page reserved test, and 45 pairs on
+the controlled-scan sample. Each pair has group-level Wilcoxon tests, with Holm
+correction separately within its comparison family and metric.
+
+Every method in a family uses the same reference pages and bootstrap draws.
+Intervals estimate corpus-weighted error rates; signed-rank tests use equally
+weighted group differences. Development analyses remain exploratory, and these
+post-hoc summaries do not change saved predictions or frozen model settings.
+Shared templates, small group counts and annotation uncertainty limit inference.
+The learned/heuristic reserved-test difference remains zero.
+
+`reports/project_entrypoint.json` records a separate real-OCR regression check of
+the standard command on three generated development PDF page types. It verifies
+that the mixed page's scanned identifiers survive extraction, not population
+accuracy on every mixed layout.
+
 ## Handoff and remaining scope
 
 The core Phase 1 implementation and sample evaluation are packaged in
@@ -746,6 +796,9 @@ files, answer keys, source attribution, schema, annotation guide and reports.
 `reports/final_handoff.json` records the archive checksum. Neither archive data nor
 reference answers are committed to Git. The prepared Phase 1 report section is
 `docs/phase1_report.md`.
+`docs/proposal_updates.md` supplies replacement wording for the dataset,
+reference-set, chunking and Phase 1 evaluation sections. The source proposal PDF
+remains the original document supplied by the team.
 
 The extraction teammate can consume these page-linked chunks while preserving
 `split` and `group_id`. Entity/relation extraction, ontology modeling, graph

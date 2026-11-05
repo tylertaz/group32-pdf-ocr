@@ -31,13 +31,22 @@ line-detected table grids. The scanned-page baseline uses Tesseract in English,
 filtering form the baseline preprocessing. Additional development experiments
 compare deskewing, Otsu and adaptive thresholding.
 
-The default router uses a text-length heuristic. A logistic regression alternative
+The standard project entry point, `scripts/parse_project.py`, uses the frozen
+logistic regression router. The original baseline command retains its text-length
+heuristic for historical reproduction. The logistic regression model
 uses log text count, log text density, image coverage and log image count. It is
 trained on 39 development pages from 14 related-record groups using five-fold
 grouped validation, fitting scaling and classification within each fold. Standalone
 images necessarily use OCR. The final fitted model, rendering configuration and
 test selection were frozen before reserved-test reference preparation and
 inference. Reference text is never an inference feature.
+
+A real-OCR regression check exercises the standard command on native, image-only
+and mixed PDFs. The mixed fixture has a digital header and a scanned body. The
+standard command retains the scanned claim/policy identifiers, while the legacy
+heuristic can select only the header. These generated development fixtures verify
+execution and guard against regression; they do not establish accuracy across all
+mixed page layouts. The existing model and sealed parser inputs remain unchanged.
 
 Docling, SmolDocling and PDF-Extract-Kit were compared on the development sample
 using a common page/block format. Their reports distinguish recognition,
@@ -50,6 +59,9 @@ All extraction paths preserve source document/page identity, top-left coordinate
 text blocks, applicable tables and exact character offsets. Chunks contain at most
 800 cl100k_base tokens. Short pages and final tails are retained rather than
 discarded or padded. The handoff has 33 native-extracted pages and 37 OCR pages.
+Sixty-five of the 70 chunks are shorter than 400 tokens because their source pages
+are short; the remaining five have 400-800 tokens. The proposal's chunking wording
+should reflect this explicit short-page/tail exception.
 
 ## Parsing results
 
@@ -80,6 +92,17 @@ A 5,000-sample bootstrap over related-record groups gives a routed CER interval 
 the paired comparison. These estimates do not incorporate annotation uncertainty
 or dependence between shared templates.
 
+Additional statistical summaries cover every saved comparison family: development
+parsers (28 pairs), image preprocessing (15 pairs), reserved-test parsers (six
+pairs) and controlled scans (45 pairs). Each family uses 5,000 bootstrap samples
+of whole related-record groups with identical draws for all methods. Both CER and
+WER have nominal 95% corpus intervals, paired delta intervals and group-level
+Wilcoxon tests with Holm correction within the family/metric. Corpus-weighted
+bootstrap intervals and equally weighted group tests estimate different
+summaries. These analyses are post-hoc; development results remain exploratory,
+and neither predictions nor model settings are changed. The learned/heuristic
+reserved-test difference remains zero, with adjusted p=1.
+
 ## Controlled scan robustness
 
 Eight development PDF pages from seven groups were rendered at 300 dpi. Fixed
@@ -109,8 +132,12 @@ The annotation guide and starter schema accompany 65 annotated reference chunks:
 39 development and 26 test. They contain 691 role-specific entity mentions and
 626 evidence-linked relationships. Annotation covers the declared field inventory,
 including coverage-row values, rather than every possible free-text concept.
-There are 50 document-scoped questions: 30 single-page, 10 requiring distinct
-documents and 10 unanswerable, divided into 28 development and 22 test questions.
+Reference version 2 has 68 document-scoped questions: 42 single-page, 14 requiring
+distinct documents and 12 unanswerable, divided into 28 development and **40 test
+questions**. The held-out count satisfies the proposal's 40-60 test-question
+target. Version 2 appends 18 test questions and preserves all original 50
+questions, extraction records and source partitions; the prior version and its
+construction inputs are archived with parent hashes.
 Answers include source passages; unanswerable cases have null answers and explicit
 absence reasons. These references were prepared for future extraction/retrieval
 evaluation after the parser experiment, not used to tune that experiment.

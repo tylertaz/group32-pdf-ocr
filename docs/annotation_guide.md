@@ -77,8 +77,11 @@ the option, and missing quantities are not zero.
 
 ## Questions and evidence
 
-The set contains 30 single-page questions, 10 questions requiring distinct source
-documents, and 10 unanswerable questions. Each question has an explicit page
+Reference version 2 contains 68 questions: 28 development and 40 held-out test.
+The 40 held-out questions satisfy the proposal's 40-60 test-question target;
+development examples are additional. Across both partitions there are 42
+single-page questions, 14 requiring distinct documents and 12 unanswerable cases.
+Each question has an explicit page
 context, split and source groups. Answer parts point to exact annotated source
 spans. Report single-page, multi-document, synthetic insurance, real insurance and
 non-insurance form results separately.
@@ -108,6 +111,12 @@ time and benchmark hashes. These extraction/QA references were prepared after th
 parser experiment and are intended for future extraction/retrieval evaluation.
 They were not used to select parser settings. Do not silently rewrite a frozen
 set after inspecting downstream predictions: record a version and change reason.
+
+Version 2 appends 18 source-checked held-out questions without changing the
+original 50 questions, the extraction annotations or source partitions. The prior
+freeze, reference files and exact construction inputs are retained under
+`versions/v1/`. Its reason and parent freeze hash appear in the new `freeze.json`.
+The extension does not alter the previously sealed parser evaluation.
 
 Template-assisted selectors are checked against already source-reviewed
 transcripts. Validation checks offsets, evidence, counts, source hashes and split

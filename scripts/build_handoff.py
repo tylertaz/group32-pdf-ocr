@@ -61,7 +61,11 @@ def main():
         return
     reference_report=json.loads((ROOT/'reports/reference_benchmarks.json').read_text())
     scan_report=json.loads((ROOT/'reports/scan_degradation.json').read_text())
+    statistics=json.loads((ROOT/'reports/statistical_comparisons.json').read_text())
+    project_check=json.loads((ROOT/'reports/project_entrypoint.json').read_text())
     if reference_report['freeze_status']!='frozen':raise ValueError('Benchmark references must be sealed before final handoff')
+    if reference_report['questions_by_split']['test']<40:raise ValueError('At least 40 held-out questions are required')
+    if not project_check['passed']:raise ValueError('Standard parsing command failed its real-PDF check')
     form_types={
         'funsd-0000971160':'suggestion_form','funsd-0000989556':'product_specification',
         'funsd-0000999294':'product_test_tables','funsd-0001118259':'substitution_table',
@@ -95,13 +99,18 @@ def main():
         page_count=len(pages),document_count=len({p['document_id'] for p in pages}),chunk_count=len(chunk_rows),
         by_dataset=dict(Counter(p['dataset'] for p in pages)),by_split=dict(Counter(p['split'] for p in pages)),
         by_extractor=dict(Counter(p['method'] for p in pages)),max_chunk_tokens=max(c['token_count'] for c in chunk_rows),
+        short_chunks=sum(c['short_chunk'] for c in chunk_rows),standard_parsing_command='scripts/parse_project.py',
         artifacts={str(p.relative_to(ROOT)):digest(p) for p in [directory/'pages.jsonl',directory/'chunks.jsonl']},
         inputs_sha256={str(p.relative_to(ROOT)):digest(p) for p in input_paths+[
             ROOT/'reports/reference_benchmarks.json',ROOT/'reports/scan_degradation.json',
-            ROOT/'docs/annotation_guide.md',ROOT/'docs/phase1_report.md',tag_path,Path(__file__)]},
+            ROOT/'reports/statistical_comparisons.json',ROOT/'reports/project_entrypoint.json',
+            ROOT/'docs/annotation_guide.md',ROOT/'docs/phase1_report.md',ROOT/'docs/proposal_updates.md',tag_path,Path(__file__)]},
         reference_benchmarks=dict(extraction_chunks=reference_report['extraction_chunks'],
             entity_mentions=reference_report['entity_mentions'],relations=reference_report['relations'],
-            questions=reference_report['questions'],question_kinds=reference_report['question_kinds']),
+            questions=reference_report['questions'],question_kinds=reference_report['question_kinds'],
+            questions_by_split=reference_report['questions_by_split'],reference_version=reference_report['reference_version']),
+        statistical_comparisons={name:dict(reference_pages=data['reference_pages'],source_groups=data['source_groups'],
+            pairs=len(data['paired_comparisons'])) for name,data in statistics['families'].items()},
         scan_robustness=dict(source_pages=scan_report['source_pages'],rendered_images=scan_report['rendered_images'],ocr_runs=scan_report['ocr_runs']),
         sample_tags=str(tag_path.relative_to(ROOT)),
         router_model_sha256=protocol['files_sha256']['config/page_router.json'],protocol_sha256=digest(protocol_path),
@@ -112,12 +121,15 @@ def main():
                    'Fixed reserved-test evaluation with text, currency, table-value and reading-order checks.',
                    'Page-linked text blocks, coordinates, source hashes and token-bounded chunks.',
                    'Source-reviewed sample layout/type/length tags, annotation guide and Phase 1 report section.',
-                   '65 source-checked extraction reference chunks and 50 evidence-linked QA questions, with frozen split labels.',
-                   'Controlled development-only scan-degradation experiment with 80 OCR runs.'],
+                   f"65 source-checked extraction reference chunks and {reference_report['questions']} evidence-linked QA questions, including 40 held-out questions.",
+                   'Controlled development-only scan-degradation experiment with 80 OCR runs.',
+                   'Grouped CER/WER confidence intervals and Holm-adjusted paired comparisons for every saved comparison family.',
+                   'Standard learned-router entry point with a real-OCR native, scanned and mixed PDF regression check.'],
         evaluation_reports=['reports/router_evaluation.json','reports/heldout_evaluation.json',
                             'reports/docling_comparison.json','reports/smoldocling_comparison.json',
                             'reports/pdf_extract_kit_comparison.json','reports/ocr_preprocessing.json',
-                            'reports/reference_benchmarks.json','reports/scan_degradation.json'],
+                            'reports/reference_benchmarks.json','reports/scan_degradation.json',
+                            'reports/statistical_comparisons.json','reports/project_entrypoint.json'],
         contract=dict(page_identity=['document_id','page','sha256'],
             coordinates='top-left; PDF points or source-image pixels, recorded per page',
             block_and_chunk_offsets='Exact character slices of the associated extracted page text',

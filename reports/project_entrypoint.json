@@ -1,0 +1,50 @@
+{
+  "scope": "Real-OCR regression check of the standard learned-router entry point",
+  "inputs": [
+    "native PDF",
+    "image-only PDF",
+    "mixed native-header and scanned-body PDF"
+  ],
+  "passed": true,
+  "pages": [
+    {
+      "page": 1,
+      "extractor": "pdfplumber",
+      "route": "logistic_regression",
+      "image_coverage": 0.0,
+      "probability_ocr": 0.27006420662224434,
+      "source_identifiers_present": true
+    },
+    {
+      "page": 2,
+      "extractor": "tesseract",
+      "route": "logistic_regression",
+      "image_coverage": 1.0,
+      "probability_ocr": 0.9785625576742603,
+      "source_identifiers_present": true
+    },
+    {
+      "page": 3,
+      "extractor": "tesseract",
+      "route": "logistic_regression",
+      "image_coverage": 0.9411764705882353,
+      "probability_ocr": 0.892195795233033,
+      "source_identifiers_present": true
+    }
+  ],
+  "inputs_sha256": {
+    "scripts/check_project_entrypoint.py": "4310f3d3b4f0ddc1cefb5410bdd891234b644e1ccd182c70c812facac744cac9",
+    "scripts/parse_project.py": "56761adcce4f6df0441e9223dd6dbff755e43e1c0fcaca2cdc3f70497199579b",
+    "scripts/parse_documents.py": "47f3da8054eacc59bba87f379381ecb81b94abd3371b3edba09c37aec4cd72c1",
+    "src/parsing.py": "db314ce740e9c981ffa07a5826ec661358177b191ddb4f41e31936bde8e4a93a",
+    "config/page_router.json": "69fd4ee25b5dfdfb826aa85de1a2fe4bc87b328cde3c2d0d3c90ead98351775a",
+    "data/processed/project_entrypoint_check/selection.json": "4fb003049957f284346296b1ce7fb74d9b9fcbf4dd8a0379d6d8c45341e7182d",
+    "data/processed/project_entrypoint_check/three-input-types.pdf": "f7a6655d8a012b08ebee9f2e8321bbf032083ff9b7ca3ba84d2a837eb00b9506",
+    "data/processed/project_entrypoint_check/parsed/auto/pages.jsonl": "92d0b74721f3b3f1d4ad3ebc7ffeceba9cc11c65fb250325a87d518dbd8ed0e5"
+  },
+  "limitations": [
+    "Generated development fixtures verify execution and regression behavior, not population accuracy.",
+    "The original baseline command and frozen test protocol remain unchanged.",
+    "This standard command explicitly enables the existing frozen learned router; it does not retrain or retune it."
+  ]
+}
