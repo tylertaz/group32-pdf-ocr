@@ -1,0 +1,85 @@
+{
+  "scope": "Source-checked Phase 1 extraction and QA reference preparation",
+  "extraction_chunks": 65,
+  "source_pages": 65,
+  "by_split": {
+    "development": 39,
+    "test": 26
+  },
+  "by_dataset": {
+    "strata": 49,
+    "massmutual": 6,
+    "funsd": 10
+  },
+  "entity_mentions": 691,
+  "relations": 626,
+  "entity_types": {
+    "Claim": 38,
+    "Insurer": 47,
+    "Policy": 49,
+    "TextValue": 144,
+    "Person": 91,
+    "Date": 106,
+    "Money": 100,
+    "Identifier": 52,
+    "Organization": 9,
+    "Coverage": 20,
+    "Document": 20,
+    "Product": 3,
+    "Vehicle": 9,
+    "Number": 3
+  },
+  "entities_absent_exactly_from_parser": 93,
+  "max_reference_chunk_tokens": 742,
+  "questions": 50,
+  "question_kinds": {
+    "single_page": 30,
+    "multi_document": 10,
+    "unanswerable": 10
+  },
+  "questions_by_split": {
+    "development": 28,
+    "test": 22
+  },
+  "questions_by_dataset": {
+    "strata": 36,
+    "massmutual": 7,
+    "funsd": 7
+  },
+  "source_groups": 30,
+  "independent_human_review": false,
+  "inter_rater_agreement": {
+    "status": "not_measured",
+    "reason": "No independent second annotation is available; no Cohen kappa is claimed."
+  },
+  "freeze_status": "frozen",
+  "artifacts_sha256": {
+    "data/reference/benchmarks/extraction_development.jsonl": "558ad115944bcdf8435e3054fb2750caf557a7f279fc8bf3de0351c575381db4",
+    "data/reference/benchmarks/qa_development.jsonl": "0d13be4bc6c3cae875b4c0cffbe98fe03ab2471996457d216a66c470056b95ce",
+    "data/reference/benchmarks/extraction_test.jsonl": "c1e22a117a1dc07e3114f0d2f429670e3839a3d3f72225a3f51866924fd2d123",
+    "data/reference/benchmarks/qa_test.jsonl": "2740562f9eea50a9f60300ce17da3f3493eb1710ee8ce2bac8bafdb4419d526d",
+    "data/reference/benchmarks/freeze.json": "2281798c086c76ecda2d23aefbeef8f7307061fd4edfb4afdde7c9dcbcb9743a"
+  },
+  "inputs_sha256": {
+    "config/reference_schema.json": "bba38bdada1420fca5b5b8b2e47b30ce4858c8f6e160159d853835bb755ea15e",
+    "scripts/prepare_benchmarks.py": "9fdb3028a8b016d9f8f8adfdd13127a063ed0ec0e840f76d1f1f6e7b4425907b",
+    "src/benchmark_reference.py": "8cb7a253d3d52cd2305a51051915c6349ae5e1a065e2c9075fa72bde96a1296d",
+    "docs/annotation_guide.md": "fccad3f0023725b1490e142b936bbec721d6129330fb32a00b417a46d86da140",
+    "data/processed/handoff/pages.jsonl": "754f8ddde12576c160e484237ffeaa0804801bbbd35faf8a381a3994739629f8",
+    "data/processed/handoff/chunks.jsonl": "9c3a892ca4b2256fde4b13df088fc6b5ece42256f88d2ba1906837e122f9d55a",
+    "data/reference/parsing/references.csv": "07cff12f4c8555a0f69f6015c5c31a15880a0f14dd5d52b48ff6cf7a2308f672",
+    "data/reference/test_parsing/references.csv": "4320981b11e67e1d7bb0198822e667b0ebeef7898b3119899367729861ff4de6"
+  },
+  "limitations": [
+    "References are source-checked with template-assisted span selection, not independent human gold.",
+    "Annotations cover the declared field inventory, not every free-text entity or possible ontology relation.",
+    "The field-oriented reference schema is a starter evaluation schema; the extraction owner must document any ontology mapping.",
+    "Synthetic insurance examples, real insurance proposal terms and non-insurance form controls are labeled separately.",
+    "Illustrated amounts, underwriting questions and synthetic specimens must not become actual customer facts.",
+    "References use corrected source text; exact visibility flags preserve upstream parser misses rather than inventing extracted evidence.",
+    "Questions are document-scoped, source-authored and do not establish open-domain retrieval performance.",
+    "These new extraction/QA annotations were constructed after parser evaluation and were not used to tune the frozen parser.",
+    "No entity/relation extractor, retrieval model, knowledge graph or web app is implemented or evaluated here.",
+    "No independent double annotation or inter-rater agreement is claimed."
+  ]
+}

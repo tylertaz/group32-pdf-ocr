@@ -23,8 +23,31 @@
   },
   "inputs_sha256": {
     "data/processed/router_fit/auto/pages.jsonl": "93b2c0c5b4c81b92efb0c35eba78ae22684a336355f06a51fb436a837d5f85fe",
-    "data/processed/heldout_router/auto/pages.jsonl": "50cb470458f1ada3cf63ce1356a2b31e627adf51204136892f40a1d4767a970b"
+    "data/processed/heldout_router/auto/pages.jsonl": "50cb470458f1ada3cf63ce1356a2b31e627adf51204136892f40a1d4767a970b",
+    "reports/reference_benchmarks.json": "b0f739b477238241c9cde258d4f0a453d0f2d21f554be30b70c975e5ee5025db",
+    "reports/scan_degradation.json": "36d56a92a0412814902aa72f1288f3fde98c78c62df113d8e104e1e54447690c",
+    "docs/annotation_guide.md": "fccad3f0023725b1490e142b936bbec721d6129330fb32a00b417a46d86da140",
+    "docs/phase1_report.md": "d055c288394c276c5e296a7d732d284b1d043c1af5ad72a7a09e3b2a5bb910fb",
+    "data/selection/handoff_tags.json": "8133afefb46a87da9d8f91d324f26d62ac67fc8a257b6ad66c1ffcbbd31c4b9e",
+    "scripts/build_handoff.py": "d143e64b0da0990b1933ccdbe2311533d14127f183b81875538157880db48076"
   },
+  "reference_benchmarks": {
+    "extraction_chunks": 65,
+    "entity_mentions": 691,
+    "relations": 626,
+    "questions": 50,
+    "question_kinds": {
+      "single_page": 30,
+      "multi_document": 10,
+      "unanswerable": 10
+    }
+  },
+  "scan_robustness": {
+    "source_pages": 8,
+    "rendered_images": 40,
+    "ocr_runs": 80
+  },
+  "sample_tags": "data/selection/handoff_tags.json",
   "router_model_sha256": "69fd4ee25b5dfdfb826aa85de1a2fe4bc87b328cde3c2d0d3c90ead98351775a",
   "protocol_sha256": "ea4a626b0ccf409d193d95207e6565071708b992d0f463ac4b64815e406f9929",
   "completed": [
@@ -33,7 +56,10 @@
     "Group-separated development/test assignment and source-checked reference preparation.",
     "Logistic regression router with grouped development cross-validation.",
     "Fixed reserved-test evaluation with text, currency, table-value and reading-order checks.",
-    "Page-linked text blocks, coordinates, source hashes and token-bounded chunks."
+    "Page-linked text blocks, coordinates, source hashes and token-bounded chunks.",
+    "Source-reviewed sample layout/type/length tags, annotation guide and Phase 1 report section.",
+    "65 source-checked extraction reference chunks and 50 evidence-linked QA questions, with frozen split labels.",
+    "Controlled development-only scan-degradation experiment with 80 OCR runs."
   ],
   "evaluation_reports": [
     "reports/router_evaluation.json",
@@ -41,7 +67,9 @@
     "reports/docling_comparison.json",
     "reports/smoldocling_comparison.json",
     "reports/pdf_extract_kit_comparison.json",
-    "reports/ocr_preprocessing.json"
+    "reports/ocr_preprocessing.json",
+    "reports/reference_benchmarks.json",
+    "reports/scan_degradation.json"
   ],
   "contract": {
     "page_identity": [
@@ -57,6 +85,7 @@
   "limitations": [
     "The packaged sample is 70 pages, not the entire 1,245-page parsing inventory.",
     "Source-checked references retain their provenance; no independent human annotation is claimed.",
+    "Reference annotations cover declared fields; no exhaustive free-text ontology annotation or inter-rater agreement is claimed.",
     "Four reserved-test forms remain excluded from scoring for unresolved source text; their predictions remain packaged.",
     "Modern-parser comparisons are development results; reserved-test evaluation covers native/OCR/heuristic/learned routing.",
     "PDF-Extract-Kit table recognition was unavailable on this hardware; only layout/OCR was benchmarked.",

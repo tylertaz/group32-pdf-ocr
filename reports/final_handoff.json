@@ -1,0 +1,27 @@
+{
+  "scope": "Completed Phase 1 selected-sample inputs and reference preparation",
+  "archive": "data/processed/handoff/group32-phase1-handoff.zip",
+  "archive_bytes": 4682039,
+  "archive_sha256": "31d9d0ab8519251fc9290bbc8bcfe3175ead0c8416b0bc255422790ef836a631",
+  "archive_members": 95,
+  "contents": {
+    "scope": "Completed Phase 1 selected-sample inputs and reference preparation",
+    "parsing_pages": 70,
+    "source_documents": 65,
+    "ingestion_chunks": 70,
+    "annotated_reference_chunks": 65,
+    "entity_mentions": 691,
+    "relationships": 626,
+    "questions": 50,
+    "ocr_robustness_runs": 80,
+    "reference_status": "source_checked",
+    "independent_human_review": false
+  },
+  "inputs_sha256": {
+    "scripts/package_handoff.py": "7a4d8d7b4e1262339206d27e5076230f1bb4fcd1d6fe048a2edb799a8bf82b09",
+    "data/processed/handoff/manifest.json": "e70277513bfe26236b679384a2154862f4bb2c3b1957a5c5f6cba22cacc727a4",
+    "data/reference/benchmarks/freeze.json": "2281798c086c76ecda2d23aefbeef8f7307061fd4edfb4afdde7c9dcbcb9743a"
+  },
+  "reference_freeze_sha256": "2281798c086c76ecda2d23aefbeef8f7307061fd4edfb4afdde7c9dcbcb9743a",
+  "ingestion_manifest_sha256": "e70277513bfe26236b679384a2154862f4bb2c3b1957a5c5f6cba22cacc727a4"
+}

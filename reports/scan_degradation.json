@@ -1,0 +1,986 @@
+{
+  "scope": "Fixed scan-degradation experiment on development pages only",
+  "generated_at_utc": "2026-11-05T20:18:23.825120+00:00",
+  "experiment_sha256": "6da6307b71680d914e67cc4ef804310e568c968a2a843687fe7df4aa2214d8fa",
+  "selection_sha256": "10e9ca11a4a10e37586b9680bb80b6b790f56fffb1b89d1d4b5f563ac0d3d52a",
+  "source_pages": 8,
+  "source_groups": 7,
+  "rendered_images": 40,
+  "ocr_runs": 80,
+  "conditions": [
+    "clean_300_dpi",
+    "skew_3_degrees",
+    "blur_low_contrast",
+    "low_resolution_jpeg",
+    "combined"
+  ],
+  "parameters": {
+    "render_dpi": 300,
+    "skew_degrees": 3,
+    "rotate_expand": true,
+    "contrast_factor": 0.55,
+    "blur_radius": 1.1,
+    "noise_standard_deviation": 3.5,
+    "downsample_scale": 0.5,
+    "jpeg_quality": 35,
+    "jpeg_subsampling": 0,
+    "restore_original_resolution": true,
+    "tesseract_psm": 3,
+    "language": "eng",
+    "variant_order": "seed32_shuffle",
+    "combined_order": [
+      "rotate",
+      "contrast_blur_noise",
+      "downsample_jpeg_upsample"
+    ]
+  },
+  "metrics": {
+    "clean_300_dpi": {
+      "baseline": {
+        "pages": 8,
+        "corpus_cer": 0.15881439295884028,
+        "corpus_wer": 0.17889087656529518,
+        "currency": {
+          "expected_occurrences": 22,
+          "predicted_occurrences": 22,
+          "matched_occurrences": 22,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "total_seconds": 5.580404333071783,
+        "by_dataset": {
+          "strata": {
+            "pages": 7,
+            "corpus_cer": 0.1457776379933952,
+            "corpus_wer": 0.17263843648208468
+          },
+          "massmutual": {
+            "pages": 1,
+            "corpus_cer": 0.2194586686174104,
+            "corpus_wer": 0.20812182741116753
+          }
+        },
+        "per_page": [
+          {
+            "document_id": "DOC-C-1000-FNOL",
+            "page": 1,
+            "group_id": "group-7087a991e4eb8963",
+            "cer": 0.09538784067085954,
+            "wer": 0.14925373134328357,
+            "image_sha256": "28b9ada86f4bd99fe329908081937bdc3fa1ebce69478c9a169594612685a783"
+          },
+          {
+            "document_id": "massmutual-proposal",
+            "page": 5,
+            "group_id": "group-c9186becff5ad6f4",
+            "cer": 0.2194586686174104,
+            "wer": 0.20812182741116753,
+            "image_sha256": "0d81a040fc4c2370f4d9402faabf5a247d0c2485993acfd065e928e5b6148de3"
+          },
+          {
+            "document_id": "DOC-C-1005-SETTLEMENT",
+            "page": 1,
+            "group_id": "group-2302dabb3adb0ac7",
+            "cer": 0.22510822510822512,
+            "wer": 0.2302158273381295,
+            "image_sha256": "42cfb8381a6809ec31a347cceeac195a1afa7d8aedf655c658d493645d223c0e"
+          },
+          {
+            "document_id": "DOC-C-1047-ESTIMATE",
+            "page": 1,
+            "group_id": "group-dc8899e3868ec4e5",
+            "cer": 0.2175226586102719,
+            "wer": 0.18085106382978725,
+            "image_sha256": "43871f34038a39903d2ddef61490eeec9552d4113bbf72c74a1ab4d121bf09f6"
+          },
+          {
+            "document_id": "DOC-C-1004-DENIAL",
+            "page": 1,
+            "group_id": "group-f8050cf6b1701cee",
+            "cer": 0.19030192131747484,
+            "wer": 0.19161676646706588,
+            "image_sha256": "d36d5fbd6fea9f59a54be5c29c32237aecf4d2d4515037bf11044d3bd932a597"
+          },
+          {
+            "document_id": "DOC-COM-0000012-DEC",
+            "page": 1,
+            "group_id": "group-dc8899e3868ec4e5",
+            "cer": 0.09481808158765159,
+            "wer": 0.1452991452991453,
+            "image_sha256": "e459b76b39ce6bfa6171c92866c56fe5e3280bcdb6ca274e142eec8ecd2a3dac"
+          },
+          {
+            "document_id": "DOC-C-1006-ACCIDENT",
+            "page": 1,
+            "group_id": "group-b65fcf4df5f1748a",
+            "cer": 0.11931818181818182,
+            "wer": 0.18115942028985507,
+            "image_sha256": "f9e400ad4d69e8b3bf98ff0f36a542b557a52e62399d7f4daffd74ed07ac930d"
+          },
+          {
+            "document_id": "DOC-C-1001-FNOL",
+            "page": 1,
+            "group_id": "group-3ae5ba91054ed924",
+            "cer": 0.09052183173588925,
+            "wer": 0.12121212121212122,
+            "image_sha256": "fc587b92d3ac358a49530f0758fce52a11193d0ead5a7f2a586dbf7958b85993"
+          }
+        ]
+      },
+      "deskew": {
+        "pages": 8,
+        "corpus_cer": 0.15881439295884028,
+        "corpus_wer": 0.17889087656529518,
+        "currency": {
+          "expected_occurrences": 22,
+          "predicted_occurrences": 22,
+          "matched_occurrences": 22,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "total_seconds": 5.836391916498542,
+        "by_dataset": {
+          "strata": {
+            "pages": 7,
+            "corpus_cer": 0.1457776379933952,
+            "corpus_wer": 0.17263843648208468
+          },
+          "massmutual": {
+            "pages": 1,
+            "corpus_cer": 0.2194586686174104,
+            "corpus_wer": 0.20812182741116753
+          }
+        },
+        "per_page": [
+          {
+            "document_id": "DOC-C-1047-ESTIMATE",
+            "page": 1,
+            "group_id": "group-dc8899e3868ec4e5",
+            "cer": 0.2175226586102719,
+            "wer": 0.18085106382978725,
+            "image_sha256": "43871f34038a39903d2ddef61490eeec9552d4113bbf72c74a1ab4d121bf09f6"
+          },
+          {
+            "document_id": "DOC-C-1004-DENIAL",
+            "page": 1,
+            "group_id": "group-f8050cf6b1701cee",
+            "cer": 0.19030192131747484,
+            "wer": 0.19161676646706588,
+            "image_sha256": "d36d5fbd6fea9f59a54be5c29c32237aecf4d2d4515037bf11044d3bd932a597"
+          },
+          {
+            "document_id": "DOC-C-1006-ACCIDENT",
+            "page": 1,
+            "group_id": "group-b65fcf4df5f1748a",
+            "cer": 0.11931818181818182,
+            "wer": 0.18115942028985507,
+            "image_sha256": "f9e400ad4d69e8b3bf98ff0f36a542b557a52e62399d7f4daffd74ed07ac930d"
+          },
+          {
+            "document_id": "DOC-COM-0000012-DEC",
+            "page": 1,
+            "group_id": "group-dc8899e3868ec4e5",
+            "cer": 0.09481808158765159,
+            "wer": 0.1452991452991453,
+            "image_sha256": "e459b76b39ce6bfa6171c92866c56fe5e3280bcdb6ca274e142eec8ecd2a3dac"
+          },
+          {
+            "document_id": "DOC-C-1000-FNOL",
+            "page": 1,
+            "group_id": "group-7087a991e4eb8963",
+            "cer": 0.09538784067085954,
+            "wer": 0.14925373134328357,
+            "image_sha256": "28b9ada86f4bd99fe329908081937bdc3fa1ebce69478c9a169594612685a783"
+          },
+          {
+            "document_id": "massmutual-proposal",
+            "page": 5,
+            "group_id": "group-c9186becff5ad6f4",
+            "cer": 0.2194586686174104,
+            "wer": 0.20812182741116753,
+            "image_sha256": "0d81a040fc4c2370f4d9402faabf5a247d0c2485993acfd065e928e5b6148de3"
+          },
+          {
+            "document_id": "DOC-C-1001-FNOL",
+            "page": 1,
+            "group_id": "group-3ae5ba91054ed924",
+            "cer": 0.09052183173588925,
+            "wer": 0.12121212121212122,
+            "image_sha256": "fc587b92d3ac358a49530f0758fce52a11193d0ead5a7f2a586dbf7958b85993"
+          },
+          {
+            "document_id": "DOC-C-1005-SETTLEMENT",
+            "page": 1,
+            "group_id": "group-2302dabb3adb0ac7",
+            "cer": 0.22510822510822512,
+            "wer": 0.2302158273381295,
+            "image_sha256": "42cfb8381a6809ec31a347cceeac195a1afa7d8aedf655c658d493645d223c0e"
+          }
+        ]
+      }
+    },
+    "skew_3_degrees": {
+      "baseline": {
+        "pages": 8,
+        "corpus_cer": 0.1227025627750453,
+        "corpus_wer": 0.19141323792486584,
+        "currency": {
+          "expected_occurrences": 22,
+          "predicted_occurrences": 22,
+          "matched_occurrences": 22,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "total_seconds": 5.9899464580230415,
+        "by_dataset": {
+          "strata": {
+            "pages": 7,
+            "corpus_cer": 0.11951564711432615,
+            "corpus_wer": 0.19435396308360478
+          },
+          "massmutual": {
+            "pages": 1,
+            "corpus_cer": 0.13752743233357717,
+            "corpus_wer": 0.17766497461928935
+          }
+        },
+        "per_page": [
+          {
+            "document_id": "DOC-C-1006-ACCIDENT",
+            "page": 1,
+            "group_id": "group-b65fcf4df5f1748a",
+            "cer": 0.38295454545454544,
+            "wer": 0.5072463768115942,
+            "image_sha256": "cfcbebc40e0cc930b25989b324202109d84db80d572b83d926d6f566f60e3709"
+          },
+          {
+            "document_id": "massmutual-proposal",
+            "page": 5,
+            "group_id": "group-c9186becff5ad6f4",
+            "cer": 0.13752743233357717,
+            "wer": 0.17766497461928935,
+            "image_sha256": "ad4d9df8b2356e65970c7e2abf05413065995b70df2ddd012461af8b3378bd87"
+          },
+          {
+            "document_id": "DOC-C-1001-FNOL",
+            "page": 1,
+            "group_id": "group-3ae5ba91054ed924",
+            "cer": 0.009584664536741214,
+            "wer": 0.06818181818181818,
+            "image_sha256": "12cfed678468493bb538a629a4040fbf9520dcd8ca96b39e7fe83134fbea1495"
+          },
+          {
+            "document_id": "DOC-C-1000-FNOL",
+            "page": 1,
+            "group_id": "group-7087a991e4eb8963",
+            "cer": 0.012578616352201259,
+            "wer": 0.08955223880597014,
+            "image_sha256": "e255f3cdaca45526dc2014fca5173073805c9f6f37ed0a9bb50d442cbb2383c7"
+          },
+          {
+            "document_id": "DOC-COM-0000012-DEC",
+            "page": 1,
+            "group_id": "group-dc8899e3868ec4e5",
+            "cer": 0.10143329658213891,
+            "wer": 0.19658119658119658,
+            "image_sha256": "34df0860f8459532ef08b0f101b25d8efa25edc0ed6609004613f9e227dbbc37"
+          },
+          {
+            "document_id": "DOC-C-1004-DENIAL",
+            "page": 1,
+            "group_id": "group-f8050cf6b1701cee",
+            "cer": 0.19030192131747484,
+            "wer": 0.19161676646706588,
+            "image_sha256": "30dc22ac422f6d8722246f7cbeda1110faf2715dea2d358179137954316c9fb5"
+          },
+          {
+            "document_id": "DOC-C-1005-SETTLEMENT",
+            "page": 1,
+            "group_id": "group-2302dabb3adb0ac7",
+            "cer": 0.09848484848484848,
+            "wer": 0.16546762589928057,
+            "image_sha256": "284f3158163cfee33bb4e0eb570fd68357fc71e0695278e92d3a9e6ef65d64e6"
+          },
+          {
+            "document_id": "DOC-C-1047-ESTIMATE",
+            "page": 1,
+            "group_id": "group-dc8899e3868ec4e5",
+            "cer": 0.01661631419939577,
+            "wer": 0.10638297872340426,
+            "image_sha256": "6c1a8b3536fd0237501b53eba4a88803f15188017f05182e8acd86be9c927975"
+          }
+        ]
+      },
+      "deskew": {
+        "pages": 8,
+        "corpus_cer": 0.050349469324359304,
+        "corpus_wer": 0.07334525939177101,
+        "currency": {
+          "expected_occurrences": 22,
+          "predicted_occurrences": 22,
+          "matched_occurrences": 22,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "total_seconds": 7.4307732072193176,
+        "by_dataset": {
+          "strata": {
+            "pages": 7,
+            "corpus_cer": 0.039471615033810345,
+            "corpus_wer": 0.06514657980456026
+          },
+          "massmutual": {
+            "pages": 1,
+            "corpus_cer": 0.10095098756400878,
+            "corpus_wer": 0.1116751269035533
+          }
+        },
+        "per_page": [
+          {
+            "document_id": "DOC-C-1047-ESTIMATE",
+            "page": 1,
+            "group_id": "group-dc8899e3868ec4e5",
+            "cer": 0.0030211480362537764,
+            "wer": 0.02127659574468085,
+            "image_sha256": "6c1a8b3536fd0237501b53eba4a88803f15188017f05182e8acd86be9c927975"
+          },
+          {
+            "document_id": "DOC-C-1005-SETTLEMENT",
+            "page": 1,
+            "group_id": "group-2302dabb3adb0ac7",
+            "cer": 0.0021645021645021645,
+            "wer": 0.014388489208633094,
+            "image_sha256": "284f3158163cfee33bb4e0eb570fd68357fc71e0695278e92d3a9e6ef65d64e6"
+          },
+          {
+            "document_id": "DOC-C-1000-FNOL",
+            "page": 1,
+            "group_id": "group-7087a991e4eb8963",
+            "cer": 0.0020964360587002098,
+            "wer": 0.014925373134328358,
+            "image_sha256": "e255f3cdaca45526dc2014fca5173073805c9f6f37ed0a9bb50d442cbb2383c7"
+          },
+          {
+            "document_id": "massmutual-proposal",
+            "page": 5,
+            "group_id": "group-c9186becff5ad6f4",
+            "cer": 0.10095098756400878,
+            "wer": 0.1116751269035533,
+            "image_sha256": "ad4d9df8b2356e65970c7e2abf05413065995b70df2ddd012461af8b3378bd87"
+          },
+          {
+            "document_id": "DOC-C-1004-DENIAL",
+            "page": 1,
+            "group_id": "group-f8050cf6b1701cee",
+            "cer": 0.0018298261665141812,
+            "wer": 0.011976047904191617,
+            "image_sha256": "30dc22ac422f6d8722246f7cbeda1110faf2715dea2d358179137954316c9fb5"
+          },
+          {
+            "document_id": "DOC-C-1001-FNOL",
+            "page": 1,
+            "group_id": "group-3ae5ba91054ed924",
+            "cer": 0.0010649627263045794,
+            "wer": 0.007575757575757576,
+            "image_sha256": "12cfed678468493bb538a629a4040fbf9520dcd8ca96b39e7fe83134fbea1495"
+          },
+          {
+            "document_id": "DOC-COM-0000012-DEC",
+            "page": 1,
+            "group_id": "group-dc8899e3868ec4e5",
+            "cer": 0.002205071664829107,
+            "wer": 0.017094017094017096,
+            "image_sha256": "34df0860f8459532ef08b0f101b25d8efa25edc0ed6609004613f9e227dbbc37"
+          },
+          {
+            "document_id": "DOC-C-1006-ACCIDENT",
+            "page": 1,
+            "group_id": "group-b65fcf4df5f1748a",
+            "cer": 0.2727272727272727,
+            "wer": 0.35507246376811596,
+            "image_sha256": "cfcbebc40e0cc930b25989b324202109d84db80d572b83d926d6f566f60e3709"
+          }
+        ]
+      }
+    },
+    "blur_low_contrast": {
+      "baseline": {
+        "pages": 8,
+        "corpus_cer": 0.24398136163603418,
+        "corpus_wer": 0.2737030411449016,
+        "currency": {
+          "expected_occurrences": 22,
+          "predicted_occurrences": 22,
+          "matched_occurrences": 22,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "total_seconds": 9.379569790093228,
+        "by_dataset": {
+          "strata": {
+            "pages": 7,
+            "corpus_cer": 0.2489385123447083,
+            "corpus_wer": 0.28555917480998916
+          },
+          "massmutual": {
+            "pages": 1,
+            "corpus_cer": 0.22092172640819313,
+            "corpus_wer": 0.2182741116751269
+          }
+        },
+        "per_page": [
+          {
+            "document_id": "DOC-C-1005-SETTLEMENT",
+            "page": 1,
+            "group_id": "group-2302dabb3adb0ac7",
+            "cer": 0.22510822510822512,
+            "wer": 0.2302158273381295,
+            "image_sha256": "11600e257b2cfcc641b12cc974b69cf0bc1586f396fd26f5af66fa8c942a8e67"
+          },
+          {
+            "document_id": "DOC-C-1000-FNOL",
+            "page": 1,
+            "group_id": "group-7087a991e4eb8963",
+            "cer": 0.2180293501048218,
+            "wer": 0.23880597014925373,
+            "image_sha256": "47d7b35925ef04c6993730e50847912ce48fe2ff6d2ada0b18fa5b243618eab0"
+          },
+          {
+            "document_id": "DOC-C-1006-ACCIDENT",
+            "page": 1,
+            "group_id": "group-b65fcf4df5f1748a",
+            "cer": 0.3840909090909091,
+            "wer": 0.5072463768115942,
+            "image_sha256": "c06489de346f7ffe99ac82ed0b498d2561249dd234ba0fc09b64cd09f0602331"
+          },
+          {
+            "document_id": "DOC-C-1047-ESTIMATE",
+            "page": 1,
+            "group_id": "group-dc8899e3868ec4e5",
+            "cer": 0.31419939577039274,
+            "wer": 0.3404255319148936,
+            "image_sha256": "58743c4b82dfd8733c88ef90fdafd4b5fdcd499cb87e286bbe7a3074935dc0e8"
+          },
+          {
+            "document_id": "DOC-C-1004-DENIAL",
+            "page": 1,
+            "group_id": "group-f8050cf6b1701cee",
+            "cer": 0.18755718206770358,
+            "wer": 0.19161676646706588,
+            "image_sha256": "fd72efdc06059851d9129ecb03619ca63d9a17f12fc36bc7c47ecb4fc49a2f43"
+          },
+          {
+            "document_id": "massmutual-proposal",
+            "page": 5,
+            "group_id": "group-c9186becff5ad6f4",
+            "cer": 0.22092172640819313,
+            "wer": 0.2182741116751269,
+            "image_sha256": "d5d69d0154f09f8e2dc6fbd181498c0287a129cd9ae86d7fef67773bd6992e5f"
+          },
+          {
+            "document_id": "DOC-C-1001-FNOL",
+            "page": 1,
+            "group_id": "group-3ae5ba91054ed924",
+            "cer": 0.2215122470713525,
+            "wer": 0.24242424242424243,
+            "image_sha256": "c80de96e082f51c3a0a85c02eaecb87a84d0344af38ab57674c741fd52bef13c"
+          },
+          {
+            "document_id": "DOC-COM-0000012-DEC",
+            "page": 1,
+            "group_id": "group-dc8899e3868ec4e5",
+            "cer": 0.22932745314222713,
+            "wer": 0.28205128205128205,
+            "image_sha256": "1a6166d17e7091e4bf23af4ced7748df5e06a2d5c0979eefd02dc0075d5b494a"
+          }
+        ]
+      },
+      "deskew": {
+        "pages": 8,
+        "corpus_cer": 0.24398136163603418,
+        "corpus_wer": 0.2737030411449016,
+        "currency": {
+          "expected_occurrences": 22,
+          "predicted_occurrences": 22,
+          "matched_occurrences": 22,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "total_seconds": 9.730059582972899,
+        "by_dataset": {
+          "strata": {
+            "pages": 7,
+            "corpus_cer": 0.2489385123447083,
+            "corpus_wer": 0.28555917480998916
+          },
+          "massmutual": {
+            "pages": 1,
+            "corpus_cer": 0.22092172640819313,
+            "corpus_wer": 0.2182741116751269
+          }
+        },
+        "per_page": [
+          {
+            "document_id": "DOC-C-1000-FNOL",
+            "page": 1,
+            "group_id": "group-7087a991e4eb8963",
+            "cer": 0.2180293501048218,
+            "wer": 0.23880597014925373,
+            "image_sha256": "47d7b35925ef04c6993730e50847912ce48fe2ff6d2ada0b18fa5b243618eab0"
+          },
+          {
+            "document_id": "massmutual-proposal",
+            "page": 5,
+            "group_id": "group-c9186becff5ad6f4",
+            "cer": 0.22092172640819313,
+            "wer": 0.2182741116751269,
+            "image_sha256": "d5d69d0154f09f8e2dc6fbd181498c0287a129cd9ae86d7fef67773bd6992e5f"
+          },
+          {
+            "document_id": "DOC-C-1047-ESTIMATE",
+            "page": 1,
+            "group_id": "group-dc8899e3868ec4e5",
+            "cer": 0.31419939577039274,
+            "wer": 0.3404255319148936,
+            "image_sha256": "58743c4b82dfd8733c88ef90fdafd4b5fdcd499cb87e286bbe7a3074935dc0e8"
+          },
+          {
+            "document_id": "DOC-C-1001-FNOL",
+            "page": 1,
+            "group_id": "group-3ae5ba91054ed924",
+            "cer": 0.2215122470713525,
+            "wer": 0.24242424242424243,
+            "image_sha256": "c80de96e082f51c3a0a85c02eaecb87a84d0344af38ab57674c741fd52bef13c"
+          },
+          {
+            "document_id": "DOC-C-1005-SETTLEMENT",
+            "page": 1,
+            "group_id": "group-2302dabb3adb0ac7",
+            "cer": 0.22510822510822512,
+            "wer": 0.2302158273381295,
+            "image_sha256": "11600e257b2cfcc641b12cc974b69cf0bc1586f396fd26f5af66fa8c942a8e67"
+          },
+          {
+            "document_id": "DOC-C-1004-DENIAL",
+            "page": 1,
+            "group_id": "group-f8050cf6b1701cee",
+            "cer": 0.18755718206770358,
+            "wer": 0.19161676646706588,
+            "image_sha256": "fd72efdc06059851d9129ecb03619ca63d9a17f12fc36bc7c47ecb4fc49a2f43"
+          },
+          {
+            "document_id": "DOC-COM-0000012-DEC",
+            "page": 1,
+            "group_id": "group-dc8899e3868ec4e5",
+            "cer": 0.22932745314222713,
+            "wer": 0.28205128205128205,
+            "image_sha256": "1a6166d17e7091e4bf23af4ced7748df5e06a2d5c0979eefd02dc0075d5b494a"
+          },
+          {
+            "document_id": "DOC-C-1006-ACCIDENT",
+            "page": 1,
+            "group_id": "group-b65fcf4df5f1748a",
+            "cer": 0.3840909090909091,
+            "wer": 0.5072463768115942,
+            "image_sha256": "c06489de346f7ffe99ac82ed0b498d2561249dd234ba0fc09b64cd09f0602331"
+          }
+        ]
+      }
+    },
+    "low_resolution_jpeg": {
+      "baseline": {
+        "pages": 8,
+        "corpus_cer": 0.2851410820605747,
+        "corpus_wer": 0.30500894454382826,
+        "currency": {
+          "expected_occurrences": 22,
+          "predicted_occurrences": 22,
+          "matched_occurrences": 22,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "total_seconds": 5.7463920407462865,
+        "by_dataset": {
+          "strata": {
+            "pages": 7,
+            "corpus_cer": 0.2991036326466426,
+            "corpus_wer": 0.32356134636264927
+          },
+          "massmutual": {
+            "pages": 1,
+            "corpus_cer": 0.22019019751280175,
+            "corpus_wer": 0.2182741116751269
+          }
+        },
+        "per_page": [
+          {
+            "document_id": "DOC-C-1047-ESTIMATE",
+            "page": 1,
+            "group_id": "group-dc8899e3868ec4e5",
+            "cer": 0.31419939577039274,
+            "wer": 0.3404255319148936,
+            "image_sha256": "58d2479d88e7859120691fb65a5277e6ef7deeee4e40c2ea0ffd0da7904d04ac"
+          },
+          {
+            "document_id": "DOC-COM-0000012-DEC",
+            "page": 1,
+            "group_id": "group-dc8899e3868ec4e5",
+            "cer": 0.5589856670341786,
+            "wer": 0.6153846153846154,
+            "image_sha256": "dc0e18e58a96d8736527d01d785e1d80531b026f782396a0e84c5d62dbd810fa"
+          },
+          {
+            "document_id": "massmutual-proposal",
+            "page": 5,
+            "group_id": "group-c9186becff5ad6f4",
+            "cer": 0.22019019751280175,
+            "wer": 0.2182741116751269,
+            "image_sha256": "2f41f9998eb1d8c71c552511993801d394dfd1e79370b785963689c7c56b3e5b"
+          },
+          {
+            "document_id": "DOC-C-1004-DENIAL",
+            "page": 1,
+            "group_id": "group-f8050cf6b1701cee",
+            "cer": 0.19030192131747484,
+            "wer": 0.19161676646706588,
+            "image_sha256": "22fb77515f748b5ccc76295faefebda81a7b166d926efffdfb60b7d8ec5d1db6"
+          },
+          {
+            "document_id": "DOC-C-1000-FNOL",
+            "page": 1,
+            "group_id": "group-7087a991e4eb8963",
+            "cer": 0.2180293501048218,
+            "wer": 0.23880597014925373,
+            "image_sha256": "9382ac54c1f79ddba5652707be2f4e8e011871831b183649918846c5e802148c"
+          },
+          {
+            "document_id": "DOC-C-1001-FNOL",
+            "page": 1,
+            "group_id": "group-3ae5ba91054ed924",
+            "cer": 0.2215122470713525,
+            "wer": 0.24242424242424243,
+            "image_sha256": "3f26087771056eca4f835728263fa1ee24f5f1be6ddb88b17294d0b6eff6d9f5"
+          },
+          {
+            "document_id": "DOC-C-1005-SETTLEMENT",
+            "page": 1,
+            "group_id": "group-2302dabb3adb0ac7",
+            "cer": 0.2261904761904762,
+            "wer": 0.2446043165467626,
+            "image_sha256": "c44c12599778414c5ee2676d7ff667f345716b28bdf3c86e8f77fe1d4b14a13d"
+          },
+          {
+            "document_id": "DOC-C-1006-ACCIDENT",
+            "page": 1,
+            "group_id": "group-b65fcf4df5f1748a",
+            "cer": 0.4022727272727273,
+            "wer": 0.463768115942029,
+            "image_sha256": "b25631fb19e2ebf67010e1f1607c22e6866388df5afecc8c413c311adc32ad5a"
+          }
+        ]
+      },
+      "deskew": {
+        "pages": 8,
+        "corpus_cer": 0.2851410820605747,
+        "corpus_wer": 0.30500894454382826,
+        "currency": {
+          "expected_occurrences": 22,
+          "predicted_occurrences": 22,
+          "matched_occurrences": 22,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "total_seconds": 6.029455126030371,
+        "by_dataset": {
+          "strata": {
+            "pages": 7,
+            "corpus_cer": 0.2991036326466426,
+            "corpus_wer": 0.32356134636264927
+          },
+          "massmutual": {
+            "pages": 1,
+            "corpus_cer": 0.22019019751280175,
+            "corpus_wer": 0.2182741116751269
+          }
+        },
+        "per_page": [
+          {
+            "document_id": "DOC-C-1004-DENIAL",
+            "page": 1,
+            "group_id": "group-f8050cf6b1701cee",
+            "cer": 0.19030192131747484,
+            "wer": 0.19161676646706588,
+            "image_sha256": "22fb77515f748b5ccc76295faefebda81a7b166d926efffdfb60b7d8ec5d1db6"
+          },
+          {
+            "document_id": "DOC-C-1001-FNOL",
+            "page": 1,
+            "group_id": "group-3ae5ba91054ed924",
+            "cer": 0.2215122470713525,
+            "wer": 0.24242424242424243,
+            "image_sha256": "3f26087771056eca4f835728263fa1ee24f5f1be6ddb88b17294d0b6eff6d9f5"
+          },
+          {
+            "document_id": "DOC-C-1047-ESTIMATE",
+            "page": 1,
+            "group_id": "group-dc8899e3868ec4e5",
+            "cer": 0.31419939577039274,
+            "wer": 0.3404255319148936,
+            "image_sha256": "58d2479d88e7859120691fb65a5277e6ef7deeee4e40c2ea0ffd0da7904d04ac"
+          },
+          {
+            "document_id": "DOC-C-1006-ACCIDENT",
+            "page": 1,
+            "group_id": "group-b65fcf4df5f1748a",
+            "cer": 0.4022727272727273,
+            "wer": 0.463768115942029,
+            "image_sha256": "b25631fb19e2ebf67010e1f1607c22e6866388df5afecc8c413c311adc32ad5a"
+          },
+          {
+            "document_id": "massmutual-proposal",
+            "page": 5,
+            "group_id": "group-c9186becff5ad6f4",
+            "cer": 0.22019019751280175,
+            "wer": 0.2182741116751269,
+            "image_sha256": "2f41f9998eb1d8c71c552511993801d394dfd1e79370b785963689c7c56b3e5b"
+          },
+          {
+            "document_id": "DOC-C-1005-SETTLEMENT",
+            "page": 1,
+            "group_id": "group-2302dabb3adb0ac7",
+            "cer": 0.2261904761904762,
+            "wer": 0.2446043165467626,
+            "image_sha256": "c44c12599778414c5ee2676d7ff667f345716b28bdf3c86e8f77fe1d4b14a13d"
+          },
+          {
+            "document_id": "DOC-COM-0000012-DEC",
+            "page": 1,
+            "group_id": "group-dc8899e3868ec4e5",
+            "cer": 0.5589856670341786,
+            "wer": 0.6153846153846154,
+            "image_sha256": "dc0e18e58a96d8736527d01d785e1d80531b026f782396a0e84c5d62dbd810fa"
+          },
+          {
+            "document_id": "DOC-C-1000-FNOL",
+            "page": 1,
+            "group_id": "group-7087a991e4eb8963",
+            "cer": 0.2180293501048218,
+            "wer": 0.23880597014925373,
+            "image_sha256": "9382ac54c1f79ddba5652707be2f4e8e011871831b183649918846c5e802148c"
+          }
+        ]
+      }
+    },
+    "combined": {
+      "baseline": {
+        "pages": 8,
+        "corpus_cer": 0.2648200880144965,
+        "corpus_wer": 0.32468694096601075,
+        "currency": {
+          "expected_occurrences": 22,
+          "predicted_occurrences": 22,
+          "matched_occurrences": 22,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "total_seconds": 6.04456008435227,
+        "by_dataset": {
+          "strata": {
+            "pages": 7,
+            "corpus_cer": 0.29595848403837083,
+            "corpus_wer": 0.3561346362649294
+          },
+          "massmutual": {
+            "pages": 1,
+            "corpus_cer": 0.11997073884418434,
+            "corpus_wer": 0.17766497461928935
+          }
+        },
+        "per_page": [
+          {
+            "document_id": "DOC-C-1006-ACCIDENT",
+            "page": 1,
+            "group_id": "group-b65fcf4df5f1748a",
+            "cer": 0.4113636363636364,
+            "wer": 0.5869565217391305,
+            "image_sha256": "67c9361b00ba313e0c57f2c97db03258196347b774eb32f1238939d22e174fd0"
+          },
+          {
+            "document_id": "massmutual-proposal",
+            "page": 5,
+            "group_id": "group-c9186becff5ad6f4",
+            "cer": 0.11997073884418434,
+            "wer": 0.17766497461928935,
+            "image_sha256": "0490e3f4aeae321df770230e60bd63dfe4a4b984568bb4cb878c08b4bfb386fe"
+          },
+          {
+            "document_id": "DOC-C-1004-DENIAL",
+            "page": 1,
+            "group_id": "group-f8050cf6b1701cee",
+            "cer": 0.13815187557182068,
+            "wer": 0.18562874251497005,
+            "image_sha256": "e5df670efb71d2e8d3808e5e1c4dc1e961a81433b88b4951d82553ffc44a377f"
+          },
+          {
+            "document_id": "DOC-C-1000-FNOL",
+            "page": 1,
+            "group_id": "group-7087a991e4eb8963",
+            "cer": 0.5649895178197065,
+            "wer": 0.6194029850746269,
+            "image_sha256": "80adc4b2892ba903035056cfb6bd8eb1e76b1bd700a83a003aec84383cd1ed83"
+          },
+          {
+            "document_id": "DOC-COM-0000012-DEC",
+            "page": 1,
+            "group_id": "group-dc8899e3868ec4e5",
+            "cer": 0.23153252480705622,
+            "wer": 0.2905982905982906,
+            "image_sha256": "921860d96e126a8bf95396d9b2f31f9ccbebac04ac100e225e04437888532e5b"
+          },
+          {
+            "document_id": "DOC-C-1005-SETTLEMENT",
+            "page": 1,
+            "group_id": "group-2302dabb3adb0ac7",
+            "cer": 0.22727272727272727,
+            "wer": 0.2517985611510791,
+            "image_sha256": "3bb354f4284c05ad6579b8968593b0c950f31c542bc03e95ace48ae6e494f294"
+          },
+          {
+            "document_id": "DOC-C-1001-FNOL",
+            "page": 1,
+            "group_id": "group-3ae5ba91054ed924",
+            "cer": 0.21512247071352503,
+            "wer": 0.24242424242424243,
+            "image_sha256": "b0487b5fb9097e95a6c0728446a912a9f6e56362bcb1a45c36c94bbbdefc6038"
+          },
+          {
+            "document_id": "DOC-C-1047-ESTIMATE",
+            "page": 1,
+            "group_id": "group-dc8899e3868ec4e5",
+            "cer": 0.31419939577039274,
+            "wer": 0.3404255319148936,
+            "image_sha256": "5556cf59ffd7f23afa3db9f8e4e5c5013c6cb4441d0c7d9b051cc1d205d98e83"
+          }
+        ]
+      },
+      "deskew": {
+        "pages": 8,
+        "corpus_cer": 0.22819052549831736,
+        "corpus_wer": 0.278175313059034,
+        "currency": {
+          "expected_occurrences": 22,
+          "predicted_occurrences": 22,
+          "matched_occurrences": 22,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "total_seconds": 7.236554206116125,
+        "by_dataset": {
+          "strata": {
+            "pages": 7,
+            "corpus_cer": 0.2594747601824186,
+            "corpus_wer": 0.30836047774158526
+          },
+          "massmutual": {
+            "pages": 1,
+            "corpus_cer": 0.08266276517922458,
+            "corpus_wer": 0.13705583756345177
+          }
+        },
+        "per_page": [
+          {
+            "document_id": "DOC-C-1006-ACCIDENT",
+            "page": 1,
+            "group_id": "group-b65fcf4df5f1748a",
+            "cer": 0.4556818181818182,
+            "wer": 0.6521739130434783,
+            "image_sha256": "67c9361b00ba313e0c57f2c97db03258196347b774eb32f1238939d22e174fd0"
+          },
+          {
+            "document_id": "DOC-C-1004-DENIAL",
+            "page": 1,
+            "group_id": "group-f8050cf6b1701cee",
+            "cer": 0.19030192131747484,
+            "wer": 0.19161676646706588,
+            "image_sha256": "e5df670efb71d2e8d3808e5e1c4dc1e961a81433b88b4951d82553ffc44a377f"
+          },
+          {
+            "document_id": "DOC-C-1001-FNOL",
+            "page": 1,
+            "group_id": "group-3ae5ba91054ed924",
+            "cer": 0.2215122470713525,
+            "wer": 0.24242424242424243,
+            "image_sha256": "b0487b5fb9097e95a6c0728446a912a9f6e56362bcb1a45c36c94bbbdefc6038"
+          },
+          {
+            "document_id": "massmutual-proposal",
+            "page": 5,
+            "group_id": "group-c9186becff5ad6f4",
+            "cer": 0.08266276517922458,
+            "wer": 0.13705583756345177,
+            "image_sha256": "0490e3f4aeae321df770230e60bd63dfe4a4b984568bb4cb878c08b4bfb386fe"
+          },
+          {
+            "document_id": "DOC-C-1047-ESTIMATE",
+            "page": 1,
+            "group_id": "group-dc8899e3868ec4e5",
+            "cer": 0.31419939577039274,
+            "wer": 0.3404255319148936,
+            "image_sha256": "5556cf59ffd7f23afa3db9f8e4e5c5013c6cb4441d0c7d9b051cc1d205d98e83"
+          },
+          {
+            "document_id": "DOC-C-1000-FNOL",
+            "page": 1,
+            "group_id": "group-7087a991e4eb8963",
+            "cer": 0.2180293501048218,
+            "wer": 0.23880597014925373,
+            "image_sha256": "80adc4b2892ba903035056cfb6bd8eb1e76b1bd700a83a003aec84383cd1ed83"
+          },
+          {
+            "document_id": "DOC-C-1005-SETTLEMENT",
+            "page": 1,
+            "group_id": "group-2302dabb3adb0ac7",
+            "cer": 0.2261904761904762,
+            "wer": 0.2446043165467626,
+            "image_sha256": "3bb354f4284c05ad6579b8968593b0c950f31c542bc03e95ace48ae6e494f294"
+          },
+          {
+            "document_id": "DOC-COM-0000012-DEC",
+            "page": 1,
+            "group_id": "group-dc8899e3868ec4e5",
+            "cer": 0.22932745314222713,
+            "wer": 0.27350427350427353,
+            "image_sha256": "921860d96e126a8bf95396d9b2f31f9ccbebac04ac100e225e04437888532e5b"
+          }
+        ]
+      }
+    }
+  },
+  "native_originals": {
+    "corpus_cer": 0.03196997152472172,
+    "corpus_wer": 0.03577817531305903
+  },
+  "versions": {
+    "tesseract": "5.5.4",
+    "Pillow": "12.3.0",
+    "numpy": "2.5.4",
+    "pytesseract": "0.3.13",
+    "pypdfium2": "5.14.0"
+  },
+  "inputs_sha256": {
+    "data/selection/scan_degradation.json": "10e9ca11a4a10e37586b9680bb80b6b790f56fffb1b89d1d4b5f563ac0d3d52a",
+    "scripts/scan_degradation.py": "2903f821fa505d0e26e3a73ca6866f85508314faa679dff91add3bd30cc3cfe1",
+    "src/preprocessing.py": "d10227b38cc06de8d8dd3a20bd2b4e8c39da197131b22ffb9aa1fb7bb2a08840",
+    "src/parsing.py": "db314ce740e9c981ffa07a5826ec661358177b191ddb4f41e31936bde8e4a93a"
+  },
+  "limitations": [
+    "Source-checked references; no independent human annotation or inter-rater agreement is claimed.",
+    "Eight selected pages from seven development groups; results describe this small sample.",
+    "Synthetic degradation does not represent every scanner, camera, handwriting or real-world defect.",
+    "The same reference text applies to all variants; degradation never changes the expected source facts.",
+    "No parser/router setting is changed by this experiment; the reserved-test protocol remains unchanged.",
+    "Native originals are contextual controls; extraction from raster variants always uses OCR.",
+    "Timing is descriptive; no controlled hardware speed or energy benchmark is claimed.",
+    "No parameter or per-page method was selected using reserved-test results."
+  ]
+}
