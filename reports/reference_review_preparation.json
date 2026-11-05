@@ -1,0 +1,39 @@
+{
+  "scope": "Human-review preparation snapshot; verification remains pending",
+  "packet_id": "a60eb4359f08bebed4268b062a4d979960cf2bc52455ea34127d3fd33d43aafc",
+  "split_manifest_sha256": "df6463ce33455052aa20dcfbe9d6576f99e0708543907e94dda3b065bca6bc37",
+  "packet_pages": 70,
+  "development_review_pages": 40,
+  "reserved_test_review_pages": 30,
+  "review_statuses": {
+    "needs_adjudication": 1,
+    "needs_human_review": 69
+  },
+  "human_verified_pages": 0,
+  "reserved_test_parsing_pages": 232,
+  "known_reserved_test_predictions": 0,
+  "checks": {
+    "source_and_preview_hashes_valid": true,
+    "preview_images_valid": true,
+    "blank_unverified_transcripts": true,
+    "no_test_prediction_drafts": true,
+    "browser_review_controls_checked": true,
+    "submission_validation_without_promotion_checked": true,
+    "prior_prediction_files_unchanged": true,
+    "reference_transcript_bytes_unchanged": true,
+    "provisional_status_labels_standardized": true
+  },
+  "artifacts": {
+    "viewer": "data/reference/human_review/index.html",
+    "instructions": "data/reference/human_review/START_HERE.txt",
+    "development_references": "data/reference/human_review/development/references.csv",
+    "test_references": "data/reference/human_review/test/references.csv"
+  },
+  "limitations": [
+    "Human verification and adjudication must be performed by a person; none completed automatically.",
+    "No parser inference or scoring run on the reserved test pages.",
+    "Table text checks do not create table structure or cell association annotations.",
+    "Shared template families remain across partitions; see split_audit.json."
+  ],
+  "reference_status_schema": "provisional_review; independent human verification pending"
+}

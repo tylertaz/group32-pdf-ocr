@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group 32 — Human transcript review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#172236;font:15px system-ui,sans-serif}
+header{padding:18px 24px;background:#fff;border-bottom:1px solid #d5dce6}h1{font-size:22px;margin:0 0 8px}
+p{line-height:1.5;margin:8px 0}button,select,input,textarea{font:inherit}button,select{padding:7px 10px}
+button{cursor:pointer}button.primary{background:#164cb5;color:white;border:1px solid #164cb5;border-radius:4px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.toolbar label{margin:0}
+main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(340px,1fr);gap:16px;padding:16px}
+.panel{background:#fff;border:1px solid #d5dce6;border-radius:6px;padding:16px}.source{overflow:auto;max-height:80vh}
+.source img{display:block;width:100%;height:auto}.source a{display:inline-block;margin-bottom:10px}
+label{display:block;margin:10px 0 5px}textarea{width:100%;min-height:270px;padding:10px;line-height:1.5}
+input[type=text]{width:100%;padding:8px}.check{display:flex;gap:8px;align-items:flex-start}.check input{margin-top:4px}
+.hint{color:#475773;font-size:13px}.badge{font-weight:650;color:#164cb5}.error{color:#a42020;min-height:22px}
+details{margin-top:14px}pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:#f3f5f8;padding:12px}
+@media(max-width:850px){main{grid-template-columns:1fr}.source{max-height:55vh}}
+</style>
+<header><h1>Human transcript review</h1>
+<p>Transcribe the source page, then check every line, reading order and table text. Keep uncertain pages for adjudication.
+Test pages have no draft. Do not use test transcripts to tune the parser.</p>
+<div class="toolbar"><label>Batch <select id="batch"><option value="development">Development (40)</option><option value="test">Reserved test sample (30)</option></select></label>
+<button id="previous">Previous</button><select id="page" aria-label="Source page"></select><button id="next">Next</button>
+<button id="export" class="primary">Download progress JSON</button><label>Load progress <input id="load" type="file" accept="application/json"></label>
+<span id="progress" class="badge"></span></div></header>
+<main><section class="panel source"><div id="identity"></div><a id="original" target="_blank" rel="noopener">Open original source</a> ·
+<a id="full" target="_blank" rel="noopener">Open full-size preview</a><img id="preview" alt="Original document page for human transcription"></section>
+<section class="panel"><div id="state" class="badge"></div><p id="notes" class="hint"></p>
+<label for="reviewer">Human reviewer name</label><input id="reviewer" type="text" autocomplete="name">
+<label for="text">Full transcript in reading order</label><textarea id="text" spellcheck="false"></textarea>
+<label class="check"><input id="source_checked" type="checkbox">I checked this original source page.</label>
+<label class="check"><input id="reading_order_checked" type="checkbox">I checked the reading order, including columns, headings and footers.</label>
+<label for="tables_checked">Table text</label><select id="tables_checked"><option value="pending">Not checked</option><option value="yes">All visible table text checked, row by row</option><option value="not_applicable">No table on this page</option></select>
+<label class="check"><input id="unresolved_text" type="checkbox">Some text remains unclear or disputed.</label>
+<label class="check"><input id="blank_page" type="checkbox">I confirm this source page has no transcribable text.</label>
+<label class="check"><input id="human_attestation" type="checkbox">I am the human reviewer and personally checked the source.</label>
+<label for="review_notes">Review/adjudication notes</label><input id="review_notes" type="text">
+<div class="toolbar"><button id="verify" class="primary">Mark human-reviewed</button><button id="adjudicate">Needs adjudication</button></div>
+<p id="error" class="error" role="alert"></p>
+<p class="hint">Edits save as a browser draft and undo the reviewed status. Download JSON as a backup, then import it with the repository script.
+The table check covers text; table structures need separate annotations.</p>
+<details id="candidate"><summary>Optional draft — check the source independently first</summary><pre id="candidate_text"></pre></details>
+</section></main>
+<script id="packet-data" type="application/json">__PACKET_JSON__</script>
+<script>
+'use strict';
+const packet=JSON.parse(document.getElementById('packet-data').textContent),byId=Object.fromEntries(packet.pages.map(p=>[p.review_id,p]));
+const storageKey='group32-human-review-'+packet.packet_id,el=id=>document.getElementById(id);
+let records=Object.fromEntries(packet.pages.map(p=>[p.review_id,{review_id:p.review_id,source_sha256:p.source_sha256,text:'',status:'needs_human_review',reviewer:'',review_type:'unconfirmed',human_attestation:false,source_checked:false,reading_order_checked:false,tables_checked:'pending',unresolved_text:true,blank_page:false,reviewed_at_utc:'',notes:p.notes}]));
+try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved&&saved.packet_id===packet.packet_id)for(const r of saved.records||[])if(byId[r.review_id]&&r.source_sha256===byId[r.review_id].source_sha256)records[r.review_id]=r;}catch(e){}
+let current='';
+const checks=['source_checked','reading_order_checked','unresolved_text','blank_page','human_attestation'];
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify({packet_id:packet.packet_id,records:Object.values(records)}));}catch(e){}el('progress').textContent=Object.values(records).filter(r=>r.status==='verified').length+' / '+packet.pages.length+' reviewed in draft';}
+function capture(demote=false){if(!current)return;const r=records[current];r.text=el('text').value;r.reviewer=el('reviewer').value;r.tables_checked=el('tables_checked').value;r.notes=el('review_notes').value;for(const k of checks)r[k]=el(k).checked;if(demote){r.status='needs_human_review';r.review_type='unconfirmed';r.reviewed_at_utc='';}persist();el('state').textContent=r.status;}
+function show(id){capture();current=id;const p=byId[id],r=records[id];el('page').value=id;el('identity').textContent=p.document_id+' — page '+p.page+' — '+p.dataset+' / '+p.split;el('original').href=p.source_href;el('full').href=p.preview;el('preview').src=p.preview;el('text').value=r.text;el('reviewer').value=r.reviewer;el('tables_checked').value=r.tables_checked;el('review_notes').value=r.notes;for(const k of checks)el(k).checked=r[k]===true;el('state').textContent=r.status;el('notes').textContent=p.notes;el('candidate').hidden=p.split==='test';el('candidate').open=false;el('candidate_text').textContent=p.candidate_text||'No candidate draft.';el('error').textContent='';persist();}
+function populate(){capture();const pages=packet.pages.filter(p=>p.split===el('batch').value);el('page').replaceChildren(...pages.map(p=>{const o=document.createElement('option');o.value=p.review_id;o.textContent=p.review_id+' · '+p.document_id+' p'+p.page;return o;}));show(pages[0].review_id);}
+function mark(status){capture();const r=records[current];let error='';if(!r.reviewer.trim()||!r.source_checked||!r.human_attestation)error='Enter your name and confirm the source and human-review checks.';else if(status==='verified'&&(!r.reading_order_checked||r.tables_checked==='pending'||r.unresolved_text))error='Resolve unclear text and complete the reading-order and table-text checks.';else if(status==='verified'&&!r.text.trim()&&!r.blank_page)error='Enter a transcript or explicitly confirm a blank page.';if(error){el('error').textContent=error;return;}r.status=status;r.review_type='human';r.reviewed_at_utc=new Date().toISOString();el('state').textContent=status;el('error').textContent='';persist();}
+for(const id of ['text','reviewer','tables_checked','review_notes',...checks])el(id).addEventListener('input',()=>capture(true));
+el('batch').addEventListener('change',populate);el('page').addEventListener('change',e=>show(e.target.value));
+for(const [id,delta] of [['previous',-1],['next',1]])el(id).onclick=()=>{const s=el('page'),i=s.selectedIndex+delta;if(i>=0&&i<s.options.length)show(s.options[i].value);};
+el('verify').onclick=()=>mark('verified');el('adjudicate').onclick=()=>mark('needs_adjudication');
+el('export').onclick=()=>{capture();const blob=new Blob([JSON.stringify({packet_id:packet.packet_id,records:Object.values(records)},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='group32-review-submission.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+el('load').onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text());if(data.packet_id!==packet.packet_id)throw Error('This progress file belongs to a different packet.');const incoming={};for(const r of data.records){if(!byId[r.review_id]||r.source_sha256!==byId[r.review_id].source_sha256||incoming[r.review_id])throw Error('Unknown, duplicate or changed source in progress file.');incoming[r.review_id]=r;}capture();Object.assign(records,incoming);current='';populate();}catch(error){el('error').textContent=error.message;}};
+populate();
+</script></html>

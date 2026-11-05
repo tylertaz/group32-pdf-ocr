@@ -1,0 +1,942 @@
+{
+  "scope": "Docling standard pipeline vs Phase 1 baselines on the same 40 development pages",
+  "references_scored": 39,
+  "reference_statuses": {
+    "provisional_review": 39,
+    "human_verified": 0
+  },
+  "inputs_sha256": {
+    "data/selection/reference_pool.json": "e19c068c950b171f5c8895bda16481c7b6a6778dc4a848952ac47b8206a79afc",
+    "data/reference/parsing/references.csv": "07cff12f4c8555a0f69f6015c5c31a15880a0f14dd5d52b48ff6cf7a2308f672",
+    "src/docling_adapter.py": "9e0d56b2ba7ec823de726bcf59e08930a3e0367f64ddabce56ad83003f1719e4",
+    "scripts/parse_docling.py": "c727123efc08067dddf9fd09f5532483b88ea68b03013a5233c591bb25666526"
+  },
+  "comparisons": {
+    "native": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.44187619799300937,
+          "corpus_wer": 0.44910485933503835
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.19836081568933556,
+          "corpus_wer": 0.2421120412105602
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 1.0,
+          "corpus_wer": 1.0
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 23,
+          "corpus_cer": 0.09178249399535378,
+          "corpus_wer": 0.11409574468085107
+        },
+        "image": {
+          "pages": 16,
+          "corpus_cer": 1.0,
+          "corpus_wer": 1.0
+        }
+      },
+      "currency_retention_by_dataset": {
+        "strata": {
+          "expected_occurrences": 47,
+          "predicted_occurrences": 35,
+          "matched_occurrences": 35,
+          "recall": 0.7446808510638298,
+          "precision": 1.0
+        },
+        "massmutual": {
+          "expected_occurrences": 15,
+          "predicted_occurrences": 15,
+          "matched_occurrences": 15,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "funsd": {
+          "expected_occurrences": 0,
+          "predicted_occurrences": 0,
+          "matched_occurrences": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "currency_mismatches": [
+        {
+          "document_id": "DOC-C-1047-FNOL-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "0",
+              "count": 1
+            }
+          ],
+          "extra": []
+        },
+        {
+          "document_id": "DOC-C-1047-SETTLEMENT-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "4.47E+4",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "2.5E+3",
+              "count": 1
+            }
+          ],
+          "extra": []
+        },
+        {
+          "document_id": "DOC-C-1000-FNOL-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "0",
+              "count": 1
+            }
+          ],
+          "extra": []
+        },
+        {
+          "document_id": "DOC-C-1001-FNOL-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "5.355E+4",
+              "count": 1
+            }
+          ],
+          "extra": []
+        },
+        {
+          "document_id": "DOC-C-1002-FNOL-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "0",
+              "count": 1
+            }
+          ],
+          "extra": []
+        },
+        {
+          "document_id": "DOC-C-1005-SETTLEMENT-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "2.9E+3",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "5E+2",
+              "count": 1
+            }
+          ],
+          "extra": []
+        },
+        {
+          "document_id": "DOC-C-1009-SETTLEMENT-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "3.36E+4",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "1E+3",
+              "count": 1
+            }
+          ],
+          "extra": []
+        },
+        {
+          "document_id": "DOC-C-1010-SETTLEMENT-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "3.1E+3",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "1E+3",
+              "count": 1
+            }
+          ],
+          "extra": []
+        }
+      ],
+      "table_detections": 17,
+      "scored_pages": 39,
+      "note": "Table counts are detections, not precision/recall or evidence of correct table structure."
+    },
+    "ocr": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.21392866538880745,
+          "corpus_wer": 0.25191815856777494
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.09415552736852376,
+          "corpus_wer": 0.1262073406310367
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 0.5928302721841116,
+          "corpus_wer": 0.8705547652916074
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 23,
+          "corpus_cer": 0.12021104854904123,
+          "corpus_wer": 0.14893617021276595
+        },
+        "image": {
+          "pages": 16,
+          "corpus_cer": 0.39322818875954435,
+          "corpus_wer": 0.5124688279301746
+        }
+      },
+      "currency_retention_by_dataset": {
+        "strata": {
+          "expected_occurrences": 47,
+          "predicted_occurrences": 47,
+          "matched_occurrences": 47,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "massmutual": {
+          "expected_occurrences": 15,
+          "predicted_occurrences": 9,
+          "matched_occurrences": 9,
+          "recall": 0.6,
+          "precision": 1.0
+        },
+        "funsd": {
+          "expected_occurrences": 0,
+          "predicted_occurrences": 0,
+          "matched_occurrences": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "currency_mismatches": [
+        {
+          "document_id": "massmutual-proposal",
+          "page": 4,
+          "missing": [
+            {
+              "currency": "$",
+              "value": "0",
+              "count": 2
+            },
+            {
+              "currency": "$",
+              "value": "182",
+              "count": 1
+            },
+            {
+              "currency": "$",
+              "value": "185",
+              "count": 1
+            },
+            {
+              "currency": "$",
+              "value": "188",
+              "count": 1
+            },
+            {
+              "currency": "$",
+              "value": "191",
+              "count": 1
+            }
+          ],
+          "extra": []
+        }
+      ],
+      "table_detections": 0,
+      "scored_pages": 39,
+      "note": "Table counts are detections, not precision/recall or evidence of correct table structure."
+    },
+    "heuristic": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.14665313639267863,
+          "corpus_wer": 0.1723785166240409
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.19836081568933556,
+          "corpus_wer": 0.2421120412105602
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 0.5928302721841116,
+          "corpus_wer": 0.8705547652916074
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 23,
+          "corpus_cer": 0.09178249399535378,
+          "corpus_wer": 0.11409574468085107
+        },
+        "image": {
+          "pages": 16,
+          "corpus_cer": 0.39322818875954435,
+          "corpus_wer": 0.5124688279301746
+        }
+      },
+      "currency_retention_by_dataset": {
+        "strata": {
+          "expected_occurrences": 47,
+          "predicted_occurrences": 47,
+          "matched_occurrences": 47,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "massmutual": {
+          "expected_occurrences": 15,
+          "predicted_occurrences": 15,
+          "matched_occurrences": 15,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "funsd": {
+          "expected_occurrences": 0,
+          "predicted_occurrences": 0,
+          "matched_occurrences": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "currency_mismatches": [],
+      "table_detections": 17,
+      "scored_pages": 39,
+      "note": "Table counts are detections, not precision/recall or evidence of correct table structure."
+    },
+    "heuristic_deskew": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.1298154620964408,
+          "corpus_wer": 0.15575447570332482
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.19836081568933556,
+          "corpus_wer": 0.2421120412105602
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 0.6001327727373312,
+          "corpus_wer": 0.8862019914651493
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 23,
+          "corpus_cer": 0.09178249399535378,
+          "corpus_wer": 0.11409574468085107
+        },
+        "image": {
+          "pages": 16,
+          "corpus_cer": 0.3672549755914382,
+          "corpus_wer": 0.49002493765586036
+        }
+      },
+      "currency_retention_by_dataset": {
+        "strata": {
+          "expected_occurrences": 47,
+          "predicted_occurrences": 47,
+          "matched_occurrences": 47,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "massmutual": {
+          "expected_occurrences": 15,
+          "predicted_occurrences": 15,
+          "matched_occurrences": 15,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "funsd": {
+          "expected_occurrences": 0,
+          "predicted_occurrences": 0,
+          "matched_occurrences": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "currency_mismatches": [],
+      "table_detections": 17,
+      "scored_pages": 39,
+      "note": "Table counts are detections, not precision/recall or evidence of correct table structure."
+    },
+    "docling": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.13154433043935806,
+          "corpus_wer": 0.1772378516624041
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.14752658795980095,
+          "corpus_wer": 0.18158403090792016
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 0.5202478424430184,
+          "corpus_wer": 0.6401137980085349
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 23,
+          "corpus_cer": 0.08394692286490531,
+          "corpus_wer": 0.11675531914893617
+        },
+        "image": {
+          "pages": 16,
+          "corpus_cer": 0.327387658029791,
+          "corpus_wer": 0.40980881130507063
+        }
+      },
+      "currency_retention_by_dataset": {
+        "strata": {
+          "expected_occurrences": 47,
+          "predicted_occurrences": 47,
+          "matched_occurrences": 46,
+          "recall": 0.9787234042553191,
+          "precision": 0.9787234042553191
+        },
+        "massmutual": {
+          "expected_occurrences": 15,
+          "predicted_occurrences": 15,
+          "matched_occurrences": 15,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "funsd": {
+          "expected_occurrences": 0,
+          "predicted_occurrences": 0,
+          "matched_occurrences": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "currency_mismatches": [
+        {
+          "document_id": "DOC-C-1009-SETTLEMENT-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "1E+3",
+              "count": 1
+            }
+          ],
+          "extra": [
+            {
+              "currency": "\u20ac",
+              "value": "1",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "table_detections": 13,
+      "scored_pages": 39,
+      "note": "Table counts are detections, not precision/recall or evidence of correct table structure."
+    }
+  },
+  "docling_versions": {
+    "docling-slim": "2.147.0",
+    "docling-core": "2.106.0",
+    "docling-ibm-models": "4.0.4",
+    "torch": "2.15.0",
+    "transformers": "5.22.1"
+  },
+  "model_revisions": {
+    "models--docling-project--docling-models/refs/v2.3.0": "fc0f2d45e2218ea24bce5045f58a389aed16dc23",
+    "models--docling-project--docling-layout-heron/refs/main": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8"
+  },
+  "docling_configuration": {
+    "document_timeout": 300.0,
+    "accelerator_options": {
+      "num_threads": 4,
+      "device": "cpu",
+      "cuda_use_flash_attention2": false
+    },
+    "enable_remote_services": false,
+    "allow_external_plugins": false,
+    "artifacts_path": null,
+    "do_picture_classification": false,
+    "picture_classification_options": {
+      "engine_options": {
+        "engine_type": "transformers",
+        "top_k": null
+      },
+      "model_spec": {
+        "name": "document_figure_classifier_v2",
+        "repo_id": "docling-project/DocumentFigureClassifier-v2.5",
+        "revision": "main",
+        "engine_overrides": {}
+      }
+    },
+    "do_picture_description": false,
+    "picture_description_options": {
+      "batch_size": 8,
+      "scale": 2.0,
+      "picture_area_threshold": 0.05,
+      "classification_allow": null,
+      "classification_deny": null,
+      "classification_min_confidence": 0.0
+    },
+    "do_chart_extraction": false,
+    "images_scale": 1.0,
+    "generate_page_images": false,
+    "generate_picture_images": false,
+    "do_table_structure": true,
+    "extract_form_fields": false,
+    "do_ocr": true,
+    "do_code_enrichment": false,
+    "do_formula_enrichment": false,
+    "force_backend_text": false,
+    "table_structure_options": {},
+    "ocr_options": {
+      "mode": "default",
+      "lang": [
+        "eng"
+      ],
+      "scale": 4.166666666666667,
+      "replace_broken_text_layer": false,
+      "force_full_page_ocr": false
+    },
+    "layout_options": {
+      "keep_empty_clusters": false,
+      "skip_cell_assignment": false,
+      "create_orphan_clusters": true
+    },
+    "code_formula_options": {
+      "engine_options": {
+        "engine_type": "auto_inline",
+        "prefer_vllm": false,
+        "trust_remote_code": false
+      },
+      "model_spec": {
+        "name": "CodeFormulaV2",
+        "default_repo_id": "docling-project/CodeFormulaV2",
+        "revision": "main",
+        "prompt": "",
+        "response_format": "plaintext",
+        "supported_engines": null,
+        "engine_overrides": {
+          "transformers": {
+            "repo_id": null,
+            "revision": null,
+            "torch_dtype": null,
+            "min_engine_version": null,
+            "extra_config": {
+              "transformers_model_type": "automodel-imagetexttotext",
+              "extra_generation_config": {
+                "skip_special_tokens": false
+              },
+              "torch_dtype": "bfloat16"
+            }
+          }
+        },
+        "api_overrides": {},
+        "trust_remote_code": false,
+        "stop_strings": [
+          "</doctag>",
+          "<end_of_utterance>"
+        ],
+        "temperature": 0.0,
+        "max_new_tokens": 4096,
+        "extra_generation_config": {}
+      },
+      "scale": 2.0,
+      "max_size": null,
+      "extract_code": true,
+      "extract_formulas": true,
+      "expansion_factor": 0.18,
+      "stop_on_repetition": true
+    },
+    "generate_table_images": false,
+    "generate_parsed_pages": false,
+    "use_reading_order_separators": true,
+    "heading_hierarchy_options": {
+      "enabled": false,
+      "use_bookmarks": true,
+      "use_numbering": true,
+      "use_style": true,
+      "use_font_style": true,
+      "style_size_tolerance": 0.05,
+      "numbering_schemes": null,
+      "max_level": 6,
+      "bookmark_match_threshold": 0.8
+    },
+    "ocr_batch_size": 4,
+    "layout_batch_size": 4,
+    "table_batch_size": 4,
+    "batch_polling_interval_seconds": 0.5,
+    "queue_max_size": 100,
+    "stage_shutdown_timeout_seconds": 15.0
+  },
+  "docling_full_configuration_sha256": "4c29c76f32f671bbe9fdc8a816a0a82cf54db32c58a423d0149c21bceed468f0",
+  "conversion_warnings": {
+    "DOC-C-1047-FNOL-SCAN": [
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1047-fnol-scanned.jpg, page: 0, OCR rectangle: 3, processed image file <tempfile._TemporaryFileWrapper object at 0x16e6cdba0>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1047-fnol-scanned.jpg, page: 0, OCR rectangle: 4, processed image file <tempfile._TemporaryFileWrapper object at 0x16e6ce060>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1047-fnol-scanned.jpg, page: 0, OCR rectangle: 5, processed image file <tempfile._TemporaryFileWrapper object at 0x16e9f0710>):"
+      }
+    ],
+    "DOC-C-1047-SETTLEMENT-SCAN": [
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1047-settlement-letter-scanned.jpg, page: 0, OCR rectangle: 1, processed image file <tempfile._TemporaryFileWrapper object at 0x16e744c00>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1047-settlement-letter-scanned.jpg, page: 0, OCR rectangle: 2, processed image file <tempfile._TemporaryFileWrapper object at 0x16e6fa850>):"
+      }
+    ],
+    "massmutual-proposal": [
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/massmutual/proposal.pdf, page: 0, OCR rectangle: 1, processed image file <tempfile._TemporaryFileWrapper object at 0x16e9d2120>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/massmutual/proposal.pdf, page: 1, OCR rectangle: 0, processed image file <tempfile._TemporaryFileWrapper object at 0x16fd82350>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/massmutual/proposal.pdf, page: 2, OCR rectangle: 0, processed image file <tempfile._TemporaryFileWrapper object at 0x16e73c590>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/massmutual/proposal.pdf, page: 3, OCR rectangle: 1, processed image file <tempfile._TemporaryFileWrapper object at 0x16e273f50>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/massmutual/proposal.pdf, page: 0, OCR rectangle: 0, processed image file <tempfile._TemporaryFileWrapper object at 0x16e273f50>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/massmutual/proposal.pdf, page: 0, OCR rectangle: 1, processed image file <tempfile._TemporaryFileWrapper object at 0x16fcda780>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/massmutual/proposal.pdf, page: 0, OCR rectangle: 2, processed image file <tempfile._TemporaryFileWrapper object at 0x16fcda200>):"
+      }
+    ],
+    "funsd-0000971160": [
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/funsd/dataset/training_data/images/0000971160.png, page: 0, OCR rectangle: 0, processed image file <tempfile._TemporaryFileWrapper object at 0x16fde0d70>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/funsd/dataset/training_data/images/0000971160.png, page: 0, OCR rectangle: 3, processed image file <tempfile._TemporaryFileWrapper object at 0x17ae8bc50>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/funsd/dataset/training_data/images/0000971160.png, page: 0, OCR rectangle: 4, processed image file <tempfile._TemporaryFileWrapper object at 0x17ee796d0>):"
+      }
+    ],
+    "funsd-0000989556": [
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/funsd/dataset/training_data/images/0000989556.png, page: 0, OCR rectangle: 0, processed image file <tempfile._TemporaryFileWrapper object at 0x16e9ed1d0>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/funsd/dataset/training_data/images/0000989556.png, page: 0, OCR rectangle: 2, processed image file <tempfile._TemporaryFileWrapper object at 0x16e9ed0f0>):"
+      }
+    ],
+    "funsd-0000990274": [
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/funsd/dataset/training_data/images/0000990274.png, page: 0, OCR rectangle: 0, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc297f0>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/funsd/dataset/training_data/images/0000990274.png, page: 0, OCR rectangle: 3, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc281a0>):"
+      }
+    ],
+    "funsd-0000999294": [
+      {
+        "level": "WARNING",
+        "logger": "MatchingPostProcessor",
+        "message": "251 of 258 pdf cells matched neither a row nor a column band of the 2x2 grid and were dropped from the table"
+      }
+    ],
+    "funsd-0001118259": [
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/funsd/dataset/training_data/images/0001118259.png, page: 0, OCR rectangle: 0, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc2bb60>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/funsd/dataset/training_data/images/0001118259.png, page: 0, OCR rectangle: 4, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc2ba80>):"
+      }
+    ],
+    "DOC-C-1000-FNOL-SCAN": [
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1000-fnol-scanned.jpg, page: 0, OCR rectangle: 3, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc2ba80>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1000-fnol-scanned.jpg, page: 0, OCR rectangle: 4, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc2b9a0>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1000-fnol-scanned.jpg, page: 0, OCR rectangle: 5, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc2bd20>):"
+      }
+    ],
+    "DOC-C-1001-FNOL-SCAN": [
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1001-fnol-scanned.jpg, page: 0, OCR rectangle: 2, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc29470>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1001-fnol-scanned.jpg, page: 0, OCR rectangle: 5, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc2bee0>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1001-fnol-scanned.jpg, page: 0, OCR rectangle: 7, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc2be00>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1001-fnol-scanned.jpg, page: 0, OCR rectangle: 8, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc2baf0>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1001-fnol-scanned.jpg, page: 0, OCR rectangle: 9, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc281a0>):"
+      }
+    ],
+    "DOC-C-1002-FNOL-SCAN": [
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1002-fnol-scanned.jpg, page: 0, OCR rectangle: 3, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc28910>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1002-fnol-scanned.jpg, page: 0, OCR rectangle: 4, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc2bd20>):"
+      }
+    ],
+    "DOC-C-1005-SETTLEMENT-SCAN": [
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1005-settlement-letter-scanned.jpg, page: 0, OCR rectangle: 1, processed image file <tempfile._TemporaryFileWrapper object at 0x16e9edb00>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1005-settlement-letter-scanned.jpg, page: 0, OCR rectangle: 2, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc28360>):"
+      }
+    ],
+    "DOC-C-1009-SETTLEMENT-SCAN": [
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1009-settlement-letter-scanned.jpg, page: 0, OCR rectangle: 1, processed image file <tempfile._TemporaryFileWrapper object at 0x16e9ee820>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1009-settlement-letter-scanned.jpg, page: 0, OCR rectangle: 2, processed image file <tempfile._TemporaryFileWrapper object at 0x16e9ee270>):"
+      }
+    ],
+    "DOC-C-1010-SETTLEMENT-SCAN": [
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1010-settlement-letter-scanned.jpg, page: 0, OCR rectangle: 4, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc29c50>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1010-settlement-letter-scanned.jpg, page: 0, OCR rectangle: 5, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc2b690>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1010-settlement-letter-scanned.jpg, page: 0, OCR rectangle: 6, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc295c0>):"
+      }
+    ],
+    "DOC-C-1004-DENIAL-SCAN": [
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1004-denial-letter-scanned.jpg, page: 0, OCR rectangle: 2, processed image file <tempfile._TemporaryFileWrapper object at 0x16e9edbe0>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1004-denial-letter-scanned.jpg, page: 0, OCR rectangle: 5, processed image file <tempfile._TemporaryFileWrapper object at 0x16e9ed940>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1004-denial-letter-scanned.jpg, page: 0, OCR rectangle: 6, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc2be00>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1004-denial-letter-scanned.jpg, page: 0, OCR rectangle: 7, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc2b690>):"
+      }
+    ],
+    "DOC-C-1008-DENIAL-SCAN": [
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1008-denial-letter-scanned.jpg, page: 0, OCR rectangle: 2, processed image file <tempfile._TemporaryFileWrapper object at 0x16e9eee40>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1008-denial-letter-scanned.jpg, page: 0, OCR rectangle: 5, processed image file <tempfile._TemporaryFileWrapper object at 0x16e9ece50>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1008-denial-letter-scanned.jpg, page: 0, OCR rectangle: 6, processed image file <tempfile._TemporaryFileWrapper object at 0x16e9eeeb0>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1008-denial-letter-scanned.jpg, page: 0, OCR rectangle: 7, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc29470>):"
+      }
+    ],
+    "DOC-C-1006-ACCIDENT-SCAN": [
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1006-accident-statement-scanned.jpg, page: 0, OCR rectangle: 2, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc2be00>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1006-accident-statement-scanned.jpg, page: 0, OCR rectangle: 3, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc29940>):"
+      },
+      {
+        "level": "WARNING",
+        "logger": "MatchingPostProcessor",
+        "message": "7 of 41 pdf cells matched neither a row nor a column band of the 7x3 grid and were dropped from the table"
+      }
+    ],
+    "DOC-C-1007-ACCIDENT-SCAN": [
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1007-accident-statement-scanned.jpg, page: 0, OCR rectangle: 2, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc2ab30>):"
+      },
+      {
+        "level": "ERROR",
+        "logger": "docling.models.stages.ocr.tesseract_ocr_cli_model",
+        "message": "OSD failed (doc /Users/aaravshah/Downloads/group32-pdf-ocr/data/raw/strata/docs/claim/C-1007-accident-statement-scanned.jpg, page: 0, OCR rectangle: 3, processed image file <tempfile._TemporaryFileWrapper object at 0x16fc2b690>):"
+      },
+      {
+        "level": "WARNING",
+        "logger": "MatchingPostProcessor",
+        "message": "6 of 40 pdf cells matched neither a row nor a column band of the 7x3 grid and were dropped from the table"
+      }
+    ]
+  },
+  "observed_numeric_errors": [
+    {
+      "document_id": "DOC-C-1009-SETTLEMENT-SCAN",
+      "page": 1,
+      "missing": [
+        {
+          "currency": "\u20ac",
+          "value": "1E+3",
+          "count": 1
+        }
+      ],
+      "extra": [
+        {
+          "currency": "\u20ac",
+          "value": "1",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "provisional development references; not independently human-verified or held-out results.",
+    "Shared templates and clean/scan twins are correlated.",
+    "Docling uses the same Tesseract engine but different regions, resampling, orientation checks and layout/table models.",
+    "Fixed serialization keeps Docling body order and detected headers/footers; table cells are row-major, without Markdown.",
+    "Currency retention counts matching \u20ac/$ numeric values per page, normalizing commas/decimals; it does not verify signs, row/column association or full table correctness.",
+    "Detection counts do not establish table quality; manually annotated table structures are still needed.",
+    "Baseline extractor timing and whole-document Docling time have different scopes; no speed ratio is claimed."
+  ]
+}
