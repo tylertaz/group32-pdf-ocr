@@ -1612,7 +1612,7 @@
     "data/reference/parsing/references.csv": "07cff12f4c8555a0f69f6015c5c31a15880a0f14dd5d52b48ff6cf7a2308f672",
     "scripts/parse_pdf_extract_kit.py": "afe5ede5ffffce2237900b6ad2d8cdb13d4a927ddfdd2eb0c58a60a047903784",
     "src/pdf_extract_kit_adapter.py": "f133b94c202cbef34651a2608d6a59a0cbb790259e1c17d87a43e126eb5900d0",
-    "src/parsing.py": "4f3cf2769ce07146563b400dac707628875ef92d38426e76a2506e0a8a4dbbeb",
+    "src/parsing.py": "db314ce740e9c981ffa07a5826ec661358177b191ddb4f41e31936bde8e4a93a",
     "src/value_metrics.py": "04a3c7bdc75e479c73bd2d447e8ef6da51b7b9629c77b253d7fa1e3d2eb3b3c6",
     "requirements-pdf-extract-kit-lock.txt": "cec432fc9459bd22877c98a6e30f9769c8cec434e2c61f7e367aaee66802ed0f",
     "data/processed/pdf_extract_kit/auto/pages.jsonl": "d7f773d9c15c2e9235cd8f5fb895436325be1047f996ec34f3e8e721225b1869",

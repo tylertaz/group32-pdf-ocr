@@ -1,0 +1,21 @@
+{
+  "prepared_at_utc": "2026-11-05T19:13:02.235056+00:00",
+  "scope": "Reuse checked development sources and prepare provisional review drafts",
+  "development_drafts": 40,
+  "statuses": {
+    "provisional_review": 39,
+    "needs_adjudication": 1
+  },
+  "preserved_human_reviews": [],
+  "human_verified_pages": 0,
+  "test_drafts_generated": 0,
+  "correction_pages": [
+    "dev-018"
+  ],
+  "provenance": "Existing source/reference hashes checked against the prior review log; no new independent annotation claimed.",
+  "limitations": [
+    "Drafts remain provisional; no human attestation was supplied.",
+    "Ambiguous handwriting remains excluded from scoring.",
+    "Reserved test pages remain unannotated and unscored."
+  ]
+}

@@ -18,6 +18,30 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def write_viewer(directory,packet):
+    payload=dict(packet)
+    seed_path=directory/'development-drafts.json'
+    if seed_path.exists():
+        seed=json.loads(seed_path.read_text())
+        if seed['packet_id']!=packet['packet_id']:
+            raise ValueError('Development drafts belong to another packet')
+        by_id={p['review_id']:p for p in packet['pages']}
+        seen=set()
+        for record in seed['records']:
+            page=by_id.get(record['review_id'])
+            if (not page or page['split']!='development' or record['review_id'] in seen
+                    or record['source_sha256']!=page['source_sha256']):
+                raise ValueError('Draft must match a unique development source page')
+            if (record.get('review_type')!='provisional' or record.get('human_attestation') is not False
+                    or record['status'] not in {'provisional_review','needs_adjudication'}):
+                raise ValueError('Draft seeding cannot assert human verification')
+            seen.add(record['review_id'])
+        payload['initial_records']=seed['records']
+    template=(ROOT/'scripts/templates/human_review.html').read_text()
+    embedded=json.dumps(payload,ensure_ascii=False).replace('<','\\u003c')
+    (directory/'index.html').write_text(template.replace('__PACKET_JSON__',embedded),encoding='utf-8')
+
+
 def render(path,number,target):
     if path.suffix.lower()=='.pdf':
         document=pdfium.PdfDocument(path)
@@ -54,6 +78,7 @@ def main():
         for p in packet['pages']:
             if digest(ROOT/p['source_path'])!=p['source_sha256']:
                 raise SystemExit('Review source changed: '+p['source_path'])
+        write_viewer(directory,packet)
         print('Existing review packet preserved: '+str(directory/'index.html'))
         return
     assigned={d['document_id']:d for d in json.loads(split_path.read_text())['documents']}
@@ -110,9 +135,7 @@ def main():
         with target.open('w',newline='') as stream:
             writer=csv.DictWriter(stream,fieldnames=FIELDS);writer.writeheader()
             writer.writerows(r for r in csv_rows if split=='all' or r['split']==split)
-    template=(ROOT/'scripts/templates/human_review.html').read_text()
-    embedded=json.dumps(packet,ensure_ascii=False).replace('<','\\u003c')
-    (directory/'index.html').write_text(template.replace('__PACKET_JSON__',embedded),encoding='utf-8')
+    write_viewer(directory,packet)
     submission=dict(packet_id=packet_id,records=[dict(review_id=p['review_id'],source_sha256=p['source_sha256'],
         text='',status='needs_human_review',reviewer='',review_type='unconfirmed',human_attestation=False,
         source_checked=False,reading_order_checked=False,tables_checked='pending',unresolved_text=True,

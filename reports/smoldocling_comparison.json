@@ -639,7 +639,7 @@
     "scripts/parse_smoldocling.py": "5f7f17d8d5da1092ebe09840cc47b4ca8bb0a4ba30e2701190c0fd55421cd621",
     "src/smoldocling_adapter.py": "b215d9b0054cfb949eaa29e73619500f78f0719af6d2799df4fab6380db0e719",
     "src/docling_adapter.py": "9e0d56b2ba7ec823de726bcf59e08930a3e0367f64ddabce56ad83003f1719e4",
-    "src/parsing.py": "4f3cf2769ce07146563b400dac707628875ef92d38426e76a2506e0a8a4dbbeb",
+    "src/parsing.py": "db314ce740e9c981ffa07a5826ec661358177b191ddb4f41e31936bde8e4a93a",
     "src/value_metrics.py": "04a3c7bdc75e479c73bd2d447e8ef6da51b7b9629c77b253d7fa1e3d2eb3b3c6",
     "requirements-smoldocling-lock.txt": "f6cb58e329fd128d334a19c0355d3d0144610ad94f7380b6de97c260cb13c8c1",
     "data/processed/smoldocling/auto/pages.jsonl": "cea187d5aa7816acbb046920844c62b7414cb3282227c44e2780f704032e381c",

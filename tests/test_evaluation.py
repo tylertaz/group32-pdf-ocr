@@ -56,7 +56,7 @@ class EvaluationTests(unittest.TestCase):
             result=subprocess.run(command,capture_output=True,text=True)
             self.assertNotEqual(result.returncode,0);self.assertIn('partition mismatch',result.stderr)
 
-    def test_provisional_review_requires_explicit_opt_in_and_adjudication_is_excluded(self):
+    def test_source_checked_policy_accepts_provisional_and_strict_human_mode_remains_optional(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             output = root/'auto'
@@ -76,10 +76,14 @@ class EvaluationTests(unittest.TestCase):
                         reviewer='Provisional fixture reviewer',reading_order_checked='yes'))
             command = [sys.executable, 'scripts/evaluate_parsing.py', '--references', str(references),
                        '--output-root', str(root)]
-            subprocess.run(command,check=True,capture_output=True)
+            subprocess.run(command+['--require-human-review'],check=True,capture_output=True)
             report=json.loads((output/'evaluation.json').read_text())
             self.assertEqual(report['scored_pages'],0)
             self.assertIsNone(report['mean_page_cer'])
+            subprocess.run(command,check=True,capture_output=True)
+            report=json.loads((output/'evaluation.json').read_text())
+            self.assertEqual(report['scored_pages'],1)
+            self.assertEqual(report['reference_policy'],'source_checked')
             subprocess.run(command+['--include-provisional'],check=True,capture_output=True)
             report=json.loads((output/'evaluation_provisional.json').read_text())
             self.assertEqual(report['scored_pages'],1)

@@ -81,8 +81,9 @@ box. Tesseract line confidence is an OCR score, not a probability of factual tru
 Chunks are at most 800 tokens; short pages and final tails are kept. To re-chunk
 saved output without repeating OCR, run `scripts/chunk_pages.py --mode auto`.
 
-`auto` currently uses a text-length heuristic. It is not the proposed trained
-logistic regression router. OCR applies grayscale, contrast normalization and a
+`auto` defaults to a text-length heuristic. Pass
+`--router-model config/page_router.json` to use the trained logistic regression router described
+below. OCR applies grayscale, contrast normalization and a
 median filter; the deskewing and threshold comparisons below evaluate additional
 preprocessing options. OCR does not reconstruct table cells. The evaluation
 below measures text accuracy on development references; a successful pipeline
@@ -90,12 +91,18 @@ run alone is not an accuracy result.
 
 ## Reference text review
 
+Source-checked references are accepted for project work. Independent manual
+verification is optional and is not a prerequisite for training or evaluation.
+The policy is recorded in `config/reference_policy.json`; review provenance and
+unresolved-page exclusions remain explicit. `verified` denotes an actual human
+review, while source-checked drafts retain their `provisional_review` status.
+
 Run `prepare_references.py` after parsing. It creates a CSV and one reference text
 file per page under `data/reference/parsing/`. Parser predictions are separate
 `.prediction.txt` drafts. FUNSD reference candidates come from its annotations,
 but their serialization order still requires checking against the image.
 
-For each CSV row:
+For optional independent human review of a CSV row:
 
 1. Open the original PDF page/image. Transcribe all printed text into the listed
    reference file; do not copy predictions without checking every line.
@@ -110,7 +117,8 @@ For each CSV row:
    NFKC, line-break dehyphenation and collapsed whitespace with case preserved.
    Table structure/numeric accuracy need separate checks; CER alone is insufficient.
 
-Unverified pages are excluded; with no checked transcripts the report says
+Source-checked and human-verified pages can be scored; unchecked and ambiguous
+pages are excluded. With no checked transcripts the report says
 `awaiting_verified_transcripts` and produces no fabricated CER/WER scores.
 
 ### Current reference review and preliminary results
@@ -165,8 +173,9 @@ the original baseline overall. It does not improve every dataset: FUNSD corpus
 CER changes from 59.28% to 60.01%. Deskew+adaptive improves overall CER further
 but harms word accuracy. No variant is selected using a page's reference answer.
 The default remains the original baseline for reproducible comparisons; select
-deskew explicitly for the candidate run. Human reference verification and a
-separate test set are still needed before treating it as the final configuration.
+deskew explicitly for the candidate run. Reserved-test evaluation is still
+needed before treating it as the final configuration; independent human review
+can provide an additional check on reference quality.
 
 Deskew searches rotations from -5 to +5 degrees using projection profiles, with
 coarse and refined steps and a 5% score-gain safeguard. Expanded canvases preserve
@@ -409,13 +418,16 @@ predictions for evaluation. OCR confidence does not establish factual truth.
 Timing includes layout and OCR inference, excluding rendering and initialization;
 the runs across methods are not a controlled speed comparison.
 
-### Frozen partitions and human reference review
+### Frozen partitions and reference review
 
 Open `data/reference/human_review/index.html` in a browser to start source review.
-The local packet contains 70 source previews and blank transcripts: the existing
-40 development pages plus a new 30-page sample from the reserved test cohort.
-No test parser predictions or test reference drafts were generated. The optional
-development candidate draft starts hidden. All references in this packet start
+The local packet contains 70 source previews: the existing 40 development pages
+plus a new 30-page sample from the reserved test cohort. Development pages are
+populated with provisional source-checked drafts; test transcripts stay blank.
+At initial packet preparation, no test predictions or reference drafts existed.
+The final test annotation and evaluation below were performed only after model
+settings were frozen. The optional
+development candidate draft is also available separately. Drafts remain
 unverified; the previously ambiguous handwritten development page still needs
 adjudication. The old provisional references and benchmark results are preserved.
 
@@ -424,8 +436,8 @@ The frozen parsing selections are:
 | Selection | Documents | Pages | Role |
 | --- | ---: | ---: | --- |
 | `data/selection/development.json` | 993 | 1,013 | Training/development candidate corpus |
-| `data/selection/test_reserved.json` | 232 | 232 | Reserved final test corpus; no current predictions |
-| `data/selection/test_review.json` | 30 | 30 | Human annotation sample within the test reserve |
+| `data/selection/test_reserved.json` | 232 | 232 | Reserved test corpus; 30 pages now evaluated |
+| `data/selection/test_review.json` | 30 | 30 | Source-review and evaluation sample within the reserve |
 
 `data/selection/splits.json` also assigns the locally available DOCX documents to
 their related cohorts; they are not eligible for the current PDF/image parsers.
@@ -443,10 +455,10 @@ document metadata and a fixed seed, never parser errors or answer facts. Shared
 Strata templates, staff IDs and insurer branding remain across partitions; this
 is not an unseen-template or independent-insurance-publisher test. Report the
 synthetic insurance and real form tasks separately. Inventory metadata and source
-renderings were used to prepare the reserve; no known parser output for it was
-found in this repository. External access history cannot be established.
+renderings were used to prepare the reserve; at split freezing no known parser
+output for it was found in this repository. External access history cannot be established.
 
-Human workflow:
+Optional independent human-review workflow:
 
 1. Start with the Development batch in the viewer. Transcribe the visible source,
    including headings, footers, table text and currency symbols. Check reading
@@ -471,18 +483,36 @@ references. It writes a review audit log and separate development/test CSVs unde
 Only an actual person can perform this review; nothing is automatically promoted
 from a draft to a human-verified reference.
 
-After human development review, score the existing development predictions with:
+Score the source-checked development predictions with:
 
 ```sh
 .venv/bin/python scripts/evaluate_parsing.py --output-root data/processed/reference_pool --references data/reference/human_review/development/references.csv --split development
 ```
 
-Human annotation of the test sample should be independent of model predictions.
+Reference annotation of the test sample should be independent of model predictions.
 Keep test answers out of model/router/preprocessing choices, freeze those choices
 before final test inference, and score partitions separately with `--split test`
 and the test reference CSV. The evaluator rejects mixed-partition pooling,
 prediction/reference split mismatches and changed human transcript/source hashes.
 There is no human-gold test score yet.
+
+Default evaluation accepts source-checked references and records their provenance.
+Use `--require-human-review` only when deliberately requesting the optional strict
+human-only report. `--include-provisional` remains supported for reproducing the
+existing comparison-report filenames.
+
+Development drafts can be populated from the existing source-check log:
+
+```sh
+.venv/bin/python scripts/populate_development_drafts.py
+```
+
+The script validates source/transcript hashes, preserves independent edits and
+human reviews, and never seeds a test transcript or a human attestation. Drafts
+remain `provisional_review`; the ambiguous handwriting page remains
+`needs_adjudication`. Optional local corrections are bound to source/reference
+hashes. The review page loads these drafts while preserving actual browser edits.
+`reports/development_reference_review.json` records this provisional preparation.
 
 To reproduce preparation without running test parsers:
 
@@ -510,27 +540,136 @@ To reproduce the reference extension and baseline reports:
 
 Evaluate `native` and `ocr` with the same flags to regenerate their preliminary
 reports before summarizing. Reference edits require a fresh visual review and
-updated review-log hashes. Without `--include-provisional`, only human-verified
-rows are scored. The shareable summary is `reports/parsing_baseline.json`; raw
+updated review-log hashes. `--require-human-review` restricts scoring to human
+reviews; the default also accepts source-checked drafts. The shareable summary
+is `reports/parsing_baseline.json`; raw
 pages, reference text and detailed outputs remain local under `data/`.
 
-## Next steps, in order
+### Learned page router
 
-1. Have a human independently verify reference transcripts and adjudicate the
-   excluded handwritten page. Add annotations for table cell/row associations
-   and reading order; text CER/WER and currency retention do not measure these.
-2. Keep the frozen test reserve separate while tuning. The 40 prior development
-   pages remain development. The 30-page test annotation sample must not supply
-   answers to the router, extraction or retrieval pipeline. Shared templates
-   remain a limitation of this split.
-3. Train and evaluate the proposed logistic regression router using development
-   features and measured extractor errors. Compare with native-only, OCR-only
-   and the existing heuristic on an untouched, verified test set.
-4. Confirm the implemented page/chunk contract with the extraction teammate,
-   finish the corpus audit for language, mixed pages, blanks and licenses, then
-   process the agreed corpus. Keep source hashes, units, dimensions, offsets and
-   model-generation flags in the handoff. Entity extraction, graph construction,
-   retrieval and the web app are outside Aarav's current implementation scope.
+The logistic regression router is trained on 39 source-checked development pages
+from 14 frozen related-record groups. Its four inputs are log text character
+count, log text density per million page units, image coverage and log image
+count. It does not read transcript answers, document IDs or dataset labels at
+inference. Labels indicate which cached baseline extractor has lower normalized
+CER on a development page; ties prefer native extraction.
+
+Five-fold stratified group cross-validation keeps every group within one fold.
+Scaling and classifier fitting use only that fold's training pages. The C=1
+regularization, 0.5 threshold and baseline OCR preprocessing are fixed; no
+reserved-test pages are used. Images require OCR because native image extraction
+is unavailable, so learned-decision accuracy is reported separately for PDFs.
+
+| Method | Corpus CER | Corpus WER | Correct PDF routes | OCR pages / 39 |
+| --- | ---: | ---: | ---: | ---: |
+| Native only | 44.25% | 45.98% | 18/23 | 0 |
+| OCR only | 22.56% | 29.08% | 5/23 | 39 |
+| Text-length heuristic | 20.82% | 26.95% | 18/23 | 16 |
+| Learned router, out-of-fold | 20.73% | 27.02% | 19/23 | 19 |
+
+The learned router improves CER and PDF routing accuracy slightly, while WER is
+slightly worse and three more pages use OCR. It misses the large reading-order
+error on MassMutual page 3 and the two native accident forms where OCR is better.
+This is development cross-validation on shared template families, not a final
+reserved-test result or evidence of a general improvement. The image scan
+examples are not scanned PDFs. The heuristic remains the default; the learned
+model is available explicitly for the project comparison.
+
+```sh
+.venv/bin/python scripts/train_router.py
+.venv/bin/python scripts/parse_documents.py --selection data/selection/reference_pool.json --mode auto --router-model config/page_router.json --output-root data/processed/router_fit
+```
+
+`config/page_router.json` stores scaler statistics, coefficients and training
+provenance as transparent JSON. Runtime inference uses the standard library and
+matches fitted scikit-learn probabilities. `reports/router_evaluation.json`
+contains fold membership, page-level decisions and regret, oracle lower-bound
+scores and dataset-specific CER/WER. The oracle reads reference errors only for
+evaluation and cannot select extractors at inference.
+
+Out-of-fold pages/chunks are under `data/processed/router_cv/auto/`. The final
+model is separately fitted on all 39 checked pages. Its 40-page live inference
+check is under `data/processed/router_fit/auto/`; those training-fit predictions
+are not the reported cross-validation results. The model configuration pins
+300 dpi, English and baseline preprocessing so the two-extractor comparison is
+consistent. OCR confidence and routing scores do not establish factual truth.
+
+Implementation references: [logistic regression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html),
+[group cross-validation](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html).
+
+### Frozen reserved-test evaluation
+
+The final native/OCR/heuristic/router settings were sealed in
+`data/selection/evaluation_protocol.json` before test annotation or inference.
+All 30 selected test source pages were inspected without candidate OCR outputs.
+Native PDF text or supplied FUNSD annotations assisted draft construction; source
+images determined the final text and reading order. References and auxiliary
+annotations were sealed locally in `data/reference/test_parsing/freeze.json`.
+
+Twenty-six pages are scored: 20 synthetic insurance pages and six real FUNSD
+forms. Four FUNSD forms were excluded before parser results were examined because
+of unresolved signatures, tiny footer text or physically obscured fax characters.
+All 30 candidate outputs remain available. Source-checked references are accepted
+under the current project policy, with provenance retained; these are not
+independently annotated human-gold results. No test-driven tuning was performed.
+
+| Method | Corpus CER | Corpus WER | Correct PDF routes | OCR pages / 26 scored |
+| --- | ---: | ---: | ---: | ---: |
+| Native only | 57.66% | 59.54% | 11/12 | 0 |
+| OCR only | 29.17% | 41.00% | 1/12 | 26 |
+| Text-length heuristic | 24.57% | 35.77% | 11/12 | 14 |
+| Learned router | 24.57% | 35.77% | 11/12 | 14 |
+
+The learned router makes the same decisions as the heuristic on this sample;
+the experiment does not establish a reserved-test improvement. Both routed
+methods obtain Strata CER/WER of 16.93% / 19.87% and FUNSD CER/WER of 46.50% /
+77.19%. They retain all 38 explicit Strata currency occurrences and all 18
+annotated numeric cells from four policy tables, checking row and column labels
+as well as currency/value. OCR-only retains those amounts in text but reconstructs
+none of the table cells. Currency-like OCR artifacts on FUNSD are recorded as
+extra values rather than accepted facts.
+
+Reading-order checks find 95 of 130 source anchors and zero inversions among 159
+matched pairs for both routed methods; three pages have too few matched anchors
+to determine order. Missing anchors prevent a claim of perfect reading order.
+These anchors do not assess every text span or complete table structure.
+
+The 5,000-sample bootstrap resamples related-record groups, keeping clean/scan
+twins together. The routed corpus CER 95% interval is 17.55%–32.88%; the paired
+group-level Wilcoxon comparison has no nonzero differences (p=1). These intervals
+condition on the selected groups and do not capture annotation uncertainty or
+shared-template dependence. The other 202 reserved pages remain unprocessed.
+
+```sh
+# Run each fixed extractor on all 30 test inputs, retaining excluded-source outputs.
+.venv/bin/python scripts/parse_documents.py --selection data/selection/test_review.json --mode native --output-root data/processed/heldout_test
+.venv/bin/python scripts/parse_documents.py --selection data/selection/test_review.json --mode ocr --output-root data/processed/heldout_test
+# Validate frozen hashes, compose fixed routes and regenerate all test metrics.
+.venv/bin/python scripts/evaluate_heldout.py
+.venv/bin/python scripts/build_handoff.py
+```
+
+The shareable test report is `reports/heldout_evaluation.json`. Auxiliary checks
+are implemented in `src/layout_metrics.py`. Altering a frozen model/parser input
+causes evaluation to fail rather than silently relabel a tuned run as the same
+test experiment.
+
+## Handoff and remaining scope
+
+The core Phase 1 implementation and sample evaluation are packaged in
+`data/processed/handoff/`: 70 source pages from 65 documents, with common page
+and chunk JSON, source hashes, group IDs and partition labels. The tracked
+`reports/phase1_handoff.json` lists artifacts, checksums, completed components
+and limitations. This package contains parser output rather than reference
+answers. Development-fit output and reserved-test output retain distinct labels.
+
+The extraction teammate can consume these page-linked chunks while preserving
+`split` and `group_id`. Entity/relation extraction, ontology modeling, graph
+construction, retrieval and the web interface are later phases. The remaining
+corpus can be processed with the same pipeline after the team agrees on scope.
+Broader language/layout/license audits and expanded table/reading-order
+annotations remain possible improvements; the evaluated sample does not imply
+that every raw document has been parsed or inspected.
 
 Never feed `data/reference/`, entity rosters, golden answers or the Strata manifest's
 reference facts into extraction, retrieval or graph construction. These score the
@@ -539,8 +678,9 @@ relation labels. Do not infer cross-document identity from similar names alone.
 
 ## First handoff
 
-Aarav should deliver a page inventory, frozen page split, reference transcripts,
-baseline extraction JSON, CER/WER results and page-linked chunks. The team should
+The current deliverables include the inventory, frozen split, source-checked
+reference transcripts, extraction JSON, CER/WER and router results, and page-linked
+chunks. The team should
 update the proposal's dataset section, counts, domain ontology and limitations to
 match the actual corpus. This plan does not guarantee graph retrieval will beat
 hybrid retrieval; report the measured outcome.

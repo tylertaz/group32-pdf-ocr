@@ -76,7 +76,7 @@ def ocr_page(image, scale_x=1., scale_y=1., language='eng', timeout=120, preproc
             'elapsed_seconds': time.perf_counter() - start}
 
 
-def parse_document(entry, root, mode='auto', dpi=300, language='eng', preprocessing='baseline'):
+def parse_document(entry, root, mode='auto', dpi=300, language='eng', preprocessing='baseline', router=None):
     path = root / entry['path']
     if hashlib.sha256(path.read_bytes()).hexdigest() != entry['sha256']:
         raise ValueError(f'Source changed since pilot selection: {path}')
@@ -92,8 +92,9 @@ def parse_document(entry, root, mode='auto', dpi=300, language='eng', preprocess
             with pdfplumber.open(path) as pdf:
                 for index, page in enumerate(pdf.pages):
                     native = native_page(page)
-                    # This is an initial heuristic, not the planned learned router.
-                    use_ocr = mode == 'ocr' or (mode == 'auto' and len(native['text'].strip()) < 20)
+                    routing=router.decide(native) if router is not None and mode=='auto' else None
+                    use_ocr = mode == 'ocr' or (mode == 'auto' and
+                        (routing['use_ocr'] if routing else len(native['text'].strip()) < 20))
                     if use_ocr:
                         if rendered is None:
                             rendered = pdfium.PdfDocument(path)
@@ -109,8 +110,9 @@ def parse_document(entry, root, mode='auto', dpi=300, language='eng', preprocess
                         result['elapsed_seconds'] += native['elapsed_seconds']
                     else:
                         result = native
+                    if routing is not None:result['routing']=routing
                     yield record(index+1, page.width, page.height, 'pt', result,
-                                 'forced' if mode != 'auto' else 'heuristic')
+                                 'forced' if mode != 'auto' else 'logistic_regression' if routing else 'heuristic')
         finally:
             if rendered is not None:
                 rendered.close()
@@ -123,6 +125,8 @@ def parse_document(entry, root, mode='auto', dpi=300, language='eng', preprocess
                               'tables_status': 'not_assessed', 'elapsed_seconds': 0.}
                 else:
                     result = ocr_page(image, language=language, preprocessing=preprocessing)
+                    if router is not None and mode=='auto':
+                        result['routing']=router.decide(dict(method='native_unavailable'))
                 yield record(index+1, image.width, image.height, 'px', result, 'image_input')
 
 

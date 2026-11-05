@@ -1,0 +1,1085 @@
+{
+  "generated_at_utc": "2026-11-05T19:52:18.173147+00:00",
+  "scope": "Five-fold grouped development cross-validation",
+  "reference_pages": 39,
+  "groups": 14,
+  "label_counts": {
+    "0": 18,
+    "1": 21
+  },
+  "feature_names": [
+    "log_text_chars",
+    "log_text_density_per_million",
+    "image_coverage",
+    "log_image_count"
+  ],
+  "folds": [
+    {
+      "fold": 1,
+      "training_pages": 30,
+      "validation_pages": 9,
+      "training_groups": [
+        "group-0db4f00801521f3f",
+        "group-1b1339c19f51b3b8",
+        "group-2302dabb3adb0ac7",
+        "group-3ae5ba91054ed924",
+        "group-7087a991e4eb8963",
+        "group-78ec001022d2b696",
+        "group-79a66e735b7aa807",
+        "group-9bb74f4e53fbb3dd",
+        "group-b65fcf4df5f1748a",
+        "group-c9186becff5ad6f4",
+        "group-d004e55982244cee",
+        "group-d17081353758c3a7",
+        "group-f8050cf6b1701cee"
+      ],
+      "validation_groups": [
+        "group-dc8899e3868ec4e5"
+      ],
+      "training_label_counts": {
+        "1": 19,
+        "0": 11
+      },
+      "model": {
+        "schema_version": 1,
+        "feature_names": [
+          "log_text_chars",
+          "log_text_density_per_million",
+          "image_coverage",
+          "log_image_count"
+        ],
+        "mean": [
+          3.700180191383333,
+          4.086077163471622,
+          0.4903476234016199,
+          0.5122340335991727
+        ],
+        "scale": [
+          3.4911525624549267,
+          3.8493779307326217,
+          0.4884423004610606,
+          0.3929334149950024
+        ],
+        "coefficients": [
+          -0.6099512422476393,
+          -0.6095331470303104,
+          0.8867444205011641,
+          0.4357325026506371
+        ],
+        "intercept": 1.3886262409480912,
+        "threshold": 0.5,
+        "ocr_preprocessing": "baseline",
+        "dpi": 300,
+        "language": "eng",
+        "training": {
+          "scope": "development cross-validation fold",
+          "fold": 1
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "training_pages": 31,
+      "validation_pages": 8,
+      "training_groups": [
+        "group-1b1339c19f51b3b8",
+        "group-2302dabb3adb0ac7",
+        "group-3ae5ba91054ed924",
+        "group-78ec001022d2b696",
+        "group-79a66e735b7aa807",
+        "group-9bb74f4e53fbb3dd",
+        "group-b65fcf4df5f1748a",
+        "group-c9186becff5ad6f4",
+        "group-d004e55982244cee",
+        "group-dc8899e3868ec4e5"
+      ],
+      "validation_groups": [
+        "group-0db4f00801521f3f",
+        "group-7087a991e4eb8963",
+        "group-d17081353758c3a7",
+        "group-f8050cf6b1701cee"
+      ],
+      "training_label_counts": {
+        "0": 15,
+        "1": 16
+      },
+      "model": {
+        "schema_version": 1,
+        "feature_names": [
+          "log_text_chars",
+          "log_text_density_per_million",
+          "image_coverage",
+          "log_image_count"
+        ],
+        "mean": [
+          4.1938870605479135,
+          4.637335521031562,
+          0.4100138290983419,
+          0.45099118215662226
+        ],
+        "scale": [
+          3.366279722231458,
+          3.7155994618199455,
+          0.4805591044193741,
+          0.41103020641676
+        ],
+        "coefficients": [
+          -0.5689726867912449,
+          -0.5796230234697637,
+          0.9537035798684725,
+          0.7437534421012832
+        ],
+        "intercept": 0.5280876274700634,
+        "threshold": 0.5,
+        "ocr_preprocessing": "baseline",
+        "dpi": 300,
+        "language": "eng",
+        "training": {
+          "scope": "development cross-validation fold",
+          "fold": 2
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "training_pages": 33,
+      "validation_pages": 6,
+      "training_groups": [
+        "group-0db4f00801521f3f",
+        "group-1b1339c19f51b3b8",
+        "group-3ae5ba91054ed924",
+        "group-7087a991e4eb8963",
+        "group-78ec001022d2b696",
+        "group-79a66e735b7aa807",
+        "group-9bb74f4e53fbb3dd",
+        "group-c9186becff5ad6f4",
+        "group-d004e55982244cee",
+        "group-d17081353758c3a7",
+        "group-dc8899e3868ec4e5",
+        "group-f8050cf6b1701cee"
+      ],
+      "validation_groups": [
+        "group-2302dabb3adb0ac7",
+        "group-b65fcf4df5f1748a"
+      ],
+      "training_label_counts": {
+        "0": 16,
+        "1": 17
+      },
+      "model": {
+        "schema_version": 1,
+        "feature_names": [
+          "log_text_chars",
+          "log_text_density_per_million",
+          "image_coverage",
+          "log_image_count"
+        ],
+        "mean": [
+          4.147007265802423,
+          4.5855093621729015,
+          0.4154675364257151,
+          0.44466284325500716
+        ],
+        "scale": [
+          3.374613532405222,
+          3.7252438715182454,
+          0.48223790631516594,
+          0.40817523503357245
+        ],
+        "coefficients": [
+          -0.584685065397796,
+          -0.595436022173255,
+          0.9648533965301648,
+          0.767167673776671
+        ],
+        "intercept": 0.5339760340961373,
+        "threshold": 0.5,
+        "ocr_preprocessing": "baseline",
+        "dpi": 300,
+        "language": "eng",
+        "training": {
+          "scope": "development cross-validation fold",
+          "fold": 3
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "training_pages": 31,
+      "validation_pages": 8,
+      "training_groups": [
+        "group-0db4f00801521f3f",
+        "group-1b1339c19f51b3b8",
+        "group-2302dabb3adb0ac7",
+        "group-3ae5ba91054ed924",
+        "group-7087a991e4eb8963",
+        "group-79a66e735b7aa807",
+        "group-9bb74f4e53fbb3dd",
+        "group-b65fcf4df5f1748a",
+        "group-d17081353758c3a7",
+        "group-dc8899e3868ec4e5",
+        "group-f8050cf6b1701cee"
+      ],
+      "validation_groups": [
+        "group-78ec001022d2b696",
+        "group-c9186becff5ad6f4",
+        "group-d004e55982244cee"
+      ],
+      "training_label_counts": {
+        "0": 15,
+        "1": 16
+      },
+      "model": {
+        "schema_version": 1,
+        "feature_names": [
+          "log_text_chars",
+          "log_text_density_per_million",
+          "image_coverage",
+          "log_image_count"
+        ],
+        "mean": [
+          3.7006786997043317,
+          4.097493454938784,
+          0.45161290322580644,
+          0.31303421057545916
+        ],
+        "scale": [
+          3.360573309818954,
+          3.7204606187770906,
+          0.49765318130779074,
+          0.34494689952018237
+        ],
+        "coefficients": [
+          -0.6861618778986017,
+          -0.6863454453922306,
+          0.6877003786561164,
+          0.6877003786561163
+        ],
+        "intercept": 0.6575839846557165,
+        "threshold": 0.5,
+        "ocr_preprocessing": "baseline",
+        "dpi": 300,
+        "language": "eng",
+        "training": {
+          "scope": "development cross-validation fold",
+          "fold": 4
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "training_pages": 31,
+      "validation_pages": 8,
+      "training_groups": [
+        "group-0db4f00801521f3f",
+        "group-2302dabb3adb0ac7",
+        "group-7087a991e4eb8963",
+        "group-78ec001022d2b696",
+        "group-b65fcf4df5f1748a",
+        "group-c9186becff5ad6f4",
+        "group-d004e55982244cee",
+        "group-d17081353758c3a7",
+        "group-dc8899e3868ec4e5",
+        "group-f8050cf6b1701cee"
+      ],
+      "validation_groups": [
+        "group-1b1339c19f51b3b8",
+        "group-3ae5ba91054ed924",
+        "group-79a66e735b7aa807",
+        "group-9bb74f4e53fbb3dd"
+      ],
+      "training_label_counts": {
+        "0": 15,
+        "1": 16
+      },
+      "model": {
+        "schema_version": 1,
+        "feature_names": [
+          "log_text_chars",
+          "log_text_density_per_million",
+          "image_coverage",
+          "log_image_count"
+        ],
+        "mean": [
+          4.418299866060093,
+          4.88509422259033,
+          0.3777557645822129,
+          0.4286315956869466
+        ],
+        "scale": [
+          3.3107010685061926,
+          3.6537273693957286,
+          0.47338241486245985,
+          0.4160713254106222
+        ],
+        "coefficients": [
+          -0.5380632141096785,
+          -0.5466357439509346,
+          0.9099859715336638,
+          0.589515144543714
+        ],
+        "intercept": 0.5608262266072935,
+        "threshold": 0.5,
+        "ocr_preprocessing": "baseline",
+        "dpi": 300,
+        "language": "eng",
+        "training": {
+          "scope": "development cross-validation fold",
+          "fold": 5
+        }
+      }
+    }
+  ],
+  "comparisons": {
+    "native": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.44187619799300937,
+          "corpus_wer": 0.44910485933503835
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.19836081568933556,
+          "corpus_wer": 0.2421120412105602
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 1.0,
+          "corpus_wer": 1.0
+        }
+      },
+      "corpus_cer": 0.4425135951661631,
+      "corpus_wer": 0.45977943561466106,
+      "routing_accuracy": 0.46153846153846156,
+      "pdf_routing_accuracy": 0.782608695652174,
+      "mean_page_cer_regret": 0.26743870436383654,
+      "ocr_pages": 0,
+      "forced_image_pages": 0,
+      "pdf_ocr_pages": 0,
+      "scored_pdf_pages": 23
+    },
+    "ocr": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.21392866538880745,
+          "corpus_wer": 0.25191815856777494
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.09415552736852376,
+          "corpus_wer": 0.1262073406310367
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 0.5928302721841116,
+          "corpus_wer": 0.8705547652916074
+        }
+      },
+      "corpus_cer": 0.22564350453172205,
+      "corpus_wer": 0.29078819331819655,
+      "routing_accuracy": 0.5384615384615384,
+      "pdf_routing_accuracy": 0.21739130434782608,
+      "mean_page_cer_regret": 0.05456466989160112,
+      "ocr_pages": 39,
+      "forced_image_pages": 16,
+      "pdf_ocr_pages": 23,
+      "scored_pdf_pages": 23
+    },
+    "heuristic": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.14665313639267863,
+          "corpus_wer": 0.1723785166240409
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.19836081568933556,
+          "corpus_wer": 0.2421120412105602
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 0.5928302721841116,
+          "corpus_wer": 0.8705547652916074
+        }
+      },
+      "corpus_cer": 0.20819335347432025,
+      "corpus_wer": 0.26954265325981186,
+      "routing_accuracy": 0.8717948717948718,
+      "pdf_routing_accuracy": 0.782608695652174,
+      "mean_page_cer_regret": 0.01569693308028423,
+      "ocr_pages": 16,
+      "forced_image_pages": 16,
+      "pdf_ocr_pages": 0,
+      "scored_pdf_pages": 23
+    },
+    "router_oof": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.14665313639267863,
+          "corpus_wer": 0.1723785166240409
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.19465313689140404,
+          "corpus_wer": 0.2446877012234385
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 0.5928302721841116,
+          "corpus_wer": 0.8705547652916074
+        }
+      },
+      "corpus_cer": 0.20727492447129908,
+      "corpus_wer": 0.2701913720402206,
+      "routing_accuracy": 0.8974358974358975,
+      "pdf_routing_accuracy": 0.8260869565217391,
+      "mean_page_cer_regret": 0.01425859763154409,
+      "ocr_pages": 19,
+      "forced_image_pages": 16,
+      "pdf_ocr_pages": 3,
+      "scored_pdf_pages": 23
+    },
+    "oracle_lower_cer": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.14462359529447139,
+          "corpus_wer": 0.1723785166240409
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.07356815299053567,
+          "corpus_wer": 0.10431423052157116
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 0.5928302721841116,
+          "corpus_wer": 0.8705547652916074
+        }
+      },
+      "corpus_cer": 0.17597583081570997,
+      "corpus_wer": 0.2348361985079468,
+      "routing_accuracy": 1.0,
+      "pdf_routing_accuracy": 1.0,
+      "mean_page_cer_regret": 0.0,
+      "ocr_pages": 21,
+      "forced_image_pages": 16,
+      "pdf_ocr_pages": 5,
+      "scored_pdf_pages": 23
+    }
+  },
+  "per_page": [
+    {
+      "document_id": "DOC-C-1047-ADJ",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-dc8899e3868ec4e5",
+      "fold": 1,
+      "native_cer": 0.0,
+      "ocr_cer": 0.004672897196261682,
+      "selected_cer": 0.0,
+      "chosen_extractor": "pdfplumber",
+      "probability_ocr": 0.24480568974336264,
+      "forced_image": false,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1047-ESTIMATE",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-dc8899e3868ec4e5",
+      "fold": 1,
+      "native_cer": 0.0,
+      "ocr_cer": 0.2175226586102719,
+      "selected_cer": 0.0,
+      "chosen_extractor": "pdfplumber",
+      "probability_ocr": 0.26163761799387647,
+      "forced_image": false,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1047-FNOL-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-dc8899e3868ec4e5",
+      "fold": 1,
+      "native_cer": 1.0,
+      "ocr_cer": 0.34759358288770054,
+      "selected_cer": 0.34759358288770054,
+      "chosen_extractor": "tesseract",
+      "probability_ocr": 0.9782888668285236,
+      "forced_image": true,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1047-FNOL",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-dc8899e3868ec4e5",
+      "fold": 1,
+      "native_cer": 0.0,
+      "ocr_cer": 0.09839572192513368,
+      "selected_cer": 0.0,
+      "chosen_extractor": "pdfplumber",
+      "probability_ocr": 0.23933894784960327,
+      "forced_image": false,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1047-SETTLEMENT-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-dc8899e3868ec4e5",
+      "fold": 1,
+      "native_cer": 1.0,
+      "ocr_cer": 0.2644539614561028,
+      "selected_cer": 0.2644539614561028,
+      "chosen_extractor": "tesseract",
+      "probability_ocr": 0.9782888668285236,
+      "forced_image": true,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1047-SETTLEMENT",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-dc8899e3868ec4e5",
+      "fold": 1,
+      "native_cer": 0.0,
+      "ocr_cer": 0.22483940042826553,
+      "selected_cer": 0.0,
+      "chosen_extractor": "pdfplumber",
+      "probability_ocr": 0.23820583434610093,
+      "forced_image": false,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-COM-0000012-DEC",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-dc8899e3868ec4e5",
+      "fold": 1,
+      "native_cer": 0.0,
+      "ocr_cer": 0.09481808158765159,
+      "selected_cer": 0.0,
+      "chosen_extractor": "pdfplumber",
+      "probability_ocr": 0.2412611379502299,
+      "forced_image": false,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-COM-0000012-ENDORSEMENTS",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-dc8899e3868ec4e5",
+      "fold": 1,
+      "native_cer": 0.0548885077186964,
+      "ocr_cer": 0.06174957118353345,
+      "selected_cer": 0.0548885077186964,
+      "chosen_extractor": "pdfplumber",
+      "probability_ocr": 0.2680161897804819,
+      "forced_image": false,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-COM-0000012-SCHEDULE",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-dc8899e3868ec4e5",
+      "fold": 1,
+      "native_cer": 0.0,
+      "ocr_cer": 0.002936857562408223,
+      "selected_cer": 0.0,
+      "chosen_extractor": "pdfplumber",
+      "probability_ocr": 0.2592382836872451,
+      "forced_image": false,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "massmutual-proposal",
+      "page": 1,
+      "dataset": "massmutual",
+      "group_id": "group-c9186becff5ad6f4",
+      "fold": 4,
+      "native_cer": 0.06918238993710692,
+      "ocr_cer": 0.025157232704402517,
+      "selected_cer": 0.025157232704402517,
+      "chosen_extractor": "tesseract",
+      "probability_ocr": 0.8672125383586274,
+      "forced_image": false,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "massmutual-proposal",
+      "page": 2,
+      "dataset": "massmutual",
+      "group_id": "group-c9186becff5ad6f4",
+      "fold": 4,
+      "native_cer": 0.0,
+      "ocr_cer": 0.013709063214013708,
+      "selected_cer": 0.0,
+      "chosen_extractor": "pdfplumber",
+      "probability_ocr": 0.3519620789426243,
+      "forced_image": false,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "massmutual-proposal",
+      "page": 3,
+      "dataset": "massmutual",
+      "group_id": "group-c9186becff5ad6f4",
+      "fold": 4,
+      "native_cer": 0.5041849342367477,
+      "ocr_cer": 0.013551215623754484,
+      "selected_cer": 0.5041849342367477,
+      "chosen_extractor": "pdfplumber",
+      "probability_ocr": 0.29799065740195957,
+      "forced_image": false,
+      "routing_correct": false,
+      "cer_regret": 0.4906337186129932
+    },
+    {
+      "document_id": "massmutual-proposal",
+      "page": 4,
+      "dataset": "massmutual",
+      "group_id": "group-c9186becff5ad6f4",
+      "fold": 4,
+      "native_cer": 0.10436507936507937,
+      "ocr_cer": 0.0880952380952381,
+      "selected_cer": 0.0880952380952381,
+      "chosen_extractor": "tesseract",
+      "probability_ocr": 0.519138192870167,
+      "forced_image": false,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "massmutual-proposal",
+      "page": 5,
+      "dataset": "massmutual",
+      "group_id": "group-c9186becff5ad6f4",
+      "fold": 4,
+      "native_cer": 0.08558888076079005,
+      "ocr_cer": 0.2194586686174104,
+      "selected_cer": 0.08558888076079005,
+      "chosen_extractor": "pdfplumber",
+      "probability_ocr": 0.3496065965511233,
+      "forced_image": false,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "massmutual-proposal",
+      "page": 6,
+      "dataset": "massmutual",
+      "group_id": "group-c9186becff5ad6f4",
+      "fold": 4,
+      "native_cer": 0.15833683326333473,
+      "ocr_cer": 0.1625367492650147,
+      "selected_cer": 0.1625367492650147,
+      "chosen_extractor": "tesseract",
+      "probability_ocr": 0.6337365085018956,
+      "forced_image": false,
+      "routing_correct": false,
+      "cer_regret": 0.0041999160016799875
+    },
+    {
+      "document_id": "funsd-0000971160",
+      "page": 1,
+      "dataset": "funsd",
+      "group_id": "group-d004e55982244cee",
+      "fold": 4,
+      "native_cer": 1.0,
+      "ocr_cer": 0.3148936170212766,
+      "selected_cer": 0.3148936170212766,
+      "chosen_extractor": "tesseract",
+      "probability_ocr": 0.97551025808167,
+      "forced_image": true,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "funsd-0000989556",
+      "page": 1,
+      "dataset": "funsd",
+      "group_id": "group-78ec001022d2b696",
+      "fold": 4,
+      "native_cer": 1.0,
+      "ocr_cer": 0.6173010380622838,
+      "selected_cer": 0.6173010380622838,
+      "chosen_extractor": "tesseract",
+      "probability_ocr": 0.97551025808167,
+      "forced_image": true,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "funsd-0000999294",
+      "page": 1,
+      "dataset": "funsd",
+      "group_id": "group-79a66e735b7aa807",
+      "fold": 5,
+      "native_cer": 1.0,
+      "ocr_cer": 0.6910617876424715,
+      "selected_cer": 0.6910617876424715,
+      "chosen_extractor": "tesseract",
+      "probability_ocr": 0.9728983742060437,
+      "forced_image": true,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "funsd-0001118259",
+      "page": 1,
+      "dataset": "funsd",
+      "group_id": "group-9bb74f4e53fbb3dd",
+      "fold": 5,
+      "native_cer": 1.0,
+      "ocr_cer": 0.7259100642398287,
+      "selected_cer": 0.7259100642398287,
+      "chosen_extractor": "tesseract",
+      "probability_ocr": 0.9728983742060437,
+      "forced_image": true,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1000-FNOL",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-7087a991e4eb8963",
+      "fold": 2,
+      "native_cer": 0.0,
+      "ocr_cer": 0.09538784067085954,
+      "selected_cer": 0.0,
+      "chosen_extractor": "pdfplumber",
+      "probability_ocr": 0.11924105953588574,
+      "forced_image": false,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1000-FNOL-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-7087a991e4eb8963",
+      "fold": 2,
+      "native_cer": 1.0,
+      "ocr_cer": 0.3742138364779874,
+      "selected_cer": 0.3742138364779874,
+      "chosen_extractor": "tesseract",
+      "probability_ocr": 0.9725992572233664,
+      "forced_image": true,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1001-FNOL",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-3ae5ba91054ed924",
+      "fold": 5,
+      "native_cer": 0.0,
+      "ocr_cer": 0.09052183173588925,
+      "selected_cer": 0.0,
+      "chosen_extractor": "pdfplumber",
+      "probability_ocr": 0.17423256461240608,
+      "forced_image": false,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1001-FNOL-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-3ae5ba91054ed924",
+      "fold": 5,
+      "native_cer": 1.0,
+      "ocr_cer": 0.22364217252396165,
+      "selected_cer": 0.22364217252396165,
+      "chosen_extractor": "tesseract",
+      "probability_ocr": 0.9728983742060437,
+      "forced_image": true,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1002-FNOL",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-3ae5ba91054ed924",
+      "fold": 5,
+      "native_cer": 0.0,
+      "ocr_cer": 0.09004237288135593,
+      "selected_cer": 0.0,
+      "chosen_extractor": "pdfplumber",
+      "probability_ocr": 0.1738855759360011,
+      "forced_image": false,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1002-FNOL-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-3ae5ba91054ed924",
+      "fold": 5,
+      "native_cer": 1.0,
+      "ocr_cer": 0.4841101694915254,
+      "selected_cer": 0.4841101694915254,
+      "chosen_extractor": "tesseract",
+      "probability_ocr": 0.9728983742060437,
+      "forced_image": true,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1005-SETTLEMENT",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-2302dabb3adb0ac7",
+      "fold": 3,
+      "native_cer": 0.0,
+      "ocr_cer": 0.22510822510822512,
+      "selected_cer": 0.0,
+      "chosen_extractor": "pdfplumber",
+      "probability_ocr": 0.11247627460915464,
+      "forced_image": false,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1005-SETTLEMENT-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-2302dabb3adb0ac7",
+      "fold": 3,
+      "native_cer": 1.0,
+      "ocr_cer": 0.237012987012987,
+      "selected_cer": 0.237012987012987,
+      "chosen_extractor": "tesseract",
+      "probability_ocr": 0.9739660631585236,
+      "forced_image": true,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1009-SETTLEMENT",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-1b1339c19f51b3b8",
+      "fold": 5,
+      "native_cer": 0.0,
+      "ocr_cer": 0.22742110990206746,
+      "selected_cer": 0.0,
+      "chosen_extractor": "pdfplumber",
+      "probability_ocr": 0.17423256461240608,
+      "forced_image": false,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1009-SETTLEMENT-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-1b1339c19f51b3b8",
+      "fold": 5,
+      "native_cer": 1.0,
+      "ocr_cer": 0.28291621327529926,
+      "selected_cer": 0.28291621327529926,
+      "chosen_extractor": "tesseract",
+      "probability_ocr": 0.9728983742060437,
+      "forced_image": true,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1010-SETTLEMENT",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-d17081353758c3a7",
+      "fold": 2,
+      "native_cer": 0.0,
+      "ocr_cer": 0.2191780821917808,
+      "selected_cer": 0.0,
+      "chosen_extractor": "pdfplumber",
+      "probability_ocr": 0.11876177370785775,
+      "forced_image": false,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1010-SETTLEMENT-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-d17081353758c3a7",
+      "fold": 2,
+      "native_cer": 1.0,
+      "ocr_cer": 0.23182297154899895,
+      "selected_cer": 0.23182297154899895,
+      "chosen_extractor": "tesseract",
+      "probability_ocr": 0.9725992572233664,
+      "forced_image": true,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1004-DENIAL",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-f8050cf6b1701cee",
+      "fold": 2,
+      "native_cer": 0.0,
+      "ocr_cer": 0.19030192131747484,
+      "selected_cer": 0.0,
+      "chosen_extractor": "pdfplumber",
+      "probability_ocr": 0.11401624741917968,
+      "forced_image": false,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1004-DENIAL-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-f8050cf6b1701cee",
+      "fold": 2,
+      "native_cer": 1.0,
+      "ocr_cer": 0.19853613906678866,
+      "selected_cer": 0.19853613906678866,
+      "chosen_extractor": "tesseract",
+      "probability_ocr": 0.9725992572233664,
+      "forced_image": true,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1008-DENIAL",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-2302dabb3adb0ac7",
+      "fold": 3,
+      "native_cer": 0.0,
+      "ocr_cer": 0.18823529411764706,
+      "selected_cer": 0.0,
+      "chosen_extractor": "pdfplumber",
+      "probability_ocr": 0.10665279896313355,
+      "forced_image": false,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1008-DENIAL-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-2302dabb3adb0ac7",
+      "fold": 3,
+      "native_cer": 1.0,
+      "ocr_cer": 0.19819004524886877,
+      "selected_cer": 0.19819004524886877,
+      "chosen_extractor": "tesseract",
+      "probability_ocr": 0.9739660631585236,
+      "forced_image": true,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1006-ACCIDENT",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-b65fcf4df5f1748a",
+      "fold": 3,
+      "native_cer": 0.14772727272727273,
+      "ocr_cer": 0.11931818181818182,
+      "selected_cer": 0.14772727272727273,
+      "chosen_extractor": "pdfplumber",
+      "probability_ocr": 0.11489308403857523,
+      "forced_image": false,
+      "routing_correct": false,
+      "cer_regret": 0.02840909090909091
+    },
+    {
+      "document_id": "DOC-C-1006-ACCIDENT-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-b65fcf4df5f1748a",
+      "fold": 3,
+      "native_cer": 1.0,
+      "ocr_cer": 0.5113636363636364,
+      "selected_cer": 0.5113636363636364,
+      "chosen_extractor": "tesseract",
+      "probability_ocr": 0.9739660631585236,
+      "forced_image": true,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    },
+    {
+      "document_id": "DOC-C-1007-ACCIDENT",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-0db4f00801521f3f",
+      "fold": 2,
+      "native_cer": 0.15402038505096263,
+      "ocr_cer": 0.12117780294450736,
+      "selected_cer": 0.15402038505096263,
+      "chosen_extractor": "pdfplumber",
+      "probability_ocr": 0.12201703100023574,
+      "forced_image": false,
+      "routing_correct": false,
+      "cer_regret": 0.03284258210645527
+    },
+    {
+      "document_id": "DOC-C-1007-ACCIDENT-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "group_id": "group-0db4f00801521f3f",
+      "fold": 2,
+      "native_cer": 1.0,
+      "ocr_cer": 0.47904869762174407,
+      "selected_cer": 0.47904869762174407,
+      "chosen_extractor": "tesseract",
+      "probability_ocr": 0.9725992572233664,
+      "forced_image": true,
+      "routing_correct": true,
+      "cer_regret": 0.0
+    }
+  ],
+  "final_model_path": "config/page_router.json",
+  "final_model_sha256": "69fd4ee25b5dfdfb826aa85de1a2fe4bc87b328cde3c2d0d3c90ead98351775a",
+  "inputs_sha256": {
+    "data/reference/human_review/development/references.csv": "22cf30ed886f1923a6119b2f7352878a547d2d22c6ab0c018853807d11dd71c3",
+    "data/selection/splits.json": "df6463ce33455052aa20dcfbe9d6576f99e0708543907e94dda3b065bca6bc37",
+    "scripts/train_router.py": "782ec4a5598b0767f1635bef228ed3c4ae8c292f3c56c9615dbb0841299753fb",
+    "src/routing.py": "4dd294325cc51383255f63cc9e826f24040efe57b8fc40b93d33d23abe433571",
+    "data/processed/reference_pool/native/pages.jsonl": "b59f63595c53c45db1135e40f483cba4bd340cfca9efeda9bd0ba1f20a574ef3",
+    "data/processed/reference_pool/ocr/pages.jsonl": "39807d782376aac049b73f3bf9ac766a412756d3858b639b0a8f645f1953c3da",
+    "data/processed/reference_pool/auto/pages.jsonl": "43d64057afcfef3fef9af80cfa495668382c5ac41b92361b4095411ab0072f50"
+  },
+  "limitations": [
+    "Development cross-validation is not final reserved-test performance.",
+    "References are source-checked provisional drafts; one ambiguous handwriting page remains excluded.",
+    "Templates are shared across groups; only related-record groups are separated.",
+    "Image inputs require OCR structurally; PDF routing accuracy is reported separately to avoid inflating learned-decision results.",
+    "Training scan examples are image files, not scanned PDFs; native-text-free PDF behavior is not validated by this pool.",
+    "The oracle is an evaluation lower bound and cannot be used for routing at inference.",
+    "A final model fitted on all development pages is provided; its training-fit predictions are not the cross-validation scores.",
+    "OCR preprocessing remains the fixed baseline; this experiment does not combine parser/preprocessing model selection.",
+    "Routing scores are classifier outputs, not probabilities of factual correctness.",
+    "Cached extractor times are descriptive and do not constitute a controlled end-to-end speed benchmark."
+  ]
+}

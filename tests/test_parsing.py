@@ -10,6 +10,7 @@ from pypdf import PdfWriter
 from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
 from src.parsing import assemble, chunks, parse_document
+from src.routing import FEATURE_NAMES,PageRouter
 
 
 class ParsingTests(unittest.TestCase):
@@ -53,6 +54,13 @@ class ParsingTests(unittest.TestCase):
             self.assertEqual([p['method'] for p in pages], ['tesseract', 'pdfplumber'])
             self.assertIn('number 42', pages[1]['text'])
             self.assertEqual([p['page'] for p in pages], [1, 2])
+            router=PageRouter(dict(schema_version=1,feature_names=FEATURE_NAMES,
+                mean=[0.]*4,scale=[1.]*4,coefficients=[0.]*4,intercept=100.,threshold=.5))
+            with patch('src.parsing.ocr_page',return_value=fake) as ocr:
+                learned=list(parse_document(entry,root,router=router))
+            self.assertEqual(ocr.call_count,2)
+            self.assertTrue(all(p['route']=='logistic_regression' for p in learned))
+            self.assertTrue(all(p['routing']['use_ocr'] for p in learned))
 
     def test_source_hash_change_rejected(self):
         with tempfile.TemporaryDirectory() as folder:

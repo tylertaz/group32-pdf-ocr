@@ -1,11 +1,11 @@
 {
   "scope": "Fixed preprocessing comparison on 40 development pages, 39 provisional references",
-  "generated_at_utc": "2026-11-05T09:36:15.807194+00:00",
+  "generated_at_utc": "2026-11-05T19:31:38.381961+00:00",
   "inputs_sha256": {
     "data/selection/reference_pool.json": "e19c068c950b171f5c8895bda16481c7b6a6778dc4a848952ac47b8206a79afc",
     "data/reference/parsing/references.csv": "07cff12f4c8555a0f69f6015c5c31a15880a0f14dd5d52b48ff6cf7a2308f672",
     "src/preprocessing.py": "d10227b38cc06de8d8dd3a20bd2b4e8c39da197131b22ffb9aa1fb7bb2a08840",
-    "src/parsing.py": "4f3cf2769ce07146563b400dac707628875ef92d38426e76a2506e0a8a4dbbeb"
+    "src/parsing.py": "db314ce740e9c981ffa07a5826ec661358177b191ddb4f41e31936bde8e4a93a"
   },
   "reference_text_sha256": {
     "data/reference/parsing/page-001.txt": "a38adf6dd8fc9a57554f3b901933d7d9677766c1d6f940586492db01fdc2db22",

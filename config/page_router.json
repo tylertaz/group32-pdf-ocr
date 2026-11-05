@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "feature_names": [
+    "log_text_chars",
+    "log_text_density_per_million",
+    "image_coverage",
+    "log_image_count"
+  ],
+  "mean": [
+    4.03561205082476,
+    4.462318865456637,
+    0.42847253082175896,
+    0.4295721889511556
+  ],
+  "scale": [
+    3.39229427040626,
+    3.7457369474742457,
+    0.48597088924569937,
+    0.40088232452200845
+  ],
+  "coefficients": [
+    -0.6117914978589332,
+    -0.6203525426390459,
+    0.9582527464867996,
+    0.6565508849520633
+  ],
+  "intercept": 0.7954740795590838,
+  "threshold": 0.5,
+  "ocr_preprocessing": "baseline",
+  "dpi": 300,
+  "language": "eng",
+  "training": {
+    "scope": "All checked development references; final model fit after cross-validation",
+    "pages": 39,
+    "groups": 14,
+    "reference_statuses": {
+      "provisional_review": 39
+    },
+    "reference_csv_sha256": "22cf30ed886f1923a6119b2f7352878a547d2d22c6ab0c018853807d11dd71c3",
+    "split_manifest_sha256": "df6463ce33455052aa20dcfbe9d6576f99e0708543907e94dda3b065bca6bc37",
+    "label": "OCR=1 if normalized OCR CER is strictly lower than native CER; ties prefer native",
+    "parameters": {
+      "C": 1.0,
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "random_state": 32
+    },
+    "versions": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.4",
+      "jiwer": "4.0.0"
+    }
+  }
+}

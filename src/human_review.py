@@ -6,6 +6,14 @@ def validate_record(record,expected):
     if record.get('review_id')!=expected['review_id'] or record.get('source_sha256')!=expected['source_sha256']:
         raise ValueError('Review/source identity mismatch')
     status=record.get('status','needs_human_review')
+    if record.get('review_type')=='provisional':
+        if status not in {'provisional_review','needs_adjudication','needs_human_review'} or record.get('human_attestation') is True:
+            raise ValueError('A provisional draft cannot claim verified human review')
+        return None
+    if status=='provisional_review':
+        if record.get('human_attestation') is True:
+            raise ValueError('A provisional draft cannot claim human attestation')
+        return None
     if status=='needs_human_review':
         return None
     if status not in {'verified','needs_adjudication'}:

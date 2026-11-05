@@ -32,6 +32,13 @@ class HumanReviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):validate_record(dict(record,text=''),expected)
         self.assertEqual(validate_record(dict(record,text='',blank_page=True),expected)['text'],'')
 
+    def test_provisional_drafts_can_be_saved_but_never_imported_as_human_reviews(self):
+        record,expected=self.fixture()
+        for status in ['provisional_review','needs_adjudication']:
+            self.assertIsNone(validate_record(dict(record,status=status,review_type='provisional',human_attestation=False),expected))
+        with self.assertRaisesRegex(ValueError,'cannot claim'):
+            validate_record(dict(record,review_type='provisional'),expected)
+
 
 if __name__=='__main__':
     unittest.main()

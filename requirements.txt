@@ -8,3 +8,4 @@ jiwer==4.0.0
 tiktoken==0.14.0
 numpy==2.5.4
 scipy==1.18.1
+scikit-learn==1.9.1
