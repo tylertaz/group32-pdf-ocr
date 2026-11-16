@@ -1,0 +1,11 @@
+data/raw/
+data/reference/
+data/processed/
+data/downloads.json
+__pycache__/
+.venv/
+.venv-docling/
+.venv-smoldocling/
+.venv-pdf-extract-kit/
+.cache/
+tmp/
