@@ -117,6 +117,48 @@
    "final_comparisons_rule": "For each model, the ontology-mode prompt version with the higher development relaxed triplet F1 is that model's frozen ontology method; baseline/model/mode comparisons use it.",
    "reason": "Prompt iteration v2 added after inspecting v1 ontology-mode development results (constant 0.95 confidences copied from few-shot examples; stitched multi-line evidence). Development-only change.",
    "recorded_at": "2026-11-25T21:58:34-0700"
+  },
+  {
+   "adds_comparisons": {},
+   "reason": "Multi-span evidence (2026-11-25): gold relations store evidence as a list of spans, so evidence may be a list of 1-3 strings, each of which must appear verbatim in the chunk (offsets recomputed per span). Applies to every method including the baseline. The false-rejection rate is reported under the original single-span rule and the new rule. The v2 prompt/schema allow an evidence list.",
+   "recorded_at": "2026-11-25T22:07:30-0700"
+  },
+  {
+   "adds_comparisons": {},
+   "reason": "Confidence rule (2026-11-25): if more than 80% of an LLM method's development confidences share one value, its threshold is set to 0 (grounding only) and verbalised confidence is reported as having no signal, with the calibration table as evidence. No further prompt iterations to fix confidence; v2 is the last prompt iteration.",
+   "recorded_at": "2026-11-25T22:07:30-0700"
+  },
+  {
+   "adds_comparisons": {
+    "pair": [],
+    "triplet_relaxed": [
+     [
+      "hybrid+qwen-ontologyv2",
+      "baseline"
+     ],
+     [
+      "hybrid+qwen-ontology",
+      "baseline"
+     ],
+     [
+      "hybrid+mistral-ontologyv2",
+      "baseline"
+     ],
+     [
+      "hybrid+mistral-ontology",
+      "baseline"
+     ]
+    ]
+   },
+   "adds_methods": [
+    "hybrid+qwen-ontology",
+    "hybrid+mistral-ontology",
+    "hybrid+qwen-ontologyv2",
+    "hybrid+mistral-ontologyv2",
+    "hybrid+qwen-ontozero"
+   ],
+   "reason": "Hybrid method (2026-11-25): hybrid+<llm> = all validated baseline triplets plus validated LLM triplets for (subject, predicate, field) slots the baseline left empty on that chunk. Built from cached outputs; scored like every other method. Whatever wins on development after v2 (LLM, baseline or hybrid) is frozen.",
+   "recorded_at": "2026-11-25T22:07:30-0700"
   }
  ],
  "version": 1

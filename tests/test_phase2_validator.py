@@ -93,6 +93,24 @@ class ValidatorTest(unittest.TestCase):
         acc, _ = self.check(t(predicate='occurred_on', subject_type='Event', field=''), grounding_only=True)
         self.assertEqual(len(acc), 1)
 
+    def test_multi_span_evidence(self):
+        raw = t(evidence=['Claim number C-1047', 'Date of loss 24/07/2024'])
+        acc, rej = self.check(raw)
+        self.assertEqual(rej, [])
+        a = acc[0]
+        self.assertEqual(len(a['spans']), 2)
+        self.assertEqual(a['evidence_text'], 'Date of loss 24/07/2024')  # primary span = the one containing the object
+        for sp in a['spans']:
+            self.assertEqual(TEXT[sp['start']:sp['end']], sp['text'])
+        _, rej = self.check(t(evidence=['Claim number C-1047', 'Date of loss 25/07/2024']))
+        self.assertEqual(rej[0]['reason'], 'evidence_not_found')  # every span must be verbatim
+        _, rej = self.check(t(evidence=['Claim number C-1047'] * 4))
+        self.assertEqual(rej[0]['reason'], 'invalid_json')  # at most 3 spans
+        _, rej = self.check(raw, multi_span=False)  # original single-span rule
+        self.assertEqual(rej[0]['reason'], 'evidence_not_found')
+        acc, _ = self.check(t(evidence=['Date of loss 24/07/2024']), multi_span=False)
+        self.assertEqual(len(acc), 1)
+
     def test_locate_and_contains(self):
         self.assertIsNone(locate('', TEXT))
         self.assertEqual(locate('C-1047', TEXT)[:2], (13, 19))

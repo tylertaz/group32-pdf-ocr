@@ -10,7 +10,9 @@ Check order:
  3 predicate_not_in_ontology predicate not in ontology
  4 field_not_in_vocabulary   field not expressible for that predicate (closed vocab + families)
  5 low_confidence            confidence < threshold (or not a number in [0,1])
- 6 evidence_not_found        evidence not a span of the chunk (exact, then NFKC/whitespace-normalised)
+ 6 evidence_not_found        any evidence span not found in the chunk (exact, then NFKC/whitespace-normalised).
+                             Evidence is a string or (amendment 2026-11-25) a list of 1-3 strings, each located
+                             independently; offsets are recomputed for every span
  7 subject_not_in_chunk      subject surface string absent from chunk
  8 object_not_in_chunk       object surface string absent from chunk
  9 placeholder_or_masked     masked / redacted / template placeholder value
@@ -105,7 +107,21 @@ def triplet_key(t):
     return (norm_relaxed(t.get('subject', '')), t.get('predicate'), t.get('field') or '', norm_relaxed(t.get('object', '')))
 
 
-def validate_chunk(raw_triplets, chunk, ontologies, threshold, *, grounding_only=False, json_failed=False):
+MAX_SPANS = 3
+
+
+def _evidence_spans(evidence, multi_span):
+    """Normalise ``evidence`` to a list of strings, or None if malformed.
+    multi_span=True (amendment 2026-11-25): a list of 1-3 strings, each located independently.
+    multi_span=False (original rule): exactly one string (a one-element list is accepted as that string)."""
+    if isinstance(evidence, str):
+        return [evidence] if evidence.strip() else None
+    if isinstance(evidence, list) and 1 <= len(evidence) <= MAX_SPANS and all(isinstance(e, str) and e.strip() for e in evidence):
+        return evidence if (multi_span or len(evidence) == 1) else 'too_many'
+    return None
+
+
+def validate_chunk(raw_triplets, chunk, ontologies, threshold, *, grounding_only=False, json_failed=False, multi_span=True):
     """Validate all raw triplets of one chunk. Returns (accepted, rejected)."""
     text = chunk['text']
     onto = ont.for_dataset(ontologies, chunk['dataset'])
@@ -115,7 +131,9 @@ def validate_chunk(raw_triplets, chunk, ontologies, threshold, *, grounding_only
         return accepted, rejected
     for raw in raw_triplets:
         reasons, info = [], {}
-        if not isinstance(raw, dict) or any(not isinstance(raw.get(k), str) or not raw.get(k).strip() for k in REQUIRED) \
+        spans = _evidence_spans(raw.get('evidence'), multi_span) if isinstance(raw, dict) else None
+        if not isinstance(raw, dict) or spans is None \
+                or any(not isinstance(raw.get(k), str) or not raw.get(k).strip() for k in REQUIRED if k != 'evidence') \
                 or not (raw.get('field') is None or isinstance(raw.get('field'), str)):
             rejected.append({'raw': raw, 'reasons': ['invalid_json'], 'reason': 'invalid_json'})
             continue
@@ -129,11 +147,15 @@ def validate_chunk(raw_triplets, chunk, ontologies, threshold, *, grounding_only
         conf = raw.get('confidence')
         if not _is_number(conf) or not 0 <= conf <= 1 or conf < threshold:
             reasons.append('low_confidence')
-        hit = locate(raw['evidence'], text)
-        if hit is None:
+        hits = [locate(e, text) for e in spans] if spans != 'too_many' else [None]
+        if any(h is None for h in hits):
             reasons.append('evidence_not_found')
         else:
-            info.update(start=hit[0], end=hit[1], evidence_match=hit[2], evidence_text=text[hit[0]:hit[1]])
+            found = [{'start': h[0], 'end': h[1], 'match': h[2], 'text': text[h[0]:h[1]]} for h in hits]
+            primary = next((f for f in found if contains(f['text'], raw['object'])), found[0])
+            info.update(start=primary['start'], end=primary['end'], evidence_match=primary['match'],
+                        evidence_text=primary['text'], spans=found,
+                        evidence_match_any_normalized=any(f['match'] == 'normalized' for f in found))
         subject_mode = surface_in(raw['subject'], text)
         object_mode = surface_in(raw['object'], text)
         if not subject_mode:
@@ -150,5 +172,6 @@ def validate_chunk(raw_triplets, chunk, ontologies, threshold, *, grounding_only
             rejected.append({'raw': raw, 'reasons': reasons, 'reason': reasons[0], **info})
         else:
             seen.add(key)
-            accepted.append({'raw': raw, **info, 'object_in_evidence': contains(info['evidence_text'], raw['object'])})
+            accepted.append({'raw': raw, **info,
+                             'object_in_evidence': any(contains(f['text'], raw['object']) for f in info['spans'])})
     return accepted, rejected

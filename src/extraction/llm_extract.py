@@ -29,6 +29,14 @@ SCHEMA = {
     }}},
     'required': ['triplets'],
 }
+# v2 schema: evidence is a list of 1-3 strings (multi-span amendment). v1 modes keep SCHEMA so their cache keys are unchanged.
+SCHEMA_V2 = json.loads(json.dumps(SCHEMA))
+SCHEMA_V2['properties']['triplets']['items']['properties']['evidence'] = {'type': 'array', 'items': {'type': 'string'}, 'minItems': 1, 'maxItems': 3}
+SCHEMAS = {'ontologyv2': SCHEMA_V2}
+
+
+def schema_for(mode):
+    return SCHEMAS.get(mode, SCHEMA)
 
 
 def _post(path, payload, timeout=900):
@@ -71,7 +79,7 @@ MODES = tuple(MODE_SPEC)
 
 def prompt_files(mode):
     system, fewshot, uses_ontology = MODE_SPEC[mode]
-    files = {'system': PROMPTS / system, 'repair': PROMPTS / 'repair_v1.txt'}
+    files = {'system': PROMPTS / system, 'repair': PROMPTS / ('repair_v2.txt' if mode == 'ontologyv2' else 'repair_v1.txt')}
     if uses_ontology:
         files['ontology'] = CONFIG / 'ontology_insurance.json'
     if fewshot:
@@ -120,8 +128,8 @@ def _cache_path(model_short, mode, key):
     return OUT / 'raw' / model_short / mode / f'{key}.json'
 
 
-def _chat(model, messages):
-    payload = {'model': model, 'messages': messages, 'format': SCHEMA, 'options': OPTIONS, 'stream': False, 'keep_alive': '30m'}
+def _chat(model, messages, schema=SCHEMA):
+    payload = {'model': model, 'messages': messages, 'format': schema, 'options': OPTIONS, 'stream': False, 'keep_alive': '30m'}
     started = time.time()
     resp = _post('/api/chat', payload)
     return payload, resp, time.time() - started
@@ -144,7 +152,8 @@ def extract(chunk, model_short, mode, ontologies, digest, *, cache_only=False):
     With ``cache_only`` return None instead of calling the model."""
     model = MODELS[model_short]
     messages = build_messages(mode, chunk, ontologies)
-    key = sha256_text(json.dumps({'digest': digest, 'messages': messages, 'options': OPTIONS, 'schema': SCHEMA}, sort_keys=True))
+    schema = schema_for(mode)
+    key = sha256_text(json.dumps({'digest': digest, 'messages': messages, 'options': OPTIONS, 'schema': schema}, sort_keys=True))
     path = _cache_path(model_short, mode, key)
     if path.exists():
         record = json.loads(path.read_text(encoding='utf-8'))
@@ -152,16 +161,16 @@ def extract(chunk, model_short, mode, ontologies, digest, *, cache_only=False):
         return record
     if cache_only:
         return None
-    payload, resp, latency = _chat(model, messages)
+    payload, resp, latency = _chat(model, messages, schema)
     content = resp.get('message', {}).get('content', '')
     triplets = _parse(content)
     attempts = [{'content': content, 'latency_s': round(latency, 2), 'prompt_tokens': resp.get('prompt_eval_count'),
                  'output_tokens': resp.get('eval_count'), 'done_reason': resp.get('done_reason')}]
     repaired = False
     if triplets is None:
-        repair = (PROMPTS / 'repair_v1.txt').read_text(encoding='utf-8')
+        repair = prompt_files(mode)['repair'].read_text(encoding='utf-8')
         messages2 = messages + [{'role': 'assistant', 'content': content}, {'role': 'user', 'content': repair}]
-        _, resp2, latency2 = _chat(model, messages2)
+        _, resp2, latency2 = _chat(model, messages2, schema)
         content2 = resp2.get('message', {}).get('content', '')
         triplets = _parse(content2)
         repaired = triplets is not None

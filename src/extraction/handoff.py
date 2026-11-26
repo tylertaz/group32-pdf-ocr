@@ -62,6 +62,10 @@ def build_record(accepted, chunk, method, model, *, policy_for_coverage=None):
         'dataset': chunk['dataset'], 'split': chunk['split'], 'group_id': chunk['group_id'],
         'synthetic': chunk['synthetic'], 'source_sha256': chunk['source_sha256'], 'source_path': chunk['source_path'],
     }
+    extra = [{'start': s['start'], 'end': s['end'], 'text': s['text']} for s in accepted.get('spans', [])
+             if (s['start'], s['end']) != (accepted['start'], accepted['end'])]
+    if extra:  # multi-span evidence: supporting_text/start/end is the span holding the object
+        prov['additional_spans'] = extra
     return {
         'contract_version': CONTRACT_VERSION, 'triplet_id': triplet_id,
         'subject': endpoint(raw['subject'], raw['subject_type'], scope_policy=scope),

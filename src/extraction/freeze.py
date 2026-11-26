@@ -19,7 +19,7 @@ for _model in ('qwen', 'mistral'):
                                                  'config/prompts/repair_v1.txt', 'config/prompts/fewshot_v1.json',
                                                  'config/ontology_insurance.json']
     METHOD_FILES[f'{_model}-ontologyv2'] = CODE + ['src/extraction/llm_extract.py', 'config/prompts/ontology_v2.txt',
-                                                   'config/prompts/repair_v1.txt', 'config/prompts/fewshot_v2.json',
+                                                   'config/prompts/repair_v2.txt', 'config/prompts/fewshot_v2.json',
                                                    'config/ontology_insurance.json']
     METHOD_FILES[f'{_model}-ontozero'] =CODE + ['src/extraction/llm_extract.py', 'config/prompts/ontology_v1.txt',
                                                  'config/prompts/repair_v1.txt', 'config/ontology_insurance.json']
@@ -56,7 +56,31 @@ SCORING_PROTOCOL = {
 }
 
 
-PROTOCOL_AMENDMENTS = [{
+PROTOCOL_AMENDMENTS = [
+  {
+    'reason': 'Multi-span evidence (2026-11-25): gold relations store evidence as a list of spans, so evidence may be a list of '
+              '1-3 strings, each of which must appear verbatim in the chunk (offsets recomputed per span). Applies to every '
+              'method including the baseline. The false-rejection rate is reported under the original single-span rule and '
+              'the new rule. The v2 prompt/schema allow an evidence list.',
+    'adds_comparisons': {},
+  },
+  {
+    'reason': 'Confidence rule (2026-11-25): if more than 80% of an LLM method\'s development confidences share one value, its '
+              'threshold is set to 0 (grounding only) and verbalised confidence is reported as having no signal, with the '
+              'calibration table as evidence. No further prompt iterations to fix confidence; v2 is the last prompt iteration.',
+    'adds_comparisons': {},
+  },
+  {
+    'reason': 'Hybrid method (2026-11-25): hybrid+<llm> = all validated baseline triplets plus validated LLM triplets for '
+              '(subject, predicate, field) slots the baseline left empty on that chunk. Built from cached outputs; scored like '
+              'every other method. Whatever wins on development after v2 (LLM, baseline or hybrid) is frozen.',
+    'adds_methods': ['hybrid+qwen-ontology', 'hybrid+mistral-ontology', 'hybrid+qwen-ontologyv2', 'hybrid+mistral-ontologyv2',
+                     'hybrid+qwen-ontozero'],
+    'adds_comparisons': {'triplet_relaxed': [['hybrid+qwen-ontologyv2', 'baseline'], ['hybrid+qwen-ontology', 'baseline'],
+                                             ['hybrid+mistral-ontologyv2', 'baseline'], ['hybrid+mistral-ontology', 'baseline']],
+                         'pair': []},
+  },
+  {
     'reason': 'Prompt iteration v2 added after inspecting v1 ontology-mode development results (constant 0.95 '
               'confidences copied from few-shot examples; stitched multi-line evidence). Development-only change.',
     'adds_methods': ['qwen-ontologyv2', 'mistral-ontologyv2'],
@@ -71,7 +95,7 @@ def comparisons():
     """Comparison families: original protocol plus amendments."""
     fam = {k: [list(p) for p in v] for k, v in SCORING_PROTOCOL['comparisons'].items() if k != 'notes'}
     for a in PROTOCOL_AMENDMENTS:
-        for k, v in a['adds_comparisons'].items():
+        for k, v in a.get('adds_comparisons', {}).items():
             fam[k] += v
     return fam
 
@@ -94,6 +118,10 @@ def record_protocol():
     return data['scoring_protocol']
 
 
+for _m in [m for m in list(METHOD_FILES) if m != 'baseline' and not m.endswith('-open')]:
+    METHOD_FILES['hybrid+' + _m] = sorted(set(METHOD_FILES['baseline']) | set(METHOD_FILES[_m]) | {'src/extraction/hybrid.py'})
+
+
 def load():
     return json.loads(FREEZE.read_text(encoding='utf-8')) if FREEZE.exists() else {'version': 1, 'methods': {}}
 
@@ -102,10 +130,16 @@ def file_hashes(method):
     return {f: sha256_file(ROOT / f) for f in METHOD_FILES[method]}
 
 
-def freeze(method, settings):
+def freeze(method, settings, supersede_reason=None):
     data = load()
     if method in data['methods']:
-        raise RuntimeError(f'{method} is already frozen; record a new version instead of overwriting')
+        if not supersede_reason:
+            raise RuntimeError(f'{method} is already frozen; pass a supersede reason to record a new version')
+        if data.get('test_evaluated_at'):
+            raise RuntimeError('Test results exist; frozen settings can no longer be changed')
+        old = data['methods'].pop(method)
+        data.setdefault('superseded', []).append({'method': method, 'superseded_at': time.strftime('%Y-%m-%dT%H:%M:%S%z'),
+                                                  'reason': supersede_reason, 'entry': old})
     data['methods'][method] = {'frozen_at': time.strftime('%Y-%m-%dT%H:%M:%S%z'), 'files_sha256': file_hashes(method), **settings}
     FREEZE.write_text(json.dumps(data, indent=1, sort_keys=True) + '\n', encoding='utf-8')
     return data['methods'][method]

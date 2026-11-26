@@ -20,7 +20,9 @@
      "field": "insurer",
      "object": "Meridian Mutual Insurance SE",
      "object_type": "Insurer",
-     "evidence": "Meridian Mutual Insurance SE"
+     "evidence": [
+      "Meridian Mutual Insurance SE"
+     ]
     },
     {
      "subject": "C-1047",
@@ -29,7 +31,9 @@
      "field": "policy_number",
      "object": "COM-0000012",
      "object_type": "Policy",
-     "evidence": "Policy number COM-0000012"
+     "evidence": [
+      "Policy number COM-0000012"
+     ]
     },
     {
      "subject": "C-1047",
@@ -38,7 +42,9 @@
      "field": "line_of_business",
      "object": "Commercial",
      "object_type": "TextValue",
-     "evidence": "Line of business Commercial"
+     "evidence": [
+      "Line of business Commercial"
+     ]
     },
     {
      "subject": "C-1047",
@@ -47,7 +53,9 @@
      "field": "insured_person",
      "object": "Tonino Impastato",
      "object_type": "Person",
-     "evidence": "Insured Tonino Impastato"
+     "evidence": [
+      "Insured Tonino Impastato"
+     ]
     },
     {
      "subject": "C-1047",
@@ -56,7 +64,9 @@
      "field": "loss_date",
      "object": "24/07/2024",
      "object_type": "Date",
-     "evidence": "Date of loss 24/07/2024"
+     "evidence": [
+      "Date of loss 24/07/2024"
+     ]
     },
     {
      "subject": "C-1047",
@@ -65,7 +75,9 @@
      "field": "reported_date",
      "object": "25/07/2024",
      "object_type": "Date",
-     "evidence": "Date reported 25/07/2024"
+     "evidence": [
+      "Date reported 25/07/2024"
+     ]
     },
     {
      "subject": "C-1047",
@@ -74,7 +86,9 @@
      "field": "loss_cause",
      "object": "water damage",
      "object_type": "TextValue",
-     "evidence": "Cause of loss water damage"
+     "evidence": [
+      "Cause of loss water damage"
+     ]
     },
     {
      "subject": "C-1047",
@@ -83,7 +97,9 @@
      "field": "claim_status",
      "object": "CLOSED",
      "object_type": "TextValue",
-     "evidence": "Claim status CLOSED"
+     "evidence": [
+      "Claim status CLOSED"
+     ]
     },
     {
      "subject": "C-1047",
@@ -92,7 +108,9 @@
      "field": "reserve_amount",
      "object": "€0.00",
      "object_type": "Money",
-     "evidence": "Current reserve €0.00"
+     "evidence": [
+      "Current reserve €0.00"
+     ]
     },
     {
      "subject": "C-1047",
@@ -101,7 +119,9 @@
      "field": "adjuster",
      "object": "Ileana Antón-Andrés",
      "object_type": "Person",
-     "evidence": "Assigned adjuster Ileana Antón-Andrés (liability)"
+     "evidence": [
+      "Assigned adjuster Ileana Antón-Andrés (liability)"
+     ]
     },
     {
      "subject": "C-1047",
@@ -110,7 +130,9 @@
      "field": "phone",
      "object": "0541278491",
      "object_type": "Identifier",
-     "evidence": "Phone 0541278491"
+     "evidence": [
+      "Phone 0541278491"
+     ]
     },
     {
      "subject": "C-1047",
@@ -119,7 +141,9 @@
      "field": "email",
      "object": "mauriliobombieri@example.org",
      "object_type": "Identifier",
-     "evidence": "Email mauriliobombieri@example.org"
+     "evidence": [
+      "Email mauriliobombieri@example.org"
+     ]
     }
    ]
   },
@@ -136,7 +160,9 @@
      "field": "insurer",
      "object": "Meridian Mutual Insurance SE",
      "object_type": "Insurer",
-     "evidence": "Meridian Mutual Insurance SE"
+     "evidence": [
+      "Meridian Mutual Insurance SE"
+     ]
     },
     {
      "subject": "COM-0000012",
@@ -145,7 +171,9 @@
      "field": "insured_person",
      "object": "Tonino Impastato",
      "object_type": "Person",
-     "evidence": "Named insured Tonino Impastato"
+     "evidence": [
+      "Named insured Tonino Impastato"
+     ]
     },
     {
      "subject": "COM-0000012",
@@ -154,7 +182,9 @@
      "field": "annual_premium",
      "object": "€2,815.00",
      "object_type": "Money",
-     "evidence": "Annual premium €2,815.00"
+     "evidence": [
+      "Annual premium €2,815.00"
+     ]
     },
     {
      "subject": "COM-0000012",
@@ -163,7 +193,9 @@
      "field": "deductible",
      "object": "€2,500.00",
      "object_type": "Money",
-     "evidence": "Deductible (per occurrence) €2,500.00"
+     "evidence": [
+      "Deductible (per occurrence) €2,500.00"
+     ]
     },
     {
      "subject": "COM-0000012",
@@ -172,7 +204,9 @@
      "field": "effective_date",
      "object": "14/10/2023",
      "object_type": "Date",
-     "evidence": "Policy period 14/10/2023 to 13/10/2024"
+     "evidence": [
+      "Policy period 14/10/2023 to 13/10/2024"
+     ]
     },
     {
      "subject": "COM-0000012",
@@ -181,7 +215,9 @@
      "field": "expiry_date",
      "object": "13/10/2024",
      "object_type": "Date",
-     "evidence": "Policy period 14/10/2023 to 13/10/2024"
+     "evidence": [
+      "Policy period 14/10/2023 to 13/10/2024"
+     ]
     },
     {
      "subject": "COM-0000012",
@@ -190,7 +226,9 @@
      "field": "coverage:Building",
      "object": "Building",
      "object_type": "Coverage",
-     "evidence": "Building €2,000,000.00 €2,500.00"
+     "evidence": [
+      "Building €2,000,000.00 €2,500.00"
+     ]
     },
     {
      "subject": "Building",
@@ -199,7 +237,9 @@
      "field": "limit:Building",
      "object": "€2,000,000.00",
      "object_type": "Money",
-     "evidence": "Building €2,000,000.00 €2,500.00"
+     "evidence": [
+      "Building €2,000,000.00 €2,500.00"
+     ]
     },
     {
      "subject": "Building",
@@ -208,7 +248,9 @@
      "field": "coverage_deductible:Building",
      "object": "€2,500.00",
      "object_type": "Money",
-     "evidence": "Deductible (per occurrence) €2,500.00"
+     "evidence": [
+      "Deductible (per occurrence) €2,500.00"
+     ]
     },
     {
      "subject": "COM-0000012",
@@ -217,7 +259,9 @@
      "field": "coverage:Business personal property",
      "object": "Business personal property",
      "object_type": "Coverage",
-     "evidence": "Business personal property €250,000.00 €2,500.00"
+     "evidence": [
+      "Business personal property €250,000.00 €2,500.00"
+     ]
     },
     {
      "subject": "Business personal property",
@@ -226,7 +270,9 @@
      "field": "limit:Business personal property",
      "object": "€250,000.00",
      "object_type": "Money",
-     "evidence": "Business personal property €250,000.00 €2,500.00"
+     "evidence": [
+      "Business personal property €250,000.00 €2,500.00"
+     ]
     },
     {
      "subject": "Business personal property",
@@ -235,7 +281,9 @@
      "field": "coverage_deductible:Business personal property",
      "object": "€2,500.00",
      "object_type": "Money",
-     "evidence": "Deductible (per occurrence) €2,500.00"
+     "evidence": [
+      "Deductible (per occurrence) €2,500.00"
+     ]
     },
     {
      "subject": "COM-0000012",
@@ -244,7 +292,9 @@
      "field": "coverage:General liability aggregate",
      "object": "General liability aggregate",
      "object_type": "Coverage",
-     "evidence": "General liability aggregate €2,000,000.00 €2,500.00"
+     "evidence": [
+      "General liability aggregate €2,000,000.00 €2,500.00"
+     ]
     },
     {
      "subject": "General liability aggregate",
@@ -253,7 +303,9 @@
      "field": "limit:General liability aggregate",
      "object": "€2,000,000.00",
      "object_type": "Money",
-     "evidence": "Building €2,000,000.00 €2,500.00"
+     "evidence": [
+      "Building €2,000,000.00 €2,500.00"
+     ]
     },
     {
      "subject": "General liability aggregate",
@@ -262,7 +314,9 @@
      "field": "coverage_deductible:General liability aggregate",
      "object": "€2,500.00",
      "object_type": "Money",
-     "evidence": "Deductible (per occurrence) €2,500.00"
+     "evidence": [
+      "Deductible (per occurrence) €2,500.00"
+     ]
     }
    ]
   },
@@ -279,7 +333,9 @@
      "field": "insurer",
      "object": "Meridian Mutual Insurance SE",
      "object_type": "Insurer",
-     "evidence": "Meridian Mutual Insurance SE"
+     "evidence": [
+      "Meridian Mutual Insurance SE"
+     ]
     },
     {
      "subject": "C-1005",
@@ -288,7 +344,9 @@
      "field": "policy_number",
      "object": "MOT-0000117",
      "object_type": "Policy",
-     "evidence": "Re: Settlement of claim C-1005 under policy MOT-0000117"
+     "evidence": [
+      "Re: Settlement of claim C-1005 under policy MOT-0000117"
+     ]
     },
     {
      "subject": "C-1005",
@@ -297,7 +355,9 @@
      "field": "loss_date",
      "object": "03/02/2024",
      "object_type": "Date",
-     "evidence": "03/02/2024. We are pleased to advise that your claim has been approved and resolved."
+     "evidence": [
+      "03/02/2024. We are pleased to advise that your claim has been approved and resolved."
+     ]
     },
     {
      "subject": "C-1005",
@@ -306,7 +366,9 @@
      "field": "letter_date",
      "object": "14/03/2024",
      "object_type": "Date",
-     "evidence": "14/03/2024"
+     "evidence": [
+      "14/03/2024"
+     ]
     },
     {
      "subject": "C-1005",
@@ -315,7 +377,9 @@
      "field": "recipient",
      "object": "Danny Mahedy",
      "object_type": "Person",
-     "evidence": "Danny Mahedy"
+     "evidence": [
+      "Danny Mahedy"
+     ]
     },
     {
      "subject": "C-1005",
@@ -324,7 +388,9 @@
      "field": "signing_adjuster",
      "object": "Buenaventura de Bonet",
      "object_type": "Person",
-     "evidence": "Buenaventura de Bonet"
+     "evidence": [
+      "Buenaventura de Bonet"
+     ]
     },
     {
      "subject": "C-1005",
@@ -333,7 +399,9 @@
      "field": "loss_cause_letter",
      "object": "hail damage",
      "object_type": "TextValue",
-     "evidence": "We have completed our review of your Motor claim for the hail damage loss that occurred on"
+     "evidence": [
+      "We have completed our review of your Motor claim for the hail damage loss that occurred on"
+     ]
     },
     {
      "subject": "C-1005",
@@ -342,7 +410,9 @@
      "field": "settlement_amount",
      "object": "€2,900.00",
      "object_type": "Money",
-     "evidence": "A settlement payment of €2,900.00 has been issued to you, net of your €500.00 policy deductible."
+     "evidence": [
+      "A settlement payment of €2,900.00 has been issued to you, net of your €500.00 policy deductible."
+     ]
     },
     {
      "subject": "C-1005",
@@ -351,7 +421,9 @@
      "field": "settlement_deductible",
      "object": "€500.00",
      "object_type": "Money",
-     "evidence": "A settlement payment of €2,900.00 has been issued to you, net of your €500.00 policy deductible."
+     "evidence": [
+      "A settlement payment of €2,900.00 has been issued to you, net of your €500.00 policy deductible."
+     ]
     },
     {
      "subject": "C-1005",
@@ -360,7 +432,9 @@
      "field": "settlement_status",
      "object": "approved and resolved",
      "object_type": "TextValue",
-     "evidence": "03/02/2024. We are pleased to advise that your claim has been approved and resolved."
+     "evidence": [
+      "03/02/2024. We are pleased to advise that your claim has been approved and resolved."
+     ]
     }
    ]
   }

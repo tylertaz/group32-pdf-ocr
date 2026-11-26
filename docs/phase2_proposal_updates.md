@@ -50,6 +50,20 @@ cached, with model digests, latency and token counts.
 
 Masked and placeholder values and duplicates are rejected, and every rejection reason is recorded.
 
+Evidence may be one span or a list of 1–3 spans, matching how the gold relations store
+evidence. Each span must appear verbatim in the chunk, with its offsets recomputed, so this
+does not loosen grounding. The rule applies to every method, and false-rejection rates are
+reported under both the original single-span rule and the multi-span rule.
+
+The confidence threshold is chosen on development data. If more than 80% of an LLM method's
+confidences share one value, its threshold is set to 0, and the verbalized confidence is
+reported as carrying no signal.
+
+**Hybrid.** A hybrid method keeps every validated baseline triplet and adds validated LLM
+triplets only for (subject, predicate, field) slots that the baseline left empty. It is built
+from cached outputs and scored like every other method. The method that scores best on
+development data after prompt v2 — LLM, baseline or hybrid — is frozen and handed to Phase 3.
+
 **Fine-tuning.** QLoRA fine-tuning was planned only if prompting stopped improving. It was not
 performed: see the report for the hardware and data reasons.
 
@@ -101,7 +115,7 @@ prepared, for Cohen's kappa. Both are pending team labels, and no agreement valu
 Uncertainty follows Phase 1: 95% bootstrap intervals with 5,000 resamples of whole source
 groups and identical draws across methods. Paired Wilcoxon signed-rank tests on group-level F1,
 with Holm correction within each metric and dataset, cover these comparisons:
-- baseline vs each LLM;
+- baseline vs each LLM, and baseline vs each hybrid;
 - Qwen vs Mistral;
 - prompt v2 vs v1;
 - open-ended vs zero-shot ontology (the ontology effect);
@@ -119,4 +133,4 @@ development-only observation, and it is labelled as such. The outcome is stated 
 
 | Member | Role | Deliverables |
 | --- | --- | --- |
-| Prakruti Chaitanya Dangi | Entity and relation extraction, Phase 2 | Minimal insurance and form ontologies with a documented mapping to the reference schema; regex + spaCy baseline; Qwen 2.5 7B and Mistral 7B prompting (ontology-constrained few-shot in two prompt versions, zero-shot ablation, and open-ended) with evidence spans and confidences; grounding validator with rejection reasons; strict/relaxed entity and triplet evaluation with parser and vocabulary ceilings, grouped bootstrap CIs, Holm-corrected Wilcoxon tests and calibration; frozen test evaluation; human-audit and double-annotation tooling (labels pending); validated triplet handoff to Phase 3 and the Phase 2 write-up |
+| Prakruti Chaitanya Dangi | Entity and relation extraction, Phase 2 | Minimal insurance and form ontologies with a documented mapping to the reference schema; regex + spaCy baseline; baseline ∪ LLM hybrid; Qwen 2.5 7B and Mistral 7B prompting (ontology-constrained few-shot in two prompt versions, zero-shot ablation, and open-ended) with evidence spans and confidences; grounding validator with rejection reasons; strict/relaxed entity and triplet evaluation with parser and vocabulary ceilings, grouped bootstrap CIs, Holm-corrected Wilcoxon tests and calibration; frozen test evaluation; human-audit and double-annotation tooling (labels pending); validated triplet handoff to Phase 3 and the Phase 2 write-up |
