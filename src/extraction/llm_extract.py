@@ -55,11 +55,27 @@ def server_info():
     return info
 
 
+# mode -> (system prompt, few-shot file or None, uses ontology)
+# ontology    = prompt v1 + 3 development few-shot examples
+# ontozero    = prompt v1, zero examples (few-shot ablation)
+# ontologyv2  = prompt v2 (single verbatim evidence line, graded confidence) + examples without confidences
+# open        = no ontology, no examples
+MODE_SPEC = {
+    'ontology': ('ontology_v1.txt', 'fewshot_v1.json', True),
+    'ontozero': ('ontology_v1.txt', None, True),
+    'ontologyv2': ('ontology_v2.txt', 'fewshot_v2.json', True),
+    'open': ('open_v1.txt', None, False),
+}
+MODES = tuple(MODE_SPEC)
+
+
 def prompt_files(mode):
-    files = {'system': PROMPTS / f'{mode}_v1.txt', 'repair': PROMPTS / 'repair_v1.txt'}
-    if mode == 'ontology':
-        files['fewshot'] = PROMPTS / 'fewshot_v1.json'
+    system, fewshot, uses_ontology = MODE_SPEC[mode]
+    files = {'system': PROMPTS / system, 'repair': PROMPTS / 'repair_v1.txt'}
+    if uses_ontology:
         files['ontology'] = CONFIG / 'ontology_insurance.json'
+    if fewshot:
+        files['fewshot'] = PROMPTS / fewshot
     return files
 
 
@@ -85,10 +101,10 @@ def build_messages(mode, chunk, ontologies):
     files = prompt_files(mode)
     system = files['system'].read_text(encoding='utf-8')
     messages = []
-    if mode == 'ontology':
+    if MODE_SPEC[mode][2]:
         system = system.replace('{ONTOLOGY}', _ontology_block(ontologies, chunk['dataset']))
         messages.append({'role': 'system', 'content': system})
-        fewshot = json.loads(files['fewshot'].read_text(encoding='utf-8'))
+        fewshot = json.loads(files['fewshot'].read_text(encoding='utf-8')) if 'fewshot' in files else {'examples': []}
         for ex in fewshot['examples']:
             if (ex['dataset'] == 'funsd') != (chunk['dataset'] == 'funsd'):
                 continue

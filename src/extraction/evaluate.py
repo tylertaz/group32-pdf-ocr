@@ -34,12 +34,17 @@ def chunk_counts(preds, gold_entry):
     gold = gold_entry['triplets']
     preds = _supported(preds)
     out = {}
-    for mode in ('strict', 'relaxed', 'endpoint'):
+    for mode in ('strict', 'relaxed', 'endpoint', 'relaxed_noanchor', 'endpoint_noanchor'):
         tp, fp, fn, _ = match_counts(preds, gold, mode)
         out[mode] = (tp, fp, fn)
     observable = [g for g in gold if g['observable']]
     tp, _, fn, _ = match_counts(preds, observable, 'relaxed')
     out['ceiling'] = (tp, 0, fn)
+    tp, _, fn, _ = match_counts(preds, observable, 'endpoint')
+    out['ceiling_pair'] = (tp, 0, fn)
+    pe = entity_sets(preds, 'value', from_triplets=True)
+    ge = entity_sets(gold_entry['entities'], 'value', from_triplets=False)
+    out['entity_value'] = (len(pe & ge), len(pe - ge), len(ge - pe))
     for mode in ('strict', 'relaxed'):
         pe = entity_sets(preds, mode, from_triplets=True)
         ge = entity_sets(gold_entry['entities'], mode, from_triplets=False)
@@ -72,9 +77,16 @@ def summarise(per_chunk, gold_map, ontologies):
     """per_chunk: {chunk_id: counts}. Returns metrics dict."""
     rows = list(per_chunk.values())
     out = {mode: prf(*_sum(rows, mode)) for mode in ('strict', 'relaxed', 'endpoint')}
+    out['pair'] = out['endpoint']  # alias: pair-level (subject value, object value)
+    out['entity_value'] = prf(*_sum(rows, 'entity_value'))
+    out['anchor_dependent_matches'] = {
+        'triplet_relaxed': out['relaxed']['tp'] - _sum(rows, 'relaxed_noanchor')[0],
+        'pair': out['endpoint']['tp'] - _sum(rows, 'endpoint_noanchor')[0]}
     tp, _, fn = _sum(rows, 'ceiling')
     out['observable_only_recall'] = round(tp / (tp + fn), 4) if tp + fn else None
     out['observable_gold'] = tp + fn
+    tp, _, fn = _sum(rows, 'ceiling_pair')
+    out['observable_only_pair_recall'] = round(tp / (tp + fn), 4) if tp + fn else None
     for mode in ('strict', 'relaxed'):
         out['entity_' + mode] = prf(*_sum(rows, 'entity_' + mode))
         by_type = collections.defaultdict(lambda: [0, 0, 0])

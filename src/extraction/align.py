@@ -65,7 +65,18 @@ def endpoint_key(t):
     return (subject, norm_relaxed(t['object']))
 
 
-KEYS = {'strict': strict_key, 'relaxed': relaxed_key, 'endpoint': endpoint_key}
+def relaxed_noanchor_key(t):
+    """Relaxed key without the Document-anchor rule (to count matches that depend on it)."""
+    return (norm_relaxed(t['subject']), t['predicate'], _field_relaxed(t.get('field')), norm_relaxed(t['object']))
+
+
+def pair_noanchor_key(t):
+    return (norm_relaxed(t['subject']), norm_relaxed(t['object']))
+
+
+# 'endpoint' is the pair-level score: (subject value, object value), predicate/field ignored.
+KEYS = {'strict': strict_key, 'relaxed': relaxed_key, 'endpoint': endpoint_key,
+        'relaxed_noanchor': relaxed_noanchor_key, 'endpoint_noanchor': pair_noanchor_key}
 
 
 def match_counts(predicted, gold, mode):
@@ -85,13 +96,16 @@ def match_counts(predicted, gold, mode):
 
 
 def entity_sets(triplets_or_entities, mode, *, from_triplets):
+    """mode: strict (type + text), relaxed (type + normalised text), value (normalised text only;
+    used for open-ended extraction whose types are invented)."""
     out = set()
     norm = norm_ws if mode == 'strict' else norm_relaxed
+    typed = mode != 'value'
     if from_triplets:
         for t in triplets_or_entities:
-            out.add((t['subject_type'], norm(t['subject'])))
-            out.add((t['object_type'], norm(t['object'])))
+            out.add((t['subject_type'] if typed else '*', norm(t['subject'])))
+            out.add((t['object_type'] if typed else '*', norm(t['object'])))
     else:
         for e in triplets_or_entities:
-            out.add((e['type'], norm(e['text'])))
+            out.add((e['type'] if typed else '*', norm(e['text'])))
     return out

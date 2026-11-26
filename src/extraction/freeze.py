@@ -18,8 +18,80 @@ for _model in ('qwen', 'mistral'):
     METHOD_FILES[f'{_model}-ontology'] = CODE + ['src/extraction/llm_extract.py', 'config/prompts/ontology_v1.txt',
                                                  'config/prompts/repair_v1.txt', 'config/prompts/fewshot_v1.json',
                                                  'config/ontology_insurance.json']
+    METHOD_FILES[f'{_model}-ontologyv2'] = CODE + ['src/extraction/llm_extract.py', 'config/prompts/ontology_v2.txt',
+                                                   'config/prompts/repair_v1.txt', 'config/prompts/fewshot_v2.json',
+                                                   'config/ontology_insurance.json']
+    METHOD_FILES[f'{_model}-ontozero'] =CODE + ['src/extraction/llm_extract.py', 'config/prompts/ontology_v1.txt',
+                                                 'config/prompts/repair_v1.txt', 'config/ontology_insurance.json']
     METHOD_FILES[f'{_model}-open'] = CODE + ['src/extraction/llm_extract.py', 'config/prompts/open_v1.txt',
                                              'config/prompts/repair_v1.txt', 'config/ontology_insurance.json']
+
+# Scoring protocol, fixed before any LLM result was inspected (2026-11-25). Stored in the
+# freeze file and checked against the evaluator code hash at test time.
+SCORING_PROTOCOL = {
+    'defined_at': 'before inspecting LLM development results',
+    'triplet_f1': 'Reported for methods whose predicates/fields come from the ontology: baseline, *-ontology, *-ontozero. '
+                  'Correct = subject, predicate, field, object match (strict or relaxed) and the evidence span contains the object.',
+    'pair_f1': 'Reported for ALL methods (like-for-like with open mode): (subject value, object value) pairs, relaxed text, '
+               'predicate and field ignored; evidence must contain the object; Document-anchor subjects match any anchor.',
+    'entity_value_f1': 'Reported for ALL methods: normalised entity values from triplet endpoints vs gold entity values, types ignored.',
+    'entity_f1_typed': 'Strict/relaxed typed entity F1 reported for ontology-typed methods only.',
+    'open_mode_validator': 'Open mode is validated with grounding checks only (JSON, confidence, evidence, subject and object in '
+                           'chunk, masks, duplicates); ontology type/predicate/field checks are skipped and its ontology '
+                           'conformance is not a requirement.',
+    'threshold_selection': 'Per method on development (few-shot chunks excluded): threshold in {0, 0.05, ..., 0.95} '
+                           'maximising relaxed triplet micro-F1 (pair micro-F1 for open mode); ties -> lowest threshold.',
+    'anchor_rule':'Relaxed matching lets a Document subject match any Document subject on the same chunk; '
+                   'the number of matches that depend on this rule is reported.',
+    'comparisons': {
+        'triplet_relaxed': [['qwen-ontology', 'baseline'], ['mistral-ontology', 'baseline'], ['qwen-ontology', 'mistral-ontology'],
+                            ['qwen-ontology', 'qwen-ontozero']],
+        'pair': [['qwen-ontology', 'baseline'], ['mistral-ontology', 'baseline'], ['qwen-ontology', 'mistral-ontology'],
+                 ['qwen-ontozero', 'qwen-open'], ['qwen-ontology', 'qwen-ontozero'], ['qwen-ontology', 'qwen-open'],
+                 ['mistral-ontology', 'mistral-open']],
+        'notes': 'qwen-ontozero vs qwen-open = ontology effect; qwen-ontology vs qwen-ontozero = few-shot effect. '
+                 'Holm correction within each family (metric x dataset).',
+    },
+    'evaluator_files': ['src/extraction/align.py', 'src/extraction/evaluate.py', 'scripts/run_phase2.py'],
+}
+
+
+PROTOCOL_AMENDMENTS = [{
+    'reason': 'Prompt iteration v2 added after inspecting v1 ontology-mode development results (constant 0.95 '
+              'confidences copied from few-shot examples; stitched multi-line evidence). Development-only change.',
+    'adds_methods': ['qwen-ontologyv2', 'mistral-ontologyv2'],
+    'adds_comparisons': {'triplet_relaxed': [['qwen-ontologyv2', 'qwen-ontology'], ['mistral-ontologyv2', 'mistral-ontology']],
+                         'pair': [['qwen-ontologyv2', 'qwen-ontology'], ['mistral-ontologyv2', 'mistral-ontology']]},
+    'final_comparisons_rule': 'For each model, the ontology-mode prompt version with the higher development relaxed triplet F1 '
+                              'is that model\'s frozen ontology method; baseline/model/mode comparisons use it.',
+}]
+
+
+def comparisons():
+    """Comparison families: original protocol plus amendments."""
+    fam = {k: [list(p) for p in v] for k, v in SCORING_PROTOCOL['comparisons'].items() if k != 'notes'}
+    for a in PROTOCOL_AMENDMENTS:
+        for k, v in a['adds_comparisons'].items():
+            fam[k] += v
+    return fam
+
+
+def record_amendments():
+    data = load()
+    have = data.setdefault('scoring_protocol_amendments', [])
+    for a in PROTOCOL_AMENDMENTS:
+        if not any(x['reason'] == a['reason'] for x in have):
+            have.append({**a, 'recorded_at': time.strftime('%Y-%m-%dT%H:%M:%S%z')})
+    FREEZE.write_text(json.dumps(data, indent=1, sort_keys=True) + '\n', encoding='utf-8')
+    return have
+
+
+def record_protocol():
+    data = load()
+    if 'scoring_protocol' not in data:
+        data['scoring_protocol'] = {**SCORING_PROTOCOL, 'recorded_at': time.strftime('%Y-%m-%dT%H:%M:%S%z')}
+        FREEZE.write_text(json.dumps(data, indent=1, sort_keys=True) + '\n', encoding='utf-8')
+    return data['scoring_protocol']
 
 
 def load():

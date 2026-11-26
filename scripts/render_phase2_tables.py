@@ -27,6 +27,29 @@ def main():
            f"(few-shot chunks, development only). Unreferenced chunks (extracted, not scored): {len(rep['unreferenced_chunks'])}. "
            f"Not run: {rep['not_run'] or 'none'}.", '']
     datasets = sorted({ds for m in rep['methods'].values() for ds in m['metrics']})
+    out += ['## Comparison summary', '',
+            'Pair F1 = (subject value, object value), relaxed, predicate/field ignored; reported for every method. '
+            'Triplet F1 is reported only for methods using the ontology vocabulary (— for open mode). '
+            'Open mode is validated with grounding checks only. Unsupported = evidence, subject or object not found in the chunk.', '']
+    for ds in datasets:
+        out += [f'### {ds}', '',
+                '| Method | Thr. | Pair F1 [95% CI] | Triplet F1 relaxed [95% CI] | Triplet F1 strict | Entity-value F1 | Unsupported before → after | JSON failures (chunks) | Mean latency (s) | Anchor-dependent matches (triplet / pair) |',
+                '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |']
+        for method, r in rep['methods'].items():
+            m = r['metrics'].get(ds)
+            if not m:
+                continue
+            h = r['hallucination'].get(ds, {})
+            trip = r.get('triplet_f1_reported', True)
+            rt = r.get('runtime') or {}
+            ad = m.get('anchor_dependent_matches', {})
+            out.append(
+                f"| {method} | {r['threshold']:.2f} | {f(m['endpoint']['f1'])} {ci(st, ds, 'endpoint', method)} | "
+                + (f"{f(m['relaxed']['f1'])} {ci(st, ds, 'relaxed', method)} | {f(m['strict']['f1'])}" if trip else '— | —')
+                + f" | {f(m.get('entity_value', {}).get('f1'))} | {f(h.get('unsupported_rate_before'))} → {f(h.get('unsupported_rate_after'))} | "
+                f"{h.get('json_failed_chunks', 0)}/{h.get('chunks', 0)} | {rt.get('mean_latency_s', '—')} | "
+                f"{ad.get('triplet_relaxed', '—') if trip else '—'} / {ad.get('pair', '—')} |")
+        out.append('')
     for ds in datasets:
         groups = st.get(ds, {}).get('relaxed', {}).get('groups')
         out += [f'## {ds} (source groups: {groups})', '',
@@ -35,6 +58,9 @@ def main():
         for method, r in rep['methods'].items():
             m = r['metrics'].get(ds)
             if not m:
+                continue
+            if not r.get('triplet_f1_reported', True):
+                out.append(f"| {method} | {r['threshold']:.2f} | — | — | — | — | {f(m.get('observable_only_pair_recall'))} (pair) | {f(m['endpoint']['f1'])} | — | — |")
                 continue
             out.append(f"| {method} | {r['threshold']:.2f} | {f(m['relaxed']['f1'])} {ci(st, ds, 'relaxed', method)} | "
                        f"{f(m['strict']['f1'])} {ci(st, ds, 'strict', method)} | {f(m['relaxed']['precision'])} | {f(m['relaxed']['recall'])} | "
@@ -57,9 +83,11 @@ def main():
             h = r['hallucination'].get(ds)
             if h:
                 out.append(f"| {method} | {', '.join(f'{k}: {v}' for k, v in sorted(h['rejections_primary'].items(), key=lambda kv: -kv[1])) or '—'} |")
-        tests = st.get(ds, {}).get('relaxed', {}).get('paired_tests_holm', [])
-        if tests:
-            out += ['', '| Comparison (relaxed F1) | Mean group ΔF1 | Corpus ΔF1 95% CI | Wilcoxon p | Holm p | Groups |',
+        for mode, label in (('relaxed', 'triplet F1 relaxed'), ('endpoint', 'pair F1')):
+            tests = st.get(ds, {}).get(mode, {}).get('paired_tests_holm', [])
+            if not tests:
+                continue
+            out += ['', f'| Comparison ({label}) | Mean group ΔF1 | Corpus ΔF1 95% CI | Wilcoxon p | Holm p | Groups |',
                     '| --- | ---: | ---: | ---: | ---: | ---: |']
             for t in tests:
                 out.append(f"| {t['a']} vs {t['b']} | {t['mean_group_f1_diff']:+.3f} | [{t['corpus_f1_delta_ci95'][0]:+.3f}, {t['corpus_f1_delta_ci95'][1]:+.3f}] | "

@@ -1,5 +1,10 @@
 {
- "created": "2026-11-25T21:00:16-0700",
+ "created": "2026-11-25T21:57:07-0700",
+ "evaluator_sha256": {
+  "scripts/run_phase2.py": "2206a08d010ebf6f3e3ff02b9a6709c3c6434938f68d548c4950f61c0bda4929",
+  "src/extraction/align.py": "a4518c19a3546aa2e096445fada54d9ae0b03b6b6bf368a51a1eb6ad2f990270",
+  "src/extraction/evaluate.py": "c822b566bfb59590214c578691de9a8189724f5af4e659196111e4c20d708e45"
+ },
  "excluded_from_scoring": [
   "DOC-C-1005-SETTLEMENT:p1:c1",
   "DOC-C-1047-FNOL:p1:c1",
@@ -11,7 +16,7 @@
    "calibration": null,
    "error_analysis": {
     "fn:missed": {
-     "count": 49,
+     "count": 50,
      "examples": [
       {
        "chunk_id": "DOC-C-1002-FNOL-SCAN:p1:c1",
@@ -43,7 +48,7 @@
      ]
     },
     "fn:ocr_error": {
-     "count": 42,
+     "count": 41,
      "examples": [
       {
        "chunk_id": "DOC-C-1009-SETTLEMENT-SCAN:p1:c1",
@@ -66,8 +71,8 @@
       {
        "chunk_id": "funsd-0000989556:p1:c1",
        "gold": {
-        "field": "place_of_manufacture",
-        "object": "NICOSIA",
+        "field": "prepared_by",
+        "object": "M. HAMERTON",
         "predicate": "has_field",
         "subject": "PRODUCT SPECIFICATION"
        }
@@ -228,6 +233,10 @@
    },
    "metrics": {
     "funsd": {
+     "anchor_dependent_matches": {
+      "pair": 0,
+      "triplet_relaxed": 0
+     },
      "chunks": 4,
      "endpoint": {
       "f1": 0.0,
@@ -369,9 +378,26 @@
        "tp": 0
       }
      },
+     "entity_value": {
+      "f1": 0.0,
+      "fn": 22,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
      "gold_triplets": 18,
-     "observable_gold": 0,
-     "observable_only_recall": null,
+     "observable_gold": 1,
+     "observable_only_pair_recall": 0.0,
+     "observable_only_recall": 0.0,
+     "pair": {
+      "f1": 0.0,
+      "fn": 18,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
      "relaxed": {
       "f1": 0.0,
       "fn": 18,
@@ -395,6 +421,10 @@
      }
     },
     "massmutual": {
+     "anchor_dependent_matches": {
+      "pair": 0,
+      "triplet_relaxed": 0
+     },
      "chunks": 6,
      "endpoint": {
       "f1": 0.32,
@@ -568,9 +598,26 @@
        "tp": 4
       }
      },
+     "entity_value": {
+      "f1": 0.3704,
+      "fn": 34,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.2273,
+      "tp": 10
+     },
      "gold_triplets": 42,
      "observable_gold": 41,
+     "observable_only_pair_recall": 0.1951,
      "observable_only_recall": 0.1951,
+     "pair": {
+      "f1": 0.32,
+      "fn": 34,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.1905,
+      "tp": 8
+     },
      "relaxed": {
       "f1": 0.32,
       "fn": 34,
@@ -594,6 +641,10 @@
      }
     },
     "strata": {
+     "anchor_dependent_matches": {
+      "pair": 0,
+      "triplet_relaxed": 0
+     },
      "chunks": 26,
      "endpoint": {
       "f1": 0.8911,
@@ -815,9 +866,26 @@
        "tp": 2
       }
      },
+     "entity_value": {
+      "f1": 0.9124,
+      "fn": 35,
+      "fp": 13,
+      "precision": 0.9506,
+      "recall": 0.8772,
+      "tp": 250
+     },
      "gold_triplets": 268,
      "observable_gold": 235,
+     "observable_only_pair_recall": 0.9319,
      "observable_only_recall": 0.9319,
+     "pair": {
+      "f1": 0.8911,
+      "fn": 39,
+      "fp": 17,
+      "precision": 0.9309,
+      "recall": 0.8545,
+      "tp": 229
+     },
      "relaxed": {
       "f1": 0.8911,
       "fn": 39,
@@ -845,7 +913,7 @@
    "threshold": 0.65,
    "threshold_curve": [
     {
-     "by_dataset_relaxed_f1": {
+     "by_dataset_f1": {
       "funsd": 0.0,
       "massmutual": 0.32,
       "strata": 0.8911
@@ -853,13 +921,14 @@
      "f1": 0.8075,
      "fn": 91,
      "fp": 22,
+     "metric": "relaxed",
      "precision": 0.9151,
      "recall": 0.7226,
      "threshold": 0.0,
      "tp": 237
     },
     {
-     "by_dataset_relaxed_f1": {
+     "by_dataset_f1": {
       "funsd": 0.0,
       "massmutual": 0.32,
       "strata": 0.8911
@@ -867,13 +936,14 @@
      "f1": 0.8075,
      "fn": 91,
      "fp": 22,
+     "metric": "relaxed",
      "precision": 0.9151,
      "recall": 0.7226,
      "threshold": 0.05,
      "tp": 237
     },
     {
-     "by_dataset_relaxed_f1": {
+     "by_dataset_f1": {
       "funsd": 0.0,
       "massmutual": 0.32,
       "strata": 0.8911
@@ -881,13 +951,14 @@
      "f1": 0.8075,
      "fn": 91,
      "fp": 22,
+     "metric": "relaxed",
      "precision": 0.9151,
      "recall": 0.7226,
      "threshold": 0.1,
      "tp": 237
     },
     {
-     "by_dataset_relaxed_f1": {
+     "by_dataset_f1": {
       "funsd": 0.0,
       "massmutual": 0.32,
       "strata": 0.8911
@@ -895,13 +966,14 @@
      "f1": 0.8075,
      "fn": 91,
      "fp": 22,
+     "metric": "relaxed",
      "precision": 0.9151,
      "recall": 0.7226,
      "threshold": 0.15,
      "tp": 237
     },
     {
-     "by_dataset_relaxed_f1": {
+     "by_dataset_f1": {
       "funsd": 0.0,
       "massmutual": 0.32,
       "strata": 0.8911
@@ -909,13 +981,14 @@
      "f1": 0.8075,
      "fn": 91,
      "fp": 22,
+     "metric": "relaxed",
      "precision": 0.9151,
      "recall": 0.7226,
      "threshold": 0.2,
      "tp": 237
     },
     {
-     "by_dataset_relaxed_f1": {
+     "by_dataset_f1": {
       "funsd": 0.0,
       "massmutual": 0.32,
       "strata": 0.8911
@@ -923,13 +996,14 @@
      "f1": 0.8075,
      "fn": 91,
      "fp": 22,
+     "metric": "relaxed",
      "precision": 0.9151,
      "recall": 0.7226,
      "threshold": 0.25,
      "tp": 237
     },
     {
-     "by_dataset_relaxed_f1": {
+     "by_dataset_f1": {
       "funsd": 0.0,
       "massmutual": 0.32,
       "strata": 0.8911
@@ -937,13 +1011,14 @@
      "f1": 0.8075,
      "fn": 91,
      "fp": 22,
+     "metric": "relaxed",
      "precision": 0.9151,
      "recall": 0.7226,
      "threshold": 0.3,
      "tp": 237
     },
     {
-     "by_dataset_relaxed_f1": {
+     "by_dataset_f1": {
       "funsd": 0.0,
       "massmutual": 0.32,
       "strata": 0.8911
@@ -951,13 +1026,14 @@
      "f1": 0.8075,
      "fn": 91,
      "fp": 22,
+     "metric": "relaxed",
      "precision": 0.9151,
      "recall": 0.7226,
      "threshold": 0.35,
      "tp": 237
     },
     {
-     "by_dataset_relaxed_f1": {
+     "by_dataset_f1": {
       "funsd": 0.0,
       "massmutual": 0.32,
       "strata": 0.8911
@@ -965,13 +1041,14 @@
      "f1": 0.8075,
      "fn": 91,
      "fp": 22,
+     "metric": "relaxed",
      "precision": 0.9151,
      "recall": 0.7226,
      "threshold": 0.4,
      "tp": 237
     },
     {
-     "by_dataset_relaxed_f1": {
+     "by_dataset_f1": {
       "funsd": 0.0,
       "massmutual": 0.32,
       "strata": 0.8911
@@ -979,13 +1056,14 @@
      "f1": 0.8075,
      "fn": 91,
      "fp": 22,
+     "metric": "relaxed",
      "precision": 0.9151,
      "recall": 0.7226,
      "threshold": 0.45,
      "tp": 237
     },
     {
-     "by_dataset_relaxed_f1": {
+     "by_dataset_f1": {
       "funsd": 0.0,
       "massmutual": 0.32,
       "strata": 0.8911
@@ -993,13 +1071,14 @@
      "f1": 0.8075,
      "fn": 91,
      "fp": 22,
+     "metric": "relaxed",
      "precision": 0.9151,
      "recall": 0.7226,
      "threshold": 0.5,
      "tp": 237
     },
     {
-     "by_dataset_relaxed_f1": {
+     "by_dataset_f1": {
       "funsd": 0.0,
       "massmutual": 0.32,
       "strata": 0.8911
@@ -1007,13 +1086,14 @@
      "f1": 0.8075,
      "fn": 91,
      "fp": 22,
+     "metric": "relaxed",
      "precision": 0.9151,
      "recall": 0.7226,
      "threshold": 0.55,
      "tp": 237
     },
     {
-     "by_dataset_relaxed_f1": {
+     "by_dataset_f1": {
       "funsd": 0.0,
       "massmutual": 0.32,
       "strata": 0.8911
@@ -1021,13 +1101,14 @@
      "f1": 0.8075,
      "fn": 91,
      "fp": 22,
+     "metric": "relaxed",
      "precision": 0.9151,
      "recall": 0.7226,
      "threshold": 0.6,
      "tp": 237
     },
     {
-     "by_dataset_relaxed_f1": {
+     "by_dataset_f1": {
       "funsd": 0.0,
       "massmutual": 0.32,
       "strata": 0.8911
@@ -1035,13 +1116,14 @@
      "f1": 0.8144,
      "fn": 91,
      "fp": 17,
+     "metric": "relaxed",
      "precision": 0.9331,
      "recall": 0.7226,
      "threshold": 0.65,
      "tp": 237
     },
     {
-     "by_dataset_relaxed_f1": {
+     "by_dataset_f1": {
       "funsd": 0.0,
       "massmutual": 0.32,
       "strata": 0.8911
@@ -1049,13 +1131,14 @@
      "f1": 0.8144,
      "fn": 91,
      "fp": 17,
+     "metric": "relaxed",
      "precision": 0.9331,
      "recall": 0.7226,
      "threshold": 0.7,
      "tp": 237
     },
     {
-     "by_dataset_relaxed_f1": {
+     "by_dataset_f1": {
       "funsd": 0.0,
       "massmutual": 0.32,
       "strata": 0.8911
@@ -1063,13 +1146,14 @@
      "f1": 0.8144,
      "fn": 91,
      "fp": 17,
+     "metric": "relaxed",
      "precision": 0.9331,
      "recall": 0.7226,
      "threshold": 0.75,
      "tp": 237
     },
     {
-     "by_dataset_relaxed_f1": {
+     "by_dataset_f1": {
       "funsd": 0.0,
       "massmutual": 0.32,
       "strata": 0.8867
@@ -1077,13 +1161,14 @@
      "f1": 0.8103,
      "fn": 93,
      "fp": 17,
+     "metric": "relaxed",
      "precision": 0.9325,
      "recall": 0.7165,
      "threshold": 0.8,
      "tp": 235
     },
     {
-     "by_dataset_relaxed_f1": {
+     "by_dataset_f1": {
       "funsd": 0.0,
       "massmutual": 0.32,
       "strata": 0.846
@@ -1091,13 +1176,14 @@
      "f1": 0.7712,
      "fn": 114,
      "fp": 13,
+     "metric": "relaxed",
      "precision": 0.9427,
      "recall": 0.6524,
      "threshold": 0.85,
      "tp": 214
     },
     {
-     "by_dataset_relaxed_f1": {
+     "by_dataset_f1": {
       "funsd": 0.0,
       "massmutual": 0.1333,
       "strata": 0.6921
@@ -1105,13 +1191,14 @@
      "f1": 0.6141,
      "fn": 180,
      "fp": 6,
+     "metric": "relaxed",
      "precision": 0.961,
      "recall": 0.4512,
      "threshold": 0.9,
      "tp": 148
     },
     {
-     "by_dataset_relaxed_f1": {
+     "by_dataset_f1": {
       "funsd": 0.0,
       "massmutual": 0.1333,
       "strata": 0.5243
@@ -1119,20 +1206,2995 @@
      "f1": 0.4619,
      "fn": 228,
      "fp": 5,
+     "metric": "relaxed",
      "precision": 0.9524,
      "recall": 0.3049,
      "threshold": 0.95,
      "tp": 100
     }
-   ]
+   ],
+   "triplet_f1_reported": true
+  },
+  "mistral-ontology": {
+   "calibration": {
+    "ece": 0.2998,
+    "n": 227,
+    "table": [
+     {
+      "bin": [
+       0.0,
+       0.1
+      ],
+      "n": 0
+     },
+     {
+      "bin": [
+       0.1,
+       0.2
+      ],
+      "n": 0
+     },
+     {
+      "bin": [
+       0.2,
+       0.3
+      ],
+      "n": 0
+     },
+     {
+      "bin": [
+       0.3,
+       0.4
+      ],
+      "n": 0
+     },
+     {
+      "bin": [
+       0.4,
+       0.5
+      ],
+      "n": 0
+     },
+     {
+      "bin": [
+       0.5,
+       0.6
+      ],
+      "n": 0
+     },
+     {
+      "bin": [
+       0.6,
+       0.7
+      ],
+      "n": 0
+     },
+     {
+      "bin": [
+       0.7,
+       0.8
+      ],
+      "n": 0
+     },
+     {
+      "bin": [
+       0.8,
+       0.9
+      ],
+      "n": 0
+     },
+     {
+      "accuracy": 0.6564,
+      "bin": [
+       0.9,
+       1.0
+      ],
+      "mean_confidence": 0.9562,
+      "n": 227
+     }
+    ]
+   },
+   "error_analysis": {
+    "fn:missed": {
+     "count": 82,
+     "examples": [
+      {
+       "chunk_id": "DOC-C-1001-FNOL-SCAN:p1:c1",
+       "gold": {
+        "field": "reserve_amount",
+        "object": "€53,550.00",
+        "predicate": "has_field",
+        "subject": "C-1001"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1007-ACCIDENT-SCAN:p1:c1",
+       "gold": {
+        "field": "accident_date",
+        "object": "21/04/2024",
+        "predicate": "has_field",
+        "subject": "C-1007"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1002-FNOL:p1:c1",
+       "gold": {
+        "field": "insured_person",
+        "object": "Franco Gualandi-Battisti",
+        "predicate": "has_field",
+        "subject": "C-1002"
+       }
+      }
+     ]
+    },
+    "fn:missing_table_row": {
+     "count": 2,
+     "examples": [
+      {
+       "chunk_id": "DOC-COM-0000012-DEC:p1:c1",
+       "gold": {
+        "field": "limit:General liability aggregate",
+        "object": "€2,000,000.00",
+        "predicate": "limit",
+        "subject": "General liability aggregate"
+       }
+      },
+      {
+       "chunk_id": "DOC-COM-0000012-DEC:p1:c1",
+       "gold": {
+        "field": "limit:Business personal property",
+        "object": "€250,000.00",
+        "predicate": "limit",
+        "subject": "Business personal property"
+       }
+      }
+     ]
+    },
+    "fn:ocr_error": {
+     "count": 50,
+     "examples": [
+      {
+       "chunk_id": "DOC-COM-0000012-ENDORSEMENTS:p1:c1",
+       "gold": {
+        "field": "endorsement_description",
+        "object": "Equipment Breakdown — sudden mechanical or electrical breakdown of covered equipment.",
+        "predicate": "has_field",
+        "subject": "COM-0000012"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1000-FNOL-SCAN:p1:c1",
+       "gold": {
+        "field": "email",
+        "object": "carolina01@example.net",
+        "predicate": "has_field",
+        "subject": "C-1000"
+       }
+      },
+      {
+       "chunk_id": "funsd-0001118259:p1:c1",
+       "gold": {
+        "field": "revision_date",
+        "object": "05/11/95",
+        "predicate": "has_field",
+        "subject": "Reconstituted Tobacco Leaf Substitutions"
+       }
+      }
+     ]
+    },
+    "fn:rejected_by_validator": {
+     "count": 22,
+     "examples": [
+      {
+       "chunk_id": "DOC-C-1002-FNOL-SCAN:p1:c1",
+       "gold": {
+        "field": "line_of_business",
+        "object": "Household",
+        "predicate": "has_field",
+        "subject": "C-1002"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1002-FNOL-SCAN:p1:c1",
+       "gold": {
+        "field": "reported_date",
+        "object": "24/06/2024",
+        "predicate": "has_field",
+        "subject": "C-1002"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1006-ACCIDENT:p1:c1",
+       "gold": {
+        "field": "driver",
+        "object": "Gianfranco Cilea",
+        "predicate": "has_field",
+        "subject": "C-1006"
+       }
+      }
+     ]
+    },
+    "fn:wrong_field": {
+     "count": 7,
+     "examples": [
+      {
+       "chunk_id": "DOC-C-1007-ACCIDENT:p1:c1",
+       "gold": {
+        "field": "accident_date",
+        "object": "21/04/2024",
+        "predicate": "has_field",
+        "subject": "C-1007"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1006-ACCIDENT:p1:c1",
+       "gold": {
+        "field": "accident_cause",
+        "object": "hail damage",
+        "predicate": "has_field",
+        "subject": "C-1006"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1004-DENIAL-SCAN:p1:c1",
+       "gold": {
+        "field": "loss_cause_letter",
+        "object": "equipment breakdown",
+        "predicate": "has_field",
+        "subject": "C-1004"
+       }
+      }
+     ]
+    },
+    "fn:wrong_subject": {
+     "count": 8,
+     "examples": [
+      {
+       "chunk_id": "massmutual-proposal:p1:c1",
+       "gold": {
+        "field": "situs_state",
+        "object": "New York",
+        "predicate": "has_field",
+        "subject": "MassMutual"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1006-ACCIDENT:p1:c1",
+       "gold": {
+        "field": "third_party",
+        "object": "No third party involved.",
+        "predicate": "has_field",
+        "subject": "C-1006"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1007-ACCIDENT:p1:c1",
+       "gold": {
+        "field": "vehicle",
+        "object": "BMW 3 Series (2008, white)",
+        "predicate": "has_field",
+        "subject": "C-1007"
+       }
+      }
+     ]
+    },
+    "fp:evidence_does_not_contain_object": {
+     "count": 8,
+     "examples": [
+      {
+       "chunk_id": "DOC-C-1007-ACCIDENT:p1:c1",
+       "pred": {
+        "evidence": "VEHICLE BMW 3 Series (2008, white)",
+        "field": "registration",
+        "object": "PM-7984-VD",
+        "predicate": "has_field",
+        "subject": "MOT-0000024"
+       }
+      },
+      {
+       "chunk_id": "massmutual-proposal:p3:c1",
+       "pred": {
+        "evidence": "MassMutual@WORK Group Whole Life Insurance provides coverage at a set premium, builds cash value over time that your Employees can borrow from1 and pays a death benefit.",
+        "field": "coverage:Guaranteed death benefit",
+        "object": "Guaranteed death benefit",
+        "predicate": "provides_coverage",
+        "subject": "Group Whole Life Insurance"
+       }
+      },
+      {
+       "chunk_id": "funsd-0001118259:p1:c1",
+       "pred": {
+        "evidence": "]",
+        "field": "unknown_2",
+        "object": "]",
+        "predicate": "has_field",
+        "subject": "]"
+       }
+      }
+     ]
+    },
+    "fp:outside_annotation_scope_or_invented": {
+     "count": 33,
+     "examples": [
+      {
+       "chunk_id": "DOC-C-1007-ACCIDENT:p1:c1",
+       "pred": {
+        "evidence": "Vehicle A — insured Vehicle B — other party",
+        "field": "coverage:Vehicle A",
+        "object": "Vehicle A",
+        "predicate": "provides_coverage",
+        "subject": "MOT-0000024"
+       }
+      },
+      {
+       "chunk_id": "massmutual-proposal:p3:c1",
+       "pred": {
+        "evidence": "[2] Dividends are not guaranteed. The certificate is eligible to receive dividends beginning on the second anniversary.",
+        "field": "dividend_start",
+        "object": "2",
+        "predicate": "has_field",
+        "subject": "Group Whole Life Insurance"
+       }
+      },
+      {
+       "chunk_id": "funsd-0000999294:p1:c1",
+       "pred": {
+        "evidence": "GIGARETIEE",
+        "field": "product_category",
+        "object": "GIGARETIEE",
+        "predicate": "has_field",
+        "subject": "poe ® g2y"
+       }
+      }
+     ]
+    },
+    "fp:wrong_field_or_subject": {
+     "count": 17,
+     "examples": [
+      {
+       "chunk_id": "DOC-C-1007-ACCIDENT-SCAN:p1:c1",
+       "pred": {
+        "evidence": "DATE OF AC 10M POL\n21/04/2024 theft Goanderen (Netherlands) HOT-0000024",
+        "field": "loss_cause",
+        "object": "theft",
+        "predicate": "has_field",
+        "subject": "C-1007"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1006-ACCIDENT:p1:c1",
+       "pred": {
+        "evidence": "REGISTRATION TP-9214-EB",
+        "field": "registration",
+        "object": "TP-9214-EB",
+        "predicate": "has_field",
+        "subject": "MOT-0000045"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1006-ACCIDENT:p1:c1",
+       "pred": {
+        "evidence": "VEHICLE BMW 3 Series (2014, silver)",
+        "field": "vehicle",
+        "object": "BMW 3 Series (2014, silver)",
+        "predicate": "has_field",
+        "subject": "MOT-0000045"
+       }
+      }
+     ]
+    },
+    "fp:wrong_value": {
+     "count": 11,
+     "examples": [
+      {
+       "chunk_id": "DOC-C-1000-FNOL-SCAN:p1:c1",
+       "pred": {
+        "evidence": "Email carolina01@exampie.net",
+        "field": "email",
+        "object": "carolina01@exampie.net",
+        "predicate": "has_field",
+        "subject": "C-1000"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1008-DENIAL-SCAN:p1:c1",
+       "pred": {
+        "evidence": "The basis for this determination is that the loss occurred outside the effective period of coverage.",
+        "field": "denial_reason",
+        "object": "loss occurred outside the effective period of coverage",
+        "predicate": "has_field",
+        "subject": "C-1008"
+       }
+      },
+      {
+       "chunk_id": "massmutual-proposal:p5:c1",
+       "pred": {
+        "evidence": "Product Group Whole Life",
+        "field": "product",
+        "object": "Product Group Whole Life",
+        "predicate": "has_field",
+        "subject": "Group Whole Life Insurance Proposal"
+       }
+      }
+     ]
+    },
+    "rejected:invented_value": {
+     "count": 5,
+     "examples": [
+      {
+       "chunk_id": "DOC-C-1007-ACCIDENT:p1:c1",
+       "raw": {
+        "confidence": 0.95,
+        "evidence": "Vehicle A — insured Vehicle B — other party",
+        "field": "limit:Vehicle A",
+        "object": "Not specified",
+        "object_type": "Money",
+        "predicate": "limit",
+        "subject": "Vehicle A",
+        "subject_type": "Coverage"
+       }
+      },
+      {
+       "chunk_id": "massmutual-proposal:p5:c1",
+       "raw": {
+        "confidence": 0.95,
+        "evidence": "Minimum $10,000 in increments of $5,000 up to:",
+        "field": "minimum_face_amount",
+        "object": "€10,000",
+        "object_type": "Money",
+        "predicate": "has_field",
+        "subject": "Group Whole Life Insurance Proposal",
+        "subject_type": "Document"
+       }
+      },
+      {
+       "chunk_id": "massmutual-proposal:p3:c1",
+       "raw": {
+        "confidence": 0.95,
+        "evidence": "MassMutual@WORK Group Whole Life Insurance provides coverage at a set premium, builds cash value over time that your Employees can borrow from1 and pays a death benefit.",
+        "field": "coverage:Terminal Illness: The Accelerated Death Benefit for Terminal Illness",
+        "object": "Terminal Illness: The Accelerated Death Benefit for Terminal Illness",
+        "object_type": "Coverage",
+        "predicate": "provides_coverage",
+        "subject": "Group Whole Life Insurance",
+        "subject_type": "Product"
+       }
+      }
+     ]
+    }
+   },
+   "extraction_method": "mistral:7b-instruct@6577803aa9a0/Q4_K_M/ontology/v1",
+   "hallucination": {
+    "funsd": {
+     "accepted": 29,
+     "accepted_object_not_in_evidence_rate": 0.0345,
+     "chunks": 4,
+     "evidence_normalization_rate": 0.069,
+     "false_rejection_rate": null,
+     "gold_matching_raw": 0,
+     "gold_matching_rejected": 0,
+     "json_failed_chunks": 0,
+     "json_repaired_chunks": 0,
+     "object_casefold_rate": 0.0,
+     "raw_wellformed_triplets": 56,
+     "rejections_all_reasons": {
+      "evidence_not_found": 4,
+      "low_confidence": 10,
+      "object_not_in_chunk": 3,
+      "subject_not_in_chunk": 23
+     },
+     "rejections_primary": {
+      "evidence_not_found": 4,
+      "low_confidence": 10,
+      "subject_not_in_chunk": 13
+     },
+     "subject_casefold_rate": 0.0,
+     "unsupported_rate_after": 0.0,
+     "unsupported_rate_before": 0.4643
+    },
+    "massmutual": {
+     "accepted": 15,
+     "accepted_object_not_in_evidence_rate": 0.4,
+     "chunks": 6,
+     "evidence_normalization_rate": 0.6,
+     "false_rejection_rate": 0.5,
+     "gold_matching_raw": 2,
+     "gold_matching_rejected": 1,
+     "json_failed_chunks": 0,
+     "json_repaired_chunks": 0,
+     "object_casefold_rate": 0.0,
+     "raw_wellformed_triplets": 64,
+     "rejections_all_reasons": {
+      "evidence_not_found": 10,
+      "field_not_in_vocabulary": 35,
+      "object_not_in_chunk": 12,
+      "predicate_not_in_ontology": 5,
+      "type_not_in_ontology": 5
+     },
+     "rejections_primary": {
+      "evidence_not_found": 3,
+      "field_not_in_vocabulary": 33,
+      "object_not_in_chunk": 3,
+      "predicate_not_in_ontology": 5,
+      "type_not_in_ontology": 5
+     },
+     "subject_casefold_rate": 0.0,
+     "unsupported_rate_after": 0.0,
+     "unsupported_rate_before": 0.2188
+    },
+    "strata": {
+     "accepted": 182,
+     "accepted_object_not_in_evidence_rate": 0.0495,
+     "chunks": 26,
+     "evidence_normalization_rate": 0.0989,
+     "false_rejection_rate": 0.1381,
+     "gold_matching_raw": 181,
+     "gold_matching_rejected": 25,
+     "json_failed_chunks": 0,
+     "json_repaired_chunks": 0,
+     "object_casefold_rate": 0.0055,
+     "raw_wellformed_triplets": 267,
+     "rejections_all_reasons": {
+      "evidence_not_found": 28,
+      "field_not_in_vocabulary": 49,
+      "object_not_in_chunk": 2,
+      "predicate_not_in_ontology": 1,
+      "subject_not_in_chunk": 8
+     },
+     "rejections_primary": {
+      "evidence_not_found": 25,
+      "field_not_in_vocabulary": 49,
+      "object_not_in_chunk": 2,
+      "predicate_not_in_ontology": 1,
+      "subject_not_in_chunk": 8
+     },
+     "subject_casefold_rate": 0.0,
+     "unsupported_rate_after": 0.0,
+     "unsupported_rate_before": 0.1423
+    }
+   },
+   "metrics": {
+    "funsd": {
+     "anchor_dependent_matches": {
+      "pair": 0,
+      "triplet_relaxed": 0
+     },
+     "chunks": 4,
+     "endpoint": {
+      "f1": 0.0,
+      "fn": 18,
+      "fp": 29,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "entity_relaxed": {
+      "f1": 0.0,
+      "fn": 22,
+      "fp": 40,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "entity_relaxed_by_type": {
+      "Date": {
+       "f1": 0.0,
+       "fn": 4,
+       "fp": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Document": {
+       "f1": 0.0,
+       "fn": 4,
+       "fp": 11,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Identifier": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 2,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Money": {
+       "f1": 0.0,
+       "fn": 0,
+       "fp": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Organization": {
+       "f1": 0.0,
+       "fn": 1,
+       "fp": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Person": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Product": {
+       "f1": 0.0,
+       "fn": 1,
+       "fp": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "TextValue": {
+       "f1": 0.0,
+       "fn": 8,
+       "fp": 23,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      }
+     },
+     "entity_strict": {
+      "f1": 0.0,
+      "fn": 22,
+      "fp": 40,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "entity_strict_by_type": {
+      "Date": {
+       "f1": 0.0,
+       "fn": 4,
+       "fp": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Document": {
+       "f1": 0.0,
+       "fn": 4,
+       "fp": 11,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Identifier": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 2,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Money": {
+       "f1": 0.0,
+       "fn": 0,
+       "fp": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Organization": {
+       "f1": 0.0,
+       "fn": 1,
+       "fp": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Person": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Product": {
+       "f1": 0.0,
+       "fn": 1,
+       "fp": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "TextValue": {
+       "f1": 0.0,
+       "fn": 8,
+       "fp": 23,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      }
+     },
+     "entity_value": {
+      "f1": 0.0,
+      "fn": 22,
+      "fp": 33,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "gold_triplets": 18,
+     "observable_gold": 1,
+     "observable_only_pair_recall": 0.0,
+     "observable_only_recall": 0.0,
+     "pair": {
+      "f1": 0.0,
+      "fn": 18,
+      "fp": 29,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "relaxed": {
+      "f1": 0.0,
+      "fn": 18,
+      "fp": 29,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "strict": {
+      "f1": 0.0,
+      "fn": 18,
+      "fp": 29,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "vocabulary_ceiling": {
+      "expressible": 18,
+      "share": 1.0,
+      "total": 18
+     }
+    },
+    "massmutual": {
+     "anchor_dependent_matches": {
+      "pair": 0,
+      "triplet_relaxed": 0
+     },
+     "chunks": 6,
+     "endpoint": {
+      "f1": 0.0351,
+      "fn": 41,
+      "fp": 14,
+      "precision": 0.0667,
+      "recall": 0.0238,
+      "tp": 1
+     },
+     "entity_relaxed": {
+      "f1": 0.1875,
+      "fn": 39,
+      "fp": 13,
+      "precision": 0.3158,
+      "recall": 0.1333,
+      "tp": 6
+     },
+     "entity_relaxed_by_type": {
+      "Coverage": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Date": {
+       "f1": 0.6667,
+       "fn": 1,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.5,
+       "tp": 1
+      },
+      "Document": {
+       "f1": 0.5,
+       "fn": 4,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.3333,
+       "tp": 2
+      },
+      "Insurer": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Money": {
+       "f1": 0.0,
+       "fn": 12,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Organization": {
+       "f1": 0.6667,
+       "fn": 0,
+       "fp": 1,
+       "precision": 0.5,
+       "recall": 1.0,
+       "tp": 1
+      },
+      "Person": {
+       "f1": 1.0,
+       "fn": 0,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 1.0,
+       "tp": 1
+      },
+      "Product": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 3,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "TextValue": {
+       "f1": 0.08,
+       "fn": 16,
+       "fp": 7,
+       "precision": 0.125,
+       "recall": 0.0588,
+       "tp": 1
+      }
+     },
+     "entity_strict": {
+      "f1": 0.1875,
+      "fn": 39,
+      "fp": 13,
+      "precision": 0.3158,
+      "recall": 0.1333,
+      "tp": 6
+     },
+     "entity_strict_by_type": {
+      "Coverage": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Date": {
+       "f1": 0.6667,
+       "fn": 1,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.5,
+       "tp": 1
+      },
+      "Document": {
+       "f1": 0.5,
+       "fn": 4,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.3333,
+       "tp": 2
+      },
+      "Insurer": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Money": {
+       "f1": 0.0,
+       "fn": 12,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Organization": {
+       "f1": 0.6667,
+       "fn": 0,
+       "fp": 1,
+       "precision": 0.5,
+       "recall": 1.0,
+       "tp": 1
+      },
+      "Person": {
+       "f1": 1.0,
+       "fn": 0,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 1.0,
+       "tp": 1
+      },
+      "Product": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 3,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "TextValue": {
+       "f1": 0.08,
+       "fn": 16,
+       "fp": 7,
+       "precision": 0.125,
+       "recall": 0.0588,
+       "tp": 1
+      }
+     },
+     "entity_value": {
+      "f1": 0.2333,
+      "fn": 37,
+      "fp": 9,
+      "precision": 0.4375,
+      "recall": 0.1591,
+      "tp": 7
+     },
+     "gold_triplets": 42,
+     "observable_gold": 41,
+     "observable_only_pair_recall": 0.0244,
+     "observable_only_recall": 0.0244,
+     "pair": {
+      "f1": 0.0351,
+      "fn": 41,
+      "fp": 14,
+      "precision": 0.0667,
+      "recall": 0.0238,
+      "tp": 1
+     },
+     "relaxed": {
+      "f1": 0.0351,
+      "fn": 41,
+      "fp": 14,
+      "precision": 0.0667,
+      "recall": 0.0238,
+      "tp": 1
+     },
+     "strict": {
+      "f1": 0.0351,
+      "fn": 41,
+      "fp": 14,
+      "precision": 0.0667,
+      "recall": 0.0238,
+      "tp": 1
+     },
+     "vocabulary_ceiling": {
+      "expressible": 42,
+      "share": 1.0,
+      "total": 42
+     }
+    },
+    "strata": {
+     "anchor_dependent_matches": {
+      "pair": 0,
+      "triplet_relaxed": 0
+     },
+     "chunks": 26,
+     "endpoint": {
+      "f1": 0.6889,
+      "fn": 113,
+      "fp": 27,
+      "precision": 0.8516,
+      "recall": 0.5784,
+      "tp": 155
+     },
+     "entity_relaxed": {
+      "f1": 0.7474,
+      "fn": 103,
+      "fp": 20,
+      "precision": 0.901,
+      "recall": 0.6386,
+      "tp": 182
+     },
+     "entity_relaxed_by_type": {
+      "Claim": {
+       "f1": 0.9362,
+       "fn": 2,
+       "fp": 1,
+       "precision": 0.9565,
+       "recall": 0.9167,
+       "tp": 22
+      },
+      "Coverage": {
+       "f1": 0.2857,
+       "fn": 2,
+       "fp": 3,
+       "precision": 0.25,
+       "recall": 0.3333,
+       "tp": 1
+      },
+      "Date": {
+       "f1": 0.7692,
+       "fn": 15,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.625,
+       "tp": 25
+      },
+      "Identifier": {
+       "f1": 0.6667,
+       "fn": 8,
+       "fp": 3,
+       "precision": 0.7857,
+       "recall": 0.5789,
+       "tp": 11
+      },
+      "Insurer": {
+       "f1": 0.6667,
+       "fn": 13,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.5,
+       "tp": 13
+      },
+      "Money": {
+       "f1": 0.7778,
+       "fn": 12,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.6364,
+       "tp": 21
+      },
+      "Organization": {
+       "f1": 0.0,
+       "fn": 1,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Person": {
+       "f1": 0.6389,
+       "fn": 23,
+       "fp": 3,
+       "precision": 0.8846,
+       "recall": 0.5,
+       "tp": 23
+      },
+      "Policy": {
+       "f1": 0.8163,
+       "fn": 6,
+       "fp": 3,
+       "precision": 0.8696,
+       "recall": 0.7692,
+       "tp": 20
+      },
+      "TextValue": {
+       "f1": 0.7826,
+       "fn": 18,
+       "fp": 7,
+       "precision": 0.8654,
+       "recall": 0.7143,
+       "tp": 45
+      },
+      "Vehicle": {
+       "f1": 0.4,
+       "fn": 3,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.25,
+       "tp": 1
+      }
+     },
+     "entity_strict": {
+      "f1": 0.7433,
+      "fn": 104,
+      "fp": 21,
+      "precision": 0.896,
+      "recall": 0.6351,
+      "tp": 181
+     },
+     "entity_strict_by_type": {
+      "Claim": {
+       "f1": 0.9362,
+       "fn": 2,
+       "fp": 1,
+       "precision": 0.9565,
+       "recall": 0.9167,
+       "tp": 22
+      },
+      "Coverage": {
+       "f1": 0.2857,
+       "fn": 2,
+       "fp": 3,
+       "precision": 0.25,
+       "recall": 0.3333,
+       "tp": 1
+      },
+      "Date": {
+       "f1": 0.7692,
+       "fn": 15,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.625,
+       "tp": 25
+      },
+      "Identifier": {
+       "f1": 0.6667,
+       "fn": 8,
+       "fp": 3,
+       "precision": 0.7857,
+       "recall": 0.5789,
+       "tp": 11
+      },
+      "Insurer": {
+       "f1": 0.6667,
+       "fn": 13,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.5,
+       "tp": 13
+      },
+      "Money": {
+       "f1": 0.7778,
+       "fn": 12,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.6364,
+       "tp": 21
+      },
+      "Organization": {
+       "f1": 0.0,
+       "fn": 1,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Person": {
+       "f1": 0.6389,
+       "fn": 23,
+       "fp": 3,
+       "precision": 0.8846,
+       "recall": 0.5,
+       "tp": 23
+      },
+      "Policy": {
+       "f1": 0.8163,
+       "fn": 6,
+       "fp": 3,
+       "precision": 0.8696,
+       "recall": 0.7692,
+       "tp": 20
+      },
+      "TextValue": {
+       "f1": 0.7652,
+       "fn": 19,
+       "fp": 8,
+       "precision": 0.8462,
+       "recall": 0.6984,
+       "tp": 44
+      },
+      "Vehicle": {
+       "f1": 0.4,
+       "fn": 3,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.25,
+       "tp": 1
+      }
+     },
+     "entity_value": {
+      "f1": 0.7562,
+      "fn": 102,
+      "fp": 16,
+      "precision": 0.9196,
+      "recall": 0.6421,
+      "tp": 183
+     },
+     "gold_triplets": 268,
+     "observable_gold": 235,
+     "observable_only_pair_recall": 0.6596,
+     "observable_only_recall": 0.6298,
+     "pair": {
+      "f1": 0.6889,
+      "fn": 113,
+      "fp": 27,
+      "precision": 0.8516,
+      "recall": 0.5784,
+      "tp": 155
+     },
+     "relaxed": {
+      "f1": 0.6578,
+      "fn": 120,
+      "fp": 34,
+      "precision": 0.8132,
+      "recall": 0.5522,
+      "tp": 148
+     },
+     "strict": {
+      "f1": 0.6578,
+      "fn": 120,
+      "fp": 34,
+      "precision": 0.8132,
+      "recall": 0.5522,
+      "tp": 148
+     },
+     "vocabulary_ceiling": {
+      "expressible": 268,
+      "share": 1.0,
+      "total": 268
+     }
+    }
+   },
+   "runtime": {
+    "mean_latency_s": 53.54,
+    "mean_output_tokens": 1017.0,
+    "mean_prompt_tokens": 5366.6,
+    "total_latency_s": 1927.3
+   },
+   "threshold": 0.95,
+   "threshold_curve": [
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.0351,
+      "strata": 0.6578
+     },
+     "f1": 0.5369,
+     "fn": 179,
+     "fp": 78,
+     "metric": "relaxed",
+     "precision": 0.6564,
+     "recall": 0.4543,
+     "threshold": 0.0,
+     "tp": 149
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.0351,
+      "strata": 0.6578
+     },
+     "f1": 0.5369,
+     "fn": 179,
+     "fp": 78,
+     "metric": "relaxed",
+     "precision": 0.6564,
+     "recall": 0.4543,
+     "threshold": 0.05,
+     "tp": 149
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.0351,
+      "strata": 0.6578
+     },
+     "f1": 0.5369,
+     "fn": 179,
+     "fp": 78,
+     "metric": "relaxed",
+     "precision": 0.6564,
+     "recall": 0.4543,
+     "threshold": 0.1,
+     "tp": 149
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.0351,
+      "strata": 0.6578
+     },
+     "f1": 0.5369,
+     "fn": 179,
+     "fp": 78,
+     "metric": "relaxed",
+     "precision": 0.6564,
+     "recall": 0.4543,
+     "threshold": 0.15,
+     "tp": 149
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.0351,
+      "strata": 0.6578
+     },
+     "f1": 0.5369,
+     "fn": 179,
+     "fp": 78,
+     "metric": "relaxed",
+     "precision": 0.6564,
+     "recall": 0.4543,
+     "threshold": 0.2,
+     "tp": 149
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.0351,
+      "strata": 0.6578
+     },
+     "f1": 0.5369,
+     "fn": 179,
+     "fp": 78,
+     "metric": "relaxed",
+     "precision": 0.6564,
+     "recall": 0.4543,
+     "threshold": 0.25,
+     "tp": 149
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.0351,
+      "strata": 0.6578
+     },
+     "f1": 0.5369,
+     "fn": 179,
+     "fp": 78,
+     "metric": "relaxed",
+     "precision": 0.6564,
+     "recall": 0.4543,
+     "threshold": 0.3,
+     "tp": 149
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.0351,
+      "strata": 0.6578
+     },
+     "f1": 0.5369,
+     "fn": 179,
+     "fp": 78,
+     "metric": "relaxed",
+     "precision": 0.6564,
+     "recall": 0.4543,
+     "threshold": 0.35,
+     "tp": 149
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.0351,
+      "strata": 0.6578
+     },
+     "f1": 0.5369,
+     "fn": 179,
+     "fp": 78,
+     "metric": "relaxed",
+     "precision": 0.6564,
+     "recall": 0.4543,
+     "threshold": 0.4,
+     "tp": 149
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.0351,
+      "strata": 0.6578
+     },
+     "f1": 0.5369,
+     "fn": 179,
+     "fp": 78,
+     "metric": "relaxed",
+     "precision": 0.6564,
+     "recall": 0.4543,
+     "threshold": 0.45,
+     "tp": 149
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.0351,
+      "strata": 0.6578
+     },
+     "f1": 0.5369,
+     "fn": 179,
+     "fp": 78,
+     "metric": "relaxed",
+     "precision": 0.6564,
+     "recall": 0.4543,
+     "threshold": 0.5,
+     "tp": 149
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.0351,
+      "strata": 0.6578
+     },
+     "f1": 0.5369,
+     "fn": 179,
+     "fp": 78,
+     "metric": "relaxed",
+     "precision": 0.6564,
+     "recall": 0.4543,
+     "threshold": 0.55,
+     "tp": 149
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.0351,
+      "strata": 0.6578
+     },
+     "f1": 0.5369,
+     "fn": 179,
+     "fp": 78,
+     "metric": "relaxed",
+     "precision": 0.6564,
+     "recall": 0.4543,
+     "threshold": 0.6,
+     "tp": 149
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.0351,
+      "strata": 0.6578
+     },
+     "f1": 0.5369,
+     "fn": 179,
+     "fp": 78,
+     "metric": "relaxed",
+     "precision": 0.6564,
+     "recall": 0.4543,
+     "threshold": 0.65,
+     "tp": 149
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.0351,
+      "strata": 0.6578
+     },
+     "f1": 0.5369,
+     "fn": 179,
+     "fp": 78,
+     "metric": "relaxed",
+     "precision": 0.6564,
+     "recall": 0.4543,
+     "threshold": 0.7,
+     "tp": 149
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.0351,
+      "strata": 0.6578
+     },
+     "f1": 0.5369,
+     "fn": 179,
+     "fp": 78,
+     "metric": "relaxed",
+     "precision": 0.6564,
+     "recall": 0.4543,
+     "threshold": 0.75,
+     "tp": 149
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.0351,
+      "strata": 0.6578
+     },
+     "f1": 0.5369,
+     "fn": 179,
+     "fp": 78,
+     "metric": "relaxed",
+     "precision": 0.6564,
+     "recall": 0.4543,
+     "threshold": 0.8,
+     "tp": 149
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.0351,
+      "strata": 0.6578
+     },
+     "f1": 0.5369,
+     "fn": 179,
+     "fp": 78,
+     "metric": "relaxed",
+     "precision": 0.6564,
+     "recall": 0.4543,
+     "threshold": 0.85,
+     "tp": 149
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.0351,
+      "strata": 0.6578
+     },
+     "f1": 0.5369,
+     "fn": 179,
+     "fp": 78,
+     "metric": "relaxed",
+     "precision": 0.6564,
+     "recall": 0.4543,
+     "threshold": 0.9,
+     "tp": 149
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.0351,
+      "strata": 0.6578
+     },
+     "f1": 0.5379,
+     "fn": 179,
+     "fp": 77,
+     "metric": "relaxed",
+     "precision": 0.6593,
+     "recall": 0.4543,
+     "threshold": 0.95,
+     "tp": 149
+    }
+   ],
+   "triplet_f1_reported": true
+  },
+  "qwen-ontology": {
+   "calibration": {
+    "ece": 0.2487,
+    "n": 271,
+    "table": [
+     {
+      "bin": [
+       0.0,
+       0.1
+      ],
+      "n": 0
+     },
+     {
+      "bin": [
+       0.1,
+       0.2
+      ],
+      "n": 0
+     },
+     {
+      "bin": [
+       0.2,
+       0.3
+      ],
+      "n": 0
+     },
+     {
+      "bin": [
+       0.3,
+       0.4
+      ],
+      "n": 0
+     },
+     {
+      "bin": [
+       0.4,
+       0.5
+      ],
+      "n": 0
+     },
+     {
+      "bin": [
+       0.5,
+       0.6
+      ],
+      "n": 0
+     },
+     {
+      "bin": [
+       0.6,
+       0.7
+      ],
+      "n": 0
+     },
+     {
+      "bin": [
+       0.7,
+       0.8
+      ],
+      "n": 0
+     },
+     {
+      "bin": [
+       0.8,
+       0.9
+      ],
+      "n": 0
+     },
+     {
+      "accuracy": 0.7011,
+      "bin": [
+       0.9,
+       1.0
+      ],
+      "mean_confidence": 0.9498,
+      "n": 271
+     }
+    ]
+   },
+   "error_analysis": {
+    "fn:missed": {
+     "count": 46,
+     "examples": [
+      {
+       "chunk_id": "DOC-C-1007-ACCIDENT-SCAN:p1:c1",
+       "gold": {
+        "field": "accident_cause",
+        "object": "theft",
+        "predicate": "has_field",
+        "subject": "C-1007"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1047-ESTIMATE:p1:c1",
+       "gold": {
+        "field": "restoration_labor",
+        "object": "€7,080.00",
+        "predicate": "has_field",
+        "subject": "C-1047"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1008-DENIAL:p1:c1",
+       "gold": {
+        "field": "loss_cause_letter",
+        "object": "business interruption",
+        "predicate": "has_field",
+        "subject": "C-1008"
+       }
+      }
+     ]
+    },
+    "fn:ocr_error": {
+     "count": 51,
+     "examples": [
+      {
+       "chunk_id": "DOC-C-1006-ACCIDENT-SCAN:p1:c1",
+       "gold": {
+        "field": "accident_date",
+        "object": "03/06/2025",
+        "predicate": "has_field",
+        "subject": "C-1006"
+       }
+      },
+      {
+       "chunk_id": "funsd-0000999294:p1:c1",
+       "gold": {
+        "field": "project_number",
+        "object": "1982-102KL",
+        "predicate": "has_field",
+        "subject": "MENTHOL PRODUCT TEST"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1006-ACCIDENT-SCAN:p1:c1",
+       "gold": {
+        "field": "policy_number",
+        "object": "MOT-0000045",
+        "predicate": "under_policy",
+        "subject": "C-1006"
+       }
+      }
+     ]
+    },
+    "fn:rejected_by_validator": {
+     "count": 22,
+     "examples": [
+      {
+       "chunk_id": "DOC-C-1006-ACCIDENT:p1:c1",
+       "gold": {
+        "field": "third_party",
+        "object": "No third party involved.",
+        "predicate": "has_field",
+        "subject": "C-1006"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1000-FNOL-SCAN:p1:c1",
+       "gold": {
+        "field": "line_of_business",
+        "object": "Commercial",
+        "predicate": "has_field",
+        "subject": "C-1000"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1002-FNOL-SCAN:p1:c1",
+       "gold": {
+        "field": "policy_number",
+        "object": "HH-0000030",
+        "predicate": "under_policy",
+        "subject": "C-1002"
+       }
+      }
+     ]
+    },
+    "fn:wrong_field": {
+     "count": 6,
+     "examples": [
+      {
+       "chunk_id": "DOC-C-1004-DENIAL:p1:c1",
+       "gold": {
+        "field": "signing_adjuster",
+        "object": "Dr. Ingrid Schacht",
+        "predicate": "has_field",
+        "subject": "C-1004"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1047-ADJ:p1:c1",
+       "gold": {
+        "field": "disposition",
+        "object": "CLOSED — PAID",
+        "predicate": "has_field",
+        "subject": "C-1047"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1047-ESTIMATE:p1:c1",
+       "gold": {
+        "field": "net_payable",
+        "object": "€44,700.00",
+        "predicate": "has_field",
+        "subject": "C-1047"
+       }
+      }
+     ]
+    },
+    "fn:wrong_subject": {
+     "count": 11,
+     "examples": [
+      {
+       "chunk_id": "DOC-C-1006-ACCIDENT:p1:c1",
+       "gold": {
+        "field": "registration",
+        "object": "TP-9214-EB",
+        "predicate": "has_field",
+        "subject": "C-1006"
+       }
+      },
+      {
+       "chunk_id": "massmutual-proposal:p2:c1",
+       "gold": {
+        "field": "rating:Moody's Investors Service",
+        "object": "Aa3",
+        "predicate": "has_field",
+        "subject": "MassMutual@Work"
+       }
+      },
+      {
+       "chunk_id": "massmutual-proposal:p2:c1",
+       "gold": {
+        "field": "rating:Fitch Ratings",
+        "object": "AA+",
+        "predicate": "has_field",
+        "subject": "MassMutual@Work"
+       }
+      }
+     ]
+    },
+    "fp:evidence_does_not_contain_object": {
+     "count": 1,
+     "examples": [
+      {
+       "chunk_id": "massmutual-proposal:p4:c1",
+       "pred": {
+        "evidence": "MassMutual's participating whole life policy/certificateowners are eligible to receive annual dividends.",
+        "field": "product",
+        "object": "participating whole life policy/certificate",
+        "predicate": "has_field",
+        "subject": "Massachusetts Mutual Life Insurance Company"
+       }
+      }
+     ]
+    },
+    "fp:outside_annotation_scope_or_invented": {
+     "count": 27,
+     "examples": [
+      {
+       "chunk_id": "massmutual-proposal:p4:c1",
+       "pred": {
+        "evidence": "2019 $182",
+        "field": "dividend_paid_2021_for_purchase_2019",
+        "object": "182",
+        "predicate": "has_field",
+        "subject": "Massachusetts Mutual Life Insurance Company"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1004-DENIAL-SCAN:p1:c1",
+       "pred": {
+        "evidence": "we regret to inform you that this claim has been denied",
+        "field": "settlement_status",
+        "object": "denied",
+        "predicate": "has_field",
+        "subject": "C-1004"
+       }
+      },
+      {
+       "chunk_id": "massmutual-proposal:p4:c1",
+       "pred": {
+        "evidence": "Massachusetts Mutual Life Insurance Company (MassMutual®)",
+        "field": "insurer",
+        "object": "Massachusetts Mutual Life Insurance Company",
+        "predicate": "has_field",
+        "subject": "Massachusetts Mutual Life Insurance Company"
+       }
+      }
+     ]
+    },
+    "fp:wrong_field_or_subject": {
+     "count": 38,
+     "examples": [
+      {
+       "chunk_id": "DOC-C-1006-ACCIDENT:p1:c1",
+       "pred": {
+        "evidence": "VEHICLE BMW 3 Series (2014, silver)",
+        "field": "vehicle",
+        "object": "BMW 3 Series (2014, silver)",
+        "predicate": "has_field",
+        "subject": "MOT-0000045"
+       }
+      },
+      {
+       "chunk_id": "massmutual-proposal:p5:c1",
+       "pred": {
+        "evidence": "Dependent coverage* Express Issue Lifetime Maximum $25,000",
+        "field": "interim_maximum",
+        "object": "$25,000",
+        "predicate": "has_field",
+        "subject": "Spouse Certificates"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1004-DENIAL-SCAN:p1:c1",
+       "pred": {
+        "evidence": "Niels Oda",
+        "field": "insured_person",
+        "object": "Niels Oda",
+        "predicate": "has_field",
+        "subject": "C-1004"
+       }
+      }
+     ]
+    },
+    "fp:wrong_value": {
+     "count": 12,
+     "examples": [
+      {
+       "chunk_id": "DOC-C-1007-ACCIDENT-SCAN:p1:c1",
+       "pred": {
+        "evidence": "was mopped of parked",
+        "field": "accident_cause",
+        "object": "was mopped of parked",
+        "predicate": "has_field",
+        "subject": "C-1007"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1004-DENIAL-SCAN:p1:c1",
+       "pred": {
+        "evidence": "The basis for this determination is that the loss occurred outside the effective period of coverage.",
+        "field": "denial_reason",
+        "object": "loss occurred outside the effective period of coverage",
+        "predicate": "has_field",
+        "subject": "C-1004"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1007-ACCIDENT-SCAN:p1:c1",
+       "pred": {
+        "evidence": "POL 21/04/2024 theft Goanderen (Netherlands) HOT-0000024",
+        "field": "policy_number",
+        "object": "HOT-0000024",
+        "predicate": "under_policy",
+        "subject": "C-1007"
+       }
+      }
+     ]
+    },
+    "rejected:invented_value": {
+     "count": 2,
+     "examples": [
+      {
+       "chunk_id": "massmutual-proposal:p3:c1",
+       "raw": {
+        "confidence": 0.95,
+        "evidence": "• Provides guarantees: • Accelerated Death Benefit Provisions",
+        "field": "guaranteed_death_benefit",
+        "object": "Certificate owners, can receive an advance, or acceleration, of a portion of the death benefit under the certificate, if the insured is diagnosed with a terminal illness or if the insured has a chronic illness.",
+        "object_type": "TextValue",
+        "predicate": "has_field",
+        "subject": "Group Whole Life Insurance",
+        "subject_type": "Product"
+       }
+      },
+      {
+       "chunk_id": "massmutual-proposal:p5:c1",
+       "raw": {
+        "confidence": 0.95,
+        "evidence": "Spouse Certificates (issue ages 18-60): Dependent coverage*",
+        "field": "dependent_employment_requirement",
+        "object": "Employees 18-60 years of age",
+        "object_type": "TextValue",
+        "predicate": "has_field",
+        "subject": "Spouse Certificates",
+        "subject_type": "Coverage"
+       }
+      }
+     ]
+    }
+   },
+   "extraction_method": "qwen2.5:7b-instruct@845dbda0ea48/Q4_K_M/ontology/v1",
+   "hallucination": {
+    "funsd": {
+     "accepted": 0,
+     "accepted_object_not_in_evidence_rate": null,
+     "chunks": 4,
+     "evidence_normalization_rate": null,
+     "false_rejection_rate": null,
+     "gold_matching_raw": 0,
+     "gold_matching_rejected": 0,
+     "json_failed_chunks": 0,
+     "json_repaired_chunks": 0,
+     "object_casefold_rate": null,
+     "raw_wellformed_triplets": 18,
+     "rejections_all_reasons": {
+      "evidence_not_found": 7,
+      "low_confidence": 1,
+      "object_not_in_chunk": 5,
+      "subject_not_in_chunk": 18
+     },
+     "rejections_primary": {
+      "evidence_not_found": 6,
+      "low_confidence": 1,
+      "subject_not_in_chunk": 11
+     },
+     "subject_casefold_rate": null,
+     "unsupported_rate_after": null,
+     "unsupported_rate_before": 1.0
+    },
+    "massmutual": {
+     "accepted": 34,
+     "accepted_object_not_in_evidence_rate": 0.0294,
+     "chunks": 6,
+     "evidence_normalization_rate": 0.2941,
+     "false_rejection_rate": 0.0,
+     "gold_matching_raw": 5,
+     "gold_matching_rejected": 0,
+     "json_failed_chunks": 0,
+     "json_repaired_chunks": 0,
+     "object_casefold_rate": 0.0,
+     "raw_wellformed_triplets": 60,
+     "rejections_all_reasons": {
+      "evidence_not_found": 6,
+      "field_not_in_vocabulary": 23,
+      "low_confidence": 1,
+      "object_not_in_chunk": 9
+     },
+     "rejections_primary": {
+      "field_not_in_vocabulary": 23,
+      "low_confidence": 1,
+      "object_not_in_chunk": 2
+     },
+     "subject_casefold_rate": 0.0,
+     "unsupported_rate_after": 0.0,
+     "unsupported_rate_before": 0.1833
+    },
+    "strata": {
+     "accepted": 236,
+     "accepted_object_not_in_evidence_rate": 0.0085,
+     "chunks": 26,
+     "evidence_normalization_rate": 0.1398,
+     "false_rejection_rate": 0.1422,
+     "gold_matching_raw": 218,
+     "gold_matching_rejected": 31,
+     "json_failed_chunks": 0,
+     "json_repaired_chunks": 0,
+     "object_casefold_rate": 0.0042,
+     "raw_wellformed_triplets": 273,
+     "rejections_all_reasons": {
+      "duplicate": 1,
+      "evidence_not_found": 23,
+      "field_not_in_vocabulary": 3,
+      "object_not_in_chunk": 1,
+      "subject_not_in_chunk": 10
+     },
+     "rejections_primary": {
+      "duplicate": 1,
+      "evidence_not_found": 23,
+      "field_not_in_vocabulary": 3,
+      "subject_not_in_chunk": 10
+     },
+     "subject_casefold_rate": 0.0,
+     "unsupported_rate_after": 0.0,
+     "unsupported_rate_before": 0.1209
+    }
+   },
+   "metrics": {
+    "funsd": {
+     "anchor_dependent_matches": {
+      "pair": 0,
+      "triplet_relaxed": 0
+     },
+     "chunks": 4,
+     "endpoint": {
+      "f1": 0.0,
+      "fn": 18,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "entity_relaxed": {
+      "f1": 0.0,
+      "fn": 22,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "entity_relaxed_by_type": {
+      "Date": {
+       "f1": 0.0,
+       "fn": 4,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Document": {
+       "f1": 0.0,
+       "fn": 4,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Identifier": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Organization": {
+       "f1": 0.0,
+       "fn": 1,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Person": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Product": {
+       "f1": 0.0,
+       "fn": 1,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "TextValue": {
+       "f1": 0.0,
+       "fn": 8,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      }
+     },
+     "entity_strict": {
+      "f1": 0.0,
+      "fn": 22,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "entity_strict_by_type": {
+      "Date": {
+       "f1": 0.0,
+       "fn": 4,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Document": {
+       "f1": 0.0,
+       "fn": 4,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Identifier": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Organization": {
+       "f1": 0.0,
+       "fn": 1,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Person": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Product": {
+       "f1": 0.0,
+       "fn": 1,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "TextValue": {
+       "f1": 0.0,
+       "fn": 8,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      }
+     },
+     "entity_value": {
+      "f1": 0.0,
+      "fn": 22,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "gold_triplets": 18,
+     "observable_gold": 1,
+     "observable_only_pair_recall": 0.0,
+     "observable_only_recall": 0.0,
+     "pair": {
+      "f1": 0.0,
+      "fn": 18,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "relaxed": {
+      "f1": 0.0,
+      "fn": 18,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "strict": {
+      "f1": 0.0,
+      "fn": 18,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "vocabulary_ceiling": {
+      "expressible": 18,
+      "share": 1.0,
+      "total": 18
+     }
+    },
+    "massmutual": {
+     "anchor_dependent_matches": {
+      "pair": 0,
+      "triplet_relaxed": 0
+     },
+     "chunks": 6,
+     "endpoint": {
+      "f1": 0.1316,
+      "fn": 37,
+      "fp": 29,
+      "precision": 0.1471,
+      "recall": 0.119,
+      "tp": 5
+     },
+     "entity_relaxed": {
+      "f1": 0.4091,
+      "fn": 27,
+      "fp": 25,
+      "precision": 0.4186,
+      "recall": 0.4,
+      "tp": 18
+     },
+     "entity_relaxed_by_type": {
+      "Coverage": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 3,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Date": {
+       "f1": 0.6667,
+       "fn": 1,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.5,
+       "tp": 1
+      },
+      "Document": {
+       "f1": 0.2857,
+       "fn": 5,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.1667,
+       "tp": 1
+      },
+      "Insurer": {
+       "f1": 0.3333,
+       "fn": 1,
+       "fp": 3,
+       "precision": 0.25,
+       "recall": 0.5,
+       "tp": 1
+      },
+      "Money": {
+       "f1": 0.4545,
+       "fn": 7,
+       "fp": 5,
+       "precision": 0.5,
+       "recall": 0.4167,
+       "tp": 5
+      },
+      "Organization": {
+       "f1": 0.0,
+       "fn": 1,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Person": {
+       "f1": 0.6667,
+       "fn": 0,
+       "fp": 1,
+       "precision": 0.5,
+       "recall": 1.0,
+       "tp": 1
+      },
+      "Product": {
+       "f1": 0.5714,
+       "fn": 0,
+       "fp": 3,
+       "precision": 0.4,
+       "recall": 1.0,
+       "tp": 2
+      },
+      "TextValue": {
+       "f1": 0.4118,
+       "fn": 10,
+       "fp": 10,
+       "precision": 0.4118,
+       "recall": 0.4118,
+       "tp": 7
+      }
+     },
+     "entity_strict": {
+      "f1": 0.4091,
+      "fn": 27,
+      "fp": 25,
+      "precision": 0.4186,
+      "recall": 0.4,
+      "tp": 18
+     },
+     "entity_strict_by_type": {
+      "Coverage": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 3,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Date": {
+       "f1": 0.6667,
+       "fn": 1,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.5,
+       "tp": 1
+      },
+      "Document": {
+       "f1": 0.2857,
+       "fn": 5,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.1667,
+       "tp": 1
+      },
+      "Insurer": {
+       "f1": 0.3333,
+       "fn": 1,
+       "fp": 3,
+       "precision": 0.25,
+       "recall": 0.5,
+       "tp": 1
+      },
+      "Money": {
+       "f1": 0.4545,
+       "fn": 7,
+       "fp": 5,
+       "precision": 0.5,
+       "recall": 0.4167,
+       "tp": 5
+      },
+      "Organization": {
+       "f1": 0.0,
+       "fn": 1,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Person": {
+       "f1": 0.6667,
+       "fn": 0,
+       "fp": 1,
+       "precision": 0.5,
+       "recall": 1.0,
+       "tp": 1
+      },
+      "Product": {
+       "f1": 0.5714,
+       "fn": 0,
+       "fp": 3,
+       "precision": 0.4,
+       "recall": 1.0,
+       "tp": 2
+      },
+      "TextValue": {
+       "f1": 0.4118,
+       "fn": 10,
+       "fp": 10,
+       "precision": 0.4118,
+       "recall": 0.4118,
+       "tp": 7
+      }
+     },
+     "entity_value": {
+      "f1": 0.4368,
+      "fn": 25,
+      "fp": 24,
+      "precision": 0.4419,
+      "recall": 0.4318,
+      "tp": 19
+     },
+     "gold_triplets": 42,
+     "observable_gold": 41,
+     "observable_only_pair_recall": 0.122,
+     "observable_only_recall": 0.122,
+     "pair": {
+      "f1": 0.1316,
+      "fn": 37,
+      "fp": 29,
+      "precision": 0.1471,
+      "recall": 0.119,
+      "tp": 5
+     },
+     "relaxed": {
+      "f1": 0.1316,
+      "fn": 37,
+      "fp": 29,
+      "precision": 0.1471,
+      "recall": 0.119,
+      "tp": 5
+     },
+     "strict": {
+      "f1": 0.1316,
+      "fn": 37,
+      "fp": 29,
+      "precision": 0.1471,
+      "recall": 0.119,
+      "tp": 5
+     },
+     "vocabulary_ceiling": {
+      "expressible": 42,
+      "share": 1.0,
+      "total": 42
+     }
+    },
+    "strata": {
+     "anchor_dependent_matches": {
+      "pair": 0,
+      "triplet_relaxed": 0
+     },
+     "chunks": 26,
+     "endpoint": {
+      "f1": 0.7579,
+      "fn": 77,
+      "fp": 45,
+      "precision": 0.8093,
+      "recall": 0.7127,
+      "tp": 191
+     },
+     "entity_relaxed": {
+      "f1": 0.8262,
+      "fn": 64,
+      "fp": 29,
+      "precision": 0.884,
+      "recall": 0.7754,
+      "tp": 221
+     },
+     "entity_relaxed_by_type": {
+      "Claim": {
+       "f1": 0.9362,
+       "fn": 2,
+       "fp": 1,
+       "precision": 0.9565,
+       "recall": 0.9167,
+       "tp": 22
+      },
+      "Coverage": {
+       "f1": 0.6667,
+       "fn": 0,
+       "fp": 3,
+       "precision": 0.5,
+       "recall": 1.0,
+       "tp": 3
+      },
+      "Date": {
+       "f1": 0.8919,
+       "fn": 7,
+       "fp": 1,
+       "precision": 0.9706,
+       "recall": 0.825,
+       "tp": 33
+      },
+      "Identifier": {
+       "f1": 0.625,
+       "fn": 9,
+       "fp": 3,
+       "precision": 0.7692,
+       "recall": 0.5263,
+       "tp": 10
+      },
+      "Insurer": {
+       "f1": 0.96,
+       "fn": 2,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.9231,
+       "tp": 24
+      },
+      "Money": {
+       "f1": 0.9375,
+       "fn": 3,
+       "fp": 1,
+       "precision": 0.9677,
+       "recall": 0.9091,
+       "tp": 30
+      },
+      "Organization": {
+       "f1": 0.0,
+       "fn": 1,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Person": {
+       "f1": 0.8506,
+       "fn": 9,
+       "fp": 4,
+       "precision": 0.9024,
+       "recall": 0.8043,
+       "tp": 37
+      },
+      "Policy": {
+       "f1": 0.92,
+       "fn": 3,
+       "fp": 1,
+       "precision": 0.9583,
+       "recall": 0.8846,
+       "tp": 23
+      },
+      "TextValue": {
+       "f1": 0.6667,
+       "fn": 26,
+       "fp": 11,
+       "precision": 0.7708,
+       "recall": 0.5873,
+       "tp": 37
+      },
+      "Vehicle": {
+       "f1": 0.4,
+       "fn": 2,
+       "fp": 4,
+       "precision": 0.3333,
+       "recall": 0.5,
+       "tp": 2
+      }
+     },
+     "entity_strict": {
+      "f1": 0.8262,
+      "fn": 64,
+      "fp": 29,
+      "precision": 0.884,
+      "recall": 0.7754,
+      "tp": 221
+     },
+     "entity_strict_by_type": {
+      "Claim": {
+       "f1": 0.9362,
+       "fn": 2,
+       "fp": 1,
+       "precision": 0.9565,
+       "recall": 0.9167,
+       "tp": 22
+      },
+      "Coverage": {
+       "f1": 0.6667,
+       "fn": 0,
+       "fp": 3,
+       "precision": 0.5,
+       "recall": 1.0,
+       "tp": 3
+      },
+      "Date": {
+       "f1": 0.8919,
+       "fn": 7,
+       "fp": 1,
+       "precision": 0.9706,
+       "recall": 0.825,
+       "tp": 33
+      },
+      "Identifier": {
+       "f1": 0.625,
+       "fn": 9,
+       "fp": 3,
+       "precision": 0.7692,
+       "recall": 0.5263,
+       "tp": 10
+      },
+      "Insurer": {
+       "f1": 0.96,
+       "fn": 2,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.9231,
+       "tp": 24
+      },
+      "Money": {
+       "f1": 0.9375,
+       "fn": 3,
+       "fp": 1,
+       "precision": 0.9677,
+       "recall": 0.9091,
+       "tp": 30
+      },
+      "Organization": {
+       "f1": 0.0,
+       "fn": 1,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Person": {
+       "f1": 0.8506,
+       "fn": 9,
+       "fp": 4,
+       "precision": 0.9024,
+       "recall": 0.8043,
+       "tp": 37
+      },
+      "Policy": {
+       "f1": 0.92,
+       "fn": 3,
+       "fp": 1,
+       "precision": 0.9583,
+       "recall": 0.8846,
+       "tp": 23
+      },
+      "TextValue": {
+       "f1": 0.6667,
+       "fn": 26,
+       "fp": 11,
+       "precision": 0.7708,
+       "recall": 0.5873,
+       "tp": 37
+      },
+      "Vehicle": {
+       "f1": 0.4,
+       "fn": 2,
+       "fp": 4,
+       "precision": 0.3333,
+       "recall": 0.5,
+       "tp": 2
+      }
+     },
+     "entity_value": {
+      "f1": 0.8277,
+      "fn": 64,
+      "fp": 28,
+      "precision": 0.8876,
+      "recall": 0.7754,
+      "tp": 221
+     },
+     "gold_triplets": 268,
+     "observable_gold": 235,
+     "observable_only_pair_recall": 0.8128,
+     "observable_only_recall": 0.7872,
+     "pair": {
+      "f1": 0.7579,
+      "fn": 77,
+      "fp": 45,
+      "precision": 0.8093,
+      "recall": 0.7127,
+      "tp": 191
+     },
+     "relaxed": {
+      "f1": 0.7341,
+      "fn": 83,
+      "fp": 51,
+      "precision": 0.7839,
+      "recall": 0.6903,
+      "tp": 185
+     },
+     "strict": {
+      "f1": 0.7341,
+      "fn": 83,
+      "fp": 51,
+      "precision": 0.7839,
+      "recall": 0.6903,
+      "tp": 185
+     },
+     "vocabulary_ceiling": {
+      "expressible": 268,
+      "share": 1.0,
+      "total": 268
+     }
+    }
+   },
+   "runtime": {
+    "mean_latency_s": 42.25,
+    "mean_output_tokens": 806.7,
+    "mean_prompt_tokens": 4759.7,
+    "total_latency_s": 1521.0
+   },
+   "threshold": 0.95,
+   "threshold_curve": [
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.1299,
+      "strata": 0.7341
+     },
+     "f1": 0.6344,
+     "fn": 138,
+     "fp": 81,
+     "metric": "relaxed",
+     "precision": 0.7011,
+     "recall": 0.5793,
+     "threshold": 0.0,
+     "tp": 190
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.1299,
+      "strata": 0.7341
+     },
+     "f1": 0.6344,
+     "fn": 138,
+     "fp": 81,
+     "metric": "relaxed",
+     "precision": 0.7011,
+     "recall": 0.5793,
+     "threshold": 0.05,
+     "tp": 190
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.1299,
+      "strata": 0.7341
+     },
+     "f1": 0.6344,
+     "fn": 138,
+     "fp": 81,
+     "metric": "relaxed",
+     "precision": 0.7011,
+     "recall": 0.5793,
+     "threshold": 0.1,
+     "tp": 190
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.1299,
+      "strata": 0.7341
+     },
+     "f1": 0.6344,
+     "fn": 138,
+     "fp": 81,
+     "metric": "relaxed",
+     "precision": 0.7011,
+     "recall": 0.5793,
+     "threshold": 0.15,
+     "tp": 190
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.1299,
+      "strata": 0.7341
+     },
+     "f1": 0.6344,
+     "fn": 138,
+     "fp": 81,
+     "metric": "relaxed",
+     "precision": 0.7011,
+     "recall": 0.5793,
+     "threshold": 0.2,
+     "tp": 190
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.1299,
+      "strata": 0.7341
+     },
+     "f1": 0.6344,
+     "fn": 138,
+     "fp": 81,
+     "metric": "relaxed",
+     "precision": 0.7011,
+     "recall": 0.5793,
+     "threshold": 0.25,
+     "tp": 190
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.1299,
+      "strata": 0.7341
+     },
+     "f1": 0.6344,
+     "fn": 138,
+     "fp": 81,
+     "metric": "relaxed",
+     "precision": 0.7011,
+     "recall": 0.5793,
+     "threshold": 0.3,
+     "tp": 190
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.1299,
+      "strata": 0.7341
+     },
+     "f1": 0.6344,
+     "fn": 138,
+     "fp": 81,
+     "metric": "relaxed",
+     "precision": 0.7011,
+     "recall": 0.5793,
+     "threshold": 0.35,
+     "tp": 190
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.1299,
+      "strata": 0.7341
+     },
+     "f1": 0.6344,
+     "fn": 138,
+     "fp": 81,
+     "metric": "relaxed",
+     "precision": 0.7011,
+     "recall": 0.5793,
+     "threshold": 0.4,
+     "tp": 190
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.1299,
+      "strata": 0.7341
+     },
+     "f1": 0.6344,
+     "fn": 138,
+     "fp": 81,
+     "metric": "relaxed",
+     "precision": 0.7011,
+     "recall": 0.5793,
+     "threshold": 0.45,
+     "tp": 190
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.1299,
+      "strata": 0.7341
+     },
+     "f1": 0.6344,
+     "fn": 138,
+     "fp": 81,
+     "metric": "relaxed",
+     "precision": 0.7011,
+     "recall": 0.5793,
+     "threshold": 0.5,
+     "tp": 190
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.1299,
+      "strata": 0.7341
+     },
+     "f1": 0.6344,
+     "fn": 138,
+     "fp": 81,
+     "metric": "relaxed",
+     "precision": 0.7011,
+     "recall": 0.5793,
+     "threshold": 0.55,
+     "tp": 190
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.1299,
+      "strata": 0.7341
+     },
+     "f1": 0.6344,
+     "fn": 138,
+     "fp": 81,
+     "metric": "relaxed",
+     "precision": 0.7011,
+     "recall": 0.5793,
+     "threshold": 0.6,
+     "tp": 190
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.1299,
+      "strata": 0.7341
+     },
+     "f1": 0.6344,
+     "fn": 138,
+     "fp": 81,
+     "metric": "relaxed",
+     "precision": 0.7011,
+     "recall": 0.5793,
+     "threshold": 0.65,
+     "tp": 190
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.1299,
+      "strata": 0.7341
+     },
+     "f1": 0.6344,
+     "fn": 138,
+     "fp": 81,
+     "metric": "relaxed",
+     "precision": 0.7011,
+     "recall": 0.5793,
+     "threshold": 0.7,
+     "tp": 190
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.1299,
+      "strata": 0.7341
+     },
+     "f1": 0.6344,
+     "fn": 138,
+     "fp": 81,
+     "metric": "relaxed",
+     "precision": 0.7011,
+     "recall": 0.5793,
+     "threshold": 0.75,
+     "tp": 190
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.1299,
+      "strata": 0.7341
+     },
+     "f1": 0.6344,
+     "fn": 138,
+     "fp": 81,
+     "metric": "relaxed",
+     "precision": 0.7011,
+     "recall": 0.5793,
+     "threshold": 0.8,
+     "tp": 190
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.1299,
+      "strata": 0.7341
+     },
+     "f1": 0.6344,
+     "fn": 138,
+     "fp": 81,
+     "metric": "relaxed",
+     "precision": 0.7011,
+     "recall": 0.5793,
+     "threshold": 0.85,
+     "tp": 190
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.1299,
+      "strata": 0.7341
+     },
+     "f1": 0.6344,
+     "fn": 138,
+     "fp": 81,
+     "metric": "relaxed",
+     "precision": 0.7011,
+     "recall": 0.5793,
+     "threshold": 0.9,
+     "tp": 190
+    },
+    {
+     "by_dataset_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.1316,
+      "strata": 0.7341
+     },
+     "f1": 0.6355,
+     "fn": 138,
+     "fp": 80,
+     "metric": "relaxed",
+     "precision": 0.7037,
+     "recall": 0.5793,
+     "threshold": 0.95,
+     "tp": 190
+    }
+   ],
+   "triplet_f1_reported": true
   }
  },
- "not_run": {
-  "mistral-ontology": "no cached responses for every chunk in this split",
-  "mistral-open": "no cached responses for every chunk in this split",
-  "qwen-ontology": "no cached responses for every chunk in this split",
-  "qwen-open": "no cached responses for every chunk in this split"
- },
+ "not_run": {},
  "ollama": {
   "models": {
    "mistral": {
@@ -1155,9 +4217,143 @@
   "ollama_version": "0.40.18"
  },
  "scored_chunks": 36,
+ "scoring_protocol": {
+  "anchor_rule": "Relaxed matching lets a Document subject match any Document subject on the same chunk; the number of matches that depend on this rule is reported.",
+  "comparisons": {
+   "notes": "qwen-ontozero vs qwen-open = ontology effect; qwen-ontology vs qwen-ontozero = few-shot effect. Holm correction within each family (metric x dataset).",
+   "pair": [
+    [
+     "qwen-ontology",
+     "baseline"
+    ],
+    [
+     "mistral-ontology",
+     "baseline"
+    ],
+    [
+     "qwen-ontology",
+     "mistral-ontology"
+    ],
+    [
+     "qwen-ontozero",
+     "qwen-open"
+    ],
+    [
+     "qwen-ontology",
+     "qwen-ontozero"
+    ],
+    [
+     "qwen-ontology",
+     "qwen-open"
+    ],
+    [
+     "mistral-ontology",
+     "mistral-open"
+    ]
+   ],
+   "triplet_relaxed": [
+    [
+     "qwen-ontology",
+     "baseline"
+    ],
+    [
+     "mistral-ontology",
+     "baseline"
+    ],
+    [
+     "qwen-ontology",
+     "mistral-ontology"
+    ],
+    [
+     "qwen-ontology",
+     "qwen-ontozero"
+    ]
+   ]
+  },
+  "defined_at": "before inspecting LLM development results",
+  "entity_f1_typed": "Strict/relaxed typed entity F1 reported for ontology-typed methods only.",
+  "entity_value_f1": "Reported for ALL methods: normalised entity values from triplet endpoints vs gold entity values, types ignored.",
+  "evaluator_files": [
+   "src/extraction/align.py",
+   "src/extraction/evaluate.py",
+   "scripts/run_phase2.py"
+  ],
+  "open_mode_validator": "Open mode is validated with grounding checks only (JSON, confidence, evidence, subject and object in chunk, masks, duplicates); ontology type/predicate/field checks are skipped and its ontology conformance is not a requirement.",
+  "pair_f1": "Reported for ALL methods (like-for-like with open mode): (subject value, object value) pairs, relaxed text, predicate and field ignored; evidence must contain the object; Document-anchor subjects match any anchor.",
+  "threshold_selection": "Per method on development (few-shot chunks excluded): threshold in {0, 0.05, ..., 0.95} maximising relaxed triplet micro-F1 (pair micro-F1 for open mode); ties -> lowest threshold.",
+  "triplet_f1": "Reported for methods whose predicates/fields come from the ontology: baseline, *-ontology, *-ontozero. Correct = subject, predicate, field, object match (strict or relaxed) and the evidence span contains the object."
+ },
  "split": "development",
  "statistics": {
   "funsd": {
+   "endpoint": {
+    "chunks": 4,
+    "groups": 4,
+    "methods": {
+     "baseline": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "f1": 0.0
+     },
+     "mistral-ontology": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "f1": 0.0
+     },
+     "qwen-ontology": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "f1": 0.0
+     }
+    },
+    "mode": "endpoint",
+    "paired_tests_holm": [
+     {
+      "a": "qwen-ontology",
+      "b": "baseline",
+      "corpus_f1_delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "holm_p": 1.0,
+      "mean_group_f1_diff": 0.0,
+      "n_groups": 4,
+      "wilcoxon_p": 1.0
+     },
+     {
+      "a": "mistral-ontology",
+      "b": "baseline",
+      "corpus_f1_delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "holm_p": 1.0,
+      "mean_group_f1_diff": 0.0,
+      "n_groups": 4,
+      "wilcoxon_p": 1.0
+     },
+     {
+      "a": "qwen-ontology",
+      "b": "mistral-ontology",
+      "corpus_f1_delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "holm_p": 1.0,
+      "mean_group_f1_diff": 0.0,
+      "n_groups": 4,
+      "wilcoxon_p": 1.0
+     }
+    ],
+    "samples": 5000,
+    "seed": 32
+   },
    "relaxed": {
     "chunks": 4,
     "groups": 4,
@@ -1168,10 +4364,61 @@
        0.0
       ],
       "f1": 0.0
+     },
+     "mistral-ontology": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "f1": 0.0
+     },
+     "qwen-ontology": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "f1": 0.0
      }
     },
     "mode": "relaxed",
-    "paired_tests_holm": [],
+    "paired_tests_holm": [
+     {
+      "a": "qwen-ontology",
+      "b": "baseline",
+      "corpus_f1_delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "holm_p": 1.0,
+      "mean_group_f1_diff": 0.0,
+      "n_groups": 4,
+      "wilcoxon_p": 1.0
+     },
+     {
+      "a": "mistral-ontology",
+      "b": "baseline",
+      "corpus_f1_delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "holm_p": 1.0,
+      "mean_group_f1_diff": 0.0,
+      "n_groups": 4,
+      "wilcoxon_p": 1.0
+     },
+     {
+      "a": "qwen-ontology",
+      "b": "mistral-ontology",
+      "corpus_f1_delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "holm_p": 1.0,
+      "mean_group_f1_diff": 0.0,
+      "n_groups": 4,
+      "wilcoxon_p": 1.0
+     }
+    ],
     "samples": 5000,
     "seed": 32
    },
@@ -1185,15 +4432,134 @@
        0.0
       ],
       "f1": 0.0
+     },
+     "mistral-ontology": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "f1": 0.0
+     },
+     "qwen-ontology": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "f1": 0.0
      }
     },
     "mode": "strict",
-    "paired_tests_holm": [],
+    "paired_tests_holm": [
+     {
+      "a": "qwen-ontology",
+      "b": "baseline",
+      "corpus_f1_delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "holm_p": 1.0,
+      "mean_group_f1_diff": 0.0,
+      "n_groups": 4,
+      "wilcoxon_p": 1.0
+     },
+     {
+      "a": "mistral-ontology",
+      "b": "baseline",
+      "corpus_f1_delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "holm_p": 1.0,
+      "mean_group_f1_diff": 0.0,
+      "n_groups": 4,
+      "wilcoxon_p": 1.0
+     },
+     {
+      "a": "qwen-ontology",
+      "b": "mistral-ontology",
+      "corpus_f1_delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "holm_p": 1.0,
+      "mean_group_f1_diff": 0.0,
+      "n_groups": 4,
+      "wilcoxon_p": 1.0
+     }
+    ],
     "samples": 5000,
     "seed": 32
    }
   },
   "massmutual": {
+   "endpoint": {
+    "chunks": 6,
+    "groups": 1,
+    "methods": {
+     "baseline": {
+      "ci95": [
+       0.32,
+       0.32
+      ],
+      "f1": 0.32
+     },
+     "mistral-ontology": {
+      "ci95": [
+       0.0351,
+       0.0351
+      ],
+      "f1": 0.0351
+     },
+     "qwen-ontology": {
+      "ci95": [
+       0.1316,
+       0.1316
+      ],
+      "f1": 0.1316
+     }
+    },
+    "mode": "endpoint",
+    "paired_tests_holm": [
+     {
+      "a": "qwen-ontology",
+      "b": "baseline",
+      "corpus_f1_delta_ci95": [
+       -0.1884,
+       -0.1884
+      ],
+      "holm_p": 1.0,
+      "mean_group_f1_diff": -0.1884,
+      "n_groups": 1,
+      "wilcoxon_p": 1.0
+     },
+     {
+      "a": "mistral-ontology",
+      "b": "baseline",
+      "corpus_f1_delta_ci95": [
+       -0.2849,
+       -0.2849
+      ],
+      "holm_p": 1.0,
+      "mean_group_f1_diff": -0.2849,
+      "n_groups": 1,
+      "wilcoxon_p": 1.0
+     },
+     {
+      "a": "qwen-ontology",
+      "b": "mistral-ontology",
+      "corpus_f1_delta_ci95": [
+       0.0965,
+       0.0965
+      ],
+      "holm_p": 1.0,
+      "mean_group_f1_diff": 0.0965,
+      "n_groups": 1,
+      "wilcoxon_p": 1.0
+     }
+    ],
+    "samples": 5000,
+    "seed": 32
+   },
    "relaxed": {
     "chunks": 6,
     "groups": 1,
@@ -1204,10 +4570,61 @@
        0.32
       ],
       "f1": 0.32
+     },
+     "mistral-ontology": {
+      "ci95": [
+       0.0351,
+       0.0351
+      ],
+      "f1": 0.0351
+     },
+     "qwen-ontology": {
+      "ci95": [
+       0.1316,
+       0.1316
+      ],
+      "f1": 0.1316
      }
     },
     "mode": "relaxed",
-    "paired_tests_holm": [],
+    "paired_tests_holm": [
+     {
+      "a": "qwen-ontology",
+      "b": "baseline",
+      "corpus_f1_delta_ci95": [
+       -0.1884,
+       -0.1884
+      ],
+      "holm_p": 1.0,
+      "mean_group_f1_diff": -0.1884,
+      "n_groups": 1,
+      "wilcoxon_p": 1.0
+     },
+     {
+      "a": "mistral-ontology",
+      "b": "baseline",
+      "corpus_f1_delta_ci95": [
+       -0.2849,
+       -0.2849
+      ],
+      "holm_p": 1.0,
+      "mean_group_f1_diff": -0.2849,
+      "n_groups": 1,
+      "wilcoxon_p": 1.0
+     },
+     {
+      "a": "qwen-ontology",
+      "b": "mistral-ontology",
+      "corpus_f1_delta_ci95": [
+       0.0965,
+       0.0965
+      ],
+      "holm_p": 1.0,
+      "mean_group_f1_diff": 0.0965,
+      "n_groups": 1,
+      "wilcoxon_p": 1.0
+     }
+    ],
     "samples": 5000,
     "seed": 32
    },
@@ -1221,15 +4638,134 @@
        0.32
       ],
       "f1": 0.32
+     },
+     "mistral-ontology": {
+      "ci95": [
+       0.0351,
+       0.0351
+      ],
+      "f1": 0.0351
+     },
+     "qwen-ontology": {
+      "ci95": [
+       0.1316,
+       0.1316
+      ],
+      "f1": 0.1316
      }
     },
     "mode": "strict",
-    "paired_tests_holm": [],
+    "paired_tests_holm": [
+     {
+      "a": "qwen-ontology",
+      "b": "baseline",
+      "corpus_f1_delta_ci95": [
+       -0.1884,
+       -0.1884
+      ],
+      "holm_p": 1.0,
+      "mean_group_f1_diff": -0.1884,
+      "n_groups": 1,
+      "wilcoxon_p": 1.0
+     },
+     {
+      "a": "mistral-ontology",
+      "b": "baseline",
+      "corpus_f1_delta_ci95": [
+       -0.2849,
+       -0.2849
+      ],
+      "holm_p": 1.0,
+      "mean_group_f1_diff": -0.2849,
+      "n_groups": 1,
+      "wilcoxon_p": 1.0
+     },
+     {
+      "a": "qwen-ontology",
+      "b": "mistral-ontology",
+      "corpus_f1_delta_ci95": [
+       0.0965,
+       0.0965
+      ],
+      "holm_p": 1.0,
+      "mean_group_f1_diff": 0.0965,
+      "n_groups": 1,
+      "wilcoxon_p": 1.0
+     }
+    ],
     "samples": 5000,
     "seed": 32
    }
   },
   "strata": {
+   "endpoint": {
+    "chunks": 26,
+    "groups": 9,
+    "methods": {
+     "baseline": {
+      "ci95": [
+       0.802,
+       0.9479
+      ],
+      "f1": 0.8911
+     },
+     "mistral-ontology": {
+      "ci95": [
+       0.5198,
+       0.7979
+      ],
+      "f1": 0.6889
+     },
+     "qwen-ontology": {
+      "ci95": [
+       0.5913,
+       0.8571
+      ],
+      "f1": 0.7579
+     }
+    },
+    "mode": "endpoint",
+    "paired_tests_holm": [
+     {
+      "a": "qwen-ontology",
+      "b": "baseline",
+      "corpus_f1_delta_ci95": [
+       -0.2432,
+       -0.0451
+      ],
+      "holm_p": 0.15625,
+      "mean_group_f1_diff": -0.1654,
+      "n_groups": 9,
+      "wilcoxon_p": 0.078125
+     },
+     {
+      "a": "mistral-ontology",
+      "b": "baseline",
+      "corpus_f1_delta_ci95": [
+       -0.2984,
+       -0.1323
+      ],
+      "holm_p": 0.011718,
+      "mean_group_f1_diff": -0.2253,
+      "n_groups": 9,
+      "wilcoxon_p": 0.003906
+     },
+     {
+      "a": "qwen-ontology",
+      "b": "mistral-ontology",
+      "corpus_f1_delta_ci95": [
+       0.0175,
+       0.1265
+      ],
+      "holm_p": 0.15625,
+      "mean_group_f1_diff": 0.06,
+      "n_groups": 9,
+      "wilcoxon_p": 0.109375
+     }
+    ],
+    "samples": 5000,
+    "seed": 32
+   },
    "relaxed": {
     "chunks": 26,
     "groups": 9,
@@ -1240,10 +4776,61 @@
        0.9479
       ],
       "f1": 0.8911
+     },
+     "mistral-ontology": {
+      "ci95": [
+       0.4497,
+       0.7821
+      ],
+      "f1": 0.6578
+     },
+     "qwen-ontology": {
+      "ci95": [
+       0.5742,
+       0.8408
+      ],
+      "f1": 0.7341
      }
     },
     "mode": "relaxed",
-    "paired_tests_holm": [],
+    "paired_tests_holm": [
+     {
+      "a": "qwen-ontology",
+      "b": "baseline",
+      "corpus_f1_delta_ci95": [
+       -0.2716,
+       -0.0528
+      ],
+      "holm_p": 0.15625,
+      "mean_group_f1_diff": -0.1833,
+      "n_groups": 9,
+      "wilcoxon_p": 0.078125
+     },
+     {
+      "a": "mistral-ontology",
+      "b": "baseline",
+      "corpus_f1_delta_ci95": [
+       -0.3642,
+       -0.1463
+      ],
+      "holm_p": 0.011718,
+      "mean_group_f1_diff": -0.2713,
+      "n_groups": 9,
+      "wilcoxon_p": 0.003906
+     },
+     {
+      "a": "qwen-ontology",
+      "b": "mistral-ontology",
+      "corpus_f1_delta_ci95": [
+       0.0093,
+       0.1666
+      ],
+      "holm_p": 0.15625,
+      "mean_group_f1_diff": 0.088,
+      "n_groups": 9,
+      "wilcoxon_p": 0.097656
+     }
+    ],
     "samples": 5000,
     "seed": 32
    },
@@ -1257,10 +4844,61 @@
        0.9326
       ],
       "f1": 0.8521
+     },
+     "mistral-ontology": {
+      "ci95": [
+       0.4497,
+       0.7821
+      ],
+      "f1": 0.6578
+     },
+     "qwen-ontology": {
+      "ci95": [
+       0.5742,
+       0.8408
+      ],
+      "f1": 0.7341
      }
     },
     "mode": "strict",
-    "paired_tests_holm": [],
+    "paired_tests_holm": [
+     {
+      "a": "qwen-ontology",
+      "b": "baseline",
+      "corpus_f1_delta_ci95": [
+       -0.2054,
+       -0.0278
+      ],
+      "holm_p": 0.15625,
+      "mean_group_f1_diff": -0.1384,
+      "n_groups": 9,
+      "wilcoxon_p": 0.078125
+     },
+     {
+      "a": "mistral-ontology",
+      "b": "baseline",
+      "corpus_f1_delta_ci95": [
+       -0.31,
+       -0.1125
+      ],
+      "holm_p": 0.011718,
+      "mean_group_f1_diff": -0.2264,
+      "n_groups": 9,
+      "wilcoxon_p": 0.003906
+     },
+     {
+      "a": "qwen-ontology",
+      "b": "mistral-ontology",
+      "corpus_f1_delta_ci95": [
+       0.0093,
+       0.1666
+      ],
+      "holm_p": 0.15625,
+      "mean_group_f1_diff": 0.088,
+      "n_groups": 9,
+      "wilcoxon_p": 0.097656
+     }
+    ],
     "samples": 5000,
     "seed": 32
    }

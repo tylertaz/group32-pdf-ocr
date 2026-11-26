@@ -23,7 +23,13 @@ from src.extraction import handoff as H, llm_extract as L, ontology as O, valida
 from src.extraction.align import gold_by_chunk, match_counts, relaxed_key  # noqa: E402
 
 FEWSHOT = json.loads((C.CONFIG / 'prompts' / 'fewshot_v1.json').read_text(encoding='utf-8'))['fewshot_chunks']
-ALL_METHODS = ['baseline', 'qwen-ontology', 'mistral-ontology', 'qwen-open', 'mistral-open']
+ALL_METHODS = ['baseline', 'qwen-ontology', 'mistral-ontology', 'qwen-ontologyv2', 'mistral-ontologyv2',
+               'qwen-ontozero', 'qwen-open', 'mistral-open']
+
+
+def triplet_scored(method):
+    """Open mode invents predicate/field names, so only pair-level and value-level scores apply."""
+    return not method.endswith('-open')
 THRESHOLDS = [round(0.05 * i, 2) for i in range(20)]
 HANDOFF_DIR = C.ROOT / 'handoff' / 'phase2'
 
@@ -146,15 +152,17 @@ def calibration_for(method, raw, chunks_by_id, onto, gold_map, ids):
 
 
 def threshold_curve(method, raw, chunks_by_id, onto, references, ids):
+    """Threshold maximising dev micro-F1: relaxed triplet F1, or pair F1 for open mode."""
+    metric = 'relaxed' if triplet_scored(method) else 'endpoint'
     curve = []
     for t in THRESHOLDS:
         val = validate_all(method, {c: raw[c] for c in ids}, chunks_by_id, onto, t)
         sc = E.score(predictions(val), references, onto, exclude_chunks=set(gold_by_chunk(references)) - ids)
-        tp = sum(m['relaxed']['tp'] for m in sc['by_dataset'].values())
-        fp = sum(m['relaxed']['fp'] for m in sc['by_dataset'].values())
-        fn = sum(m['relaxed']['fn'] for m in sc['by_dataset'].values())
-        curve.append({'threshold': t, **E.prf(tp, fp, fn),
-                      'by_dataset_relaxed_f1': {ds: m['relaxed']['f1'] for ds, m in sc['by_dataset'].items()}})
+        tp = sum(m[metric]['tp'] for m in sc['by_dataset'].values())
+        fp = sum(m[metric]['fp'] for m in sc['by_dataset'].values())
+        fn = sum(m[metric]['fn'] for m in sc['by_dataset'].values())
+        curve.append({'threshold': t, 'metric': metric, **E.prf(tp, fp, fn),
+                      'by_dataset_f1': {ds: m[metric]['f1'] for ds, m in sc['by_dataset'].items()}})
     best = max(curve, key=lambda r: (r['f1'], -r['threshold']))  # tie -> lowest threshold (keeps recall)
     return curve, best['threshold']
 
@@ -258,19 +266,25 @@ def evaluate_split(split, frozen):
             'runtime': runtime(raw, ids),
             'error_analysis': error_analysis(raw, validated, gold_map, ids),
         }
-    # statistics per dataset, identical draws for all methods
+    for method, r in report['methods'].items():
+        r['triplet_f1_reported'] = triplet_scored(method)
+    # statistics per dataset, identical draws for all methods; families fixed in the scoring protocol
     stats = {}
-    pairs = [(a, b) for a, b in [('qwen-ontology', 'baseline'), ('mistral-ontology', 'baseline'), ('qwen-ontology', 'mistral-ontology'),
-                                 ('qwen-ontology', 'qwen-open'), ('mistral-ontology', 'mistral-open')] if a in scores and b in scores]
+    comparisons = F.comparisons()
     for ds in C.DATASETS:
-        for mode in ('relaxed', 'strict'):
-            res = E.bootstrap(scores, ds, mode) if scores else None
+        for mode, family in (('relaxed', 'triplet_relaxed'), ('strict', 'triplet_relaxed'), ('endpoint', 'pair')):
+            members = {m: s for m, s in scores.items() if mode == 'endpoint' or triplet_scored(m)}
+            res = E.bootstrap(members, ds, mode) if members else None
             if not res:
                 continue
             summary, group_f1 = res
+            pairs = [(a, b) for a, b in comparisons[family] if a in members and b in members]
             summary['paired_tests_holm'] = E.paired_tests(group_f1, pairs)
             stats.setdefault(ds, {})[mode] = summary
     report['statistics'] = stats
+    report['scoring_protocol'] = F.SCORING_PROTOCOL
+    report['scoring_protocol_amendments'] = F.PROTOCOL_AMENDMENTS
+    report['evaluator_sha256'] = {f: C.sha256_file(C.ROOT / f) for f in F.SCORING_PROTOCOL['evaluator_files']}
     name = 'phase2_test.json' if split == 'test' else 'phase2_development.json'
     C.write_json(C.REPORTS / name, report)
     print_summary(report)

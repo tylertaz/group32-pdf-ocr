@@ -48,6 +48,10 @@ def main():
         examples.append({'chunk_id': cid, 'dataset': chunk['dataset'], 'split': chunk['split'], 'text': chunk['text'], 'triplets': triplets})
     out = {'version': 1, 'source': 'development chunks only', 'fewshot_chunks': FEWSHOT_CHUNKS, 'examples': examples}
     (C.CONFIG / 'prompts' / 'fewshot_v1.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    # v2: same examples without the constant example confidence (v1 runs showed models copy it).
+    v2 = {**out, 'version': 2, 'examples': [{**e, 'triplets': [{k: v for k, v in t.items() if k != 'confidence'} for t in e['triplets']]}
+                                            for e in examples]}
+    (C.CONFIG / 'prompts' / 'fewshot_v2.json').write_text(json.dumps(v2, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print('ontology fields:', len(onto['insurance']['fields']), '+', len(onto['form']['fields']),
           '| few-shot triplets:', [len(e['triplets']) for e in examples])
 
