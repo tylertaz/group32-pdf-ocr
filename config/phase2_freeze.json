@@ -1,0 +1,23 @@
+{
+ "methods": {
+  "baseline": {
+   "extraction_method": "regex_spacy/v0+spacy-3.8.18/en_core_web_sm-3.8.0",
+   "files_sha256": {
+    "config/ontology_insurance.json": "6633e3efa3668169deea4cbdabf885d6aed246bb842d334253d061fcc5578a05",
+    "src/extraction/baseline_regex.py": "9cf9744303267f766605b777415abdc3c53a57869bd56b59389be5a2a520a777",
+    "src/extraction/baseline_spacy.py": "25dda86747077e41d70c8a2d2dedeb2f15d5dbb31631c493f846f389fd5962e9",
+    "src/extraction/common.py": "ef84488c258e979b968ceb977b8c823a340ba9c8c136cf751fe07ed5b9a9b874",
+    "src/extraction/handoff.py": "d9e2d7861dda46cac7610243a9d4adca6f1d160aea6f53ab8adc6d229846fb71",
+    "src/extraction/ontology.py": "0b814e378f786755d3a09d8b27f6315aa7237da4e1bd8bcdfc474e438321bbe4",
+    "src/extraction/validator.py": "529410305fbb72fa023ace272776274d3a4e3c9962ff42977c26ecd324440bab"
+   },
+   "frozen_at": "2026-11-25T21:01:25-0700",
+   "model": "en_core_web_sm",
+   "model_version": "3.8.0",
+   "selected_on": "development (few-shot chunks excluded), max relaxed micro-F1; tie -> lower threshold",
+   "spacy": "3.8.18",
+   "threshold": 0.65
+  }
+ },
+ "version": 1
+}

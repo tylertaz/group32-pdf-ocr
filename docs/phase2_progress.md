@@ -1,0 +1,21 @@
+# Phase 2 progress (Prakruti)
+
+- [x] Set up the repo on branch `phase2-extraction`; Aarav's files untouched
+- [x] Handoff zip verified (102/102 SHA-256 match) and unzipped to `data/handoff/phase1/` (gitignored)
+- [x] Environment: `.venv` (Python 3.14), spaCy 3.8.18 + en_core_web_sm 3.8.0, Ollama 0.40.18, qwen2.5:7b-instruct and mistral:7b-instruct (Q4_K_M)
+- [x] Minimal ontologies (insurance + form) built from dev only; `config/ontology_mapping.md`
+- [x] Regex + spaCy baseline
+- [x] Aligner + evaluator (strict, relaxed and endpoint matching; parser ceiling; vocabulary ceiling; grouped bootstrap; Wilcoxon + Holm; calibration)
+- [x] Validator with ordered rejection reasons and normalized evidence matching
+- [x] pytest: validator, alignment, metrics, baseline, handoff
+- [x] Baseline dev evaluation, threshold curve, freeze (`config/phase2_freeze.json`)
+- [x] **Baseline handoff v0 published**: `handoff/phase2/triplets_baseline_v0.jsonl` (all 70 chunks; passes Tyler's `validate()`)
+- [x] Phase 3 handoff doc, with answers to Tyler's five questions
+- [ ] LLM dev runs: Qwen and Mistral × ontology and open (running in the background)
+- [ ] LLM dev evaluation, model and mode comparison, freeze
+- [ ] Sealed test run (**ask Prakruti first**)
+- [ ] `triplets_validated.jsonl` from the best frozen method
+- [ ] Audit tooling: `accepted_sample_100.csv`, `double_annotation_20pct.csv`, `score_audit.py`, `cohen_kappa.py`
+- [ ] `docs/phase2_report.md`, `docs/phase2_proposal_updates.md`, README section
+- [ ] LoRA: skip unless prompting plateaus (no CUDA; see report)
+- [ ] Human audit labels and double annotation (**done by people, pending**)

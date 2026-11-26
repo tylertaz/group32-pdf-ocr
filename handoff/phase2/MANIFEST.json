@@ -1,0 +1,16 @@
+{
+ "contract_version": "0.1-proposed",
+ "created": "2026-11-25T21:01:27-0700",
+ "files": {
+  "triplets_baseline_v0.jsonl": {
+   "records": 457,
+   "sha256": "83057825ea345d5200377af78f3e9dc76886810b0bfd794cd081fa97a6c89fe6"
+  },
+  "triplets_baseline_v0_rejected.jsonl": {
+   "records": 25,
+   "sha256": "62e627efdf347ef8f579a4dc9b387887d2806461153a132bc7243d5922a6fc9e"
+  }
+ },
+ "freeze_sha256": "e6e4f806096bb31ee0f6eeb90f26f1975e237aac9f15149c81faf8b31e293178",
+ "phase1_zip_sha256": "205706b415c057070a4edf75cf1662d615acf0b05ea61b8872839b9b0bc0e6b7"
+}

@@ -1,0 +1,1272 @@
+{
+ "created": "2026-11-25T21:00:16-0700",
+ "excluded_from_scoring": [
+  "DOC-C-1005-SETTLEMENT:p1:c1",
+  "DOC-C-1047-FNOL:p1:c1",
+  "DOC-COM-0000012-SCHEDULE:p1:c1"
+ ],
+ "fewshot_chunks_excluded": true,
+ "methods": {
+  "baseline": {
+   "calibration": null,
+   "error_analysis": {
+    "fn:missed": {
+     "count": 49,
+     "examples": [
+      {
+       "chunk_id": "DOC-C-1002-FNOL-SCAN:p1:c1",
+       "gold": {
+        "field": "insured_person",
+        "object": "Franco Gualandi-Battisti",
+        "predicate": "has_field",
+        "subject": "C-1002"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1007-ACCIDENT-SCAN:p1:c1",
+       "gold": {
+        "field": "driver",
+        "object": "Ayden van der Plas",
+        "predicate": "has_field",
+        "subject": "C-1007"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1002-FNOL-SCAN:p1:c1",
+       "gold": {
+        "field": "reserve_amount",
+        "object": "€0.00",
+        "predicate": "has_field",
+        "subject": "C-1002"
+       }
+      }
+     ]
+    },
+    "fn:ocr_error": {
+     "count": 42,
+     "examples": [
+      {
+       "chunk_id": "DOC-C-1009-SETTLEMENT-SCAN:p1:c1",
+       "gold": {
+        "field": "loss_date",
+        "object": "30/11/2023",
+        "predicate": "has_field",
+        "subject": "C-1009"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1007-ACCIDENT-SCAN:p1:c1",
+       "gold": {
+        "field": "registration",
+        "object": "PM-7984-VD",
+        "predicate": "has_field",
+        "subject": "C-1007"
+       }
+      },
+      {
+       "chunk_id": "funsd-0000989556:p1:c1",
+       "gold": {
+        "field": "place_of_manufacture",
+        "object": "NICOSIA",
+        "predicate": "has_field",
+        "subject": "PRODUCT SPECIFICATION"
+       }
+      }
+     ]
+    },
+    "fp:outside_annotation_scope_or_invented": {
+     "count": 1,
+     "examples": [
+      {
+       "chunk_id": "DOC-C-1006-ACCIDENT-SCAN:p1:c1",
+       "pred": {
+        "evidence": "BHW 3 Series (2014, silver)",
+        "field": "vehicle",
+        "object": "BHW 3 Series (2014, silver)",
+        "predicate": "has_field",
+        "subject": "Meridian Mutual Insurance SE"
+       }
+      }
+     ]
+    },
+    "fp:wrong_field_or_subject": {
+     "count": 3,
+     "examples": [
+      {
+       "chunk_id": "DOC-C-1006-ACCIDENT-SCAN:p1:c1",
+       "pred": {
+        "evidence": "No third party involved",
+        "field": "third_party",
+        "object": "No third party involved",
+        "predicate": "has_field",
+        "subject": "Meridian Mutual Insurance SE"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1006-ACCIDENT-SCAN:p1:c1",
+       "pred": {
+        "evidence": "Meridian Mutual Insurance SE",
+        "field": "insurer",
+        "object": "Meridian Mutual Insurance SE",
+        "predicate": "has_field",
+        "subject": "Meridian Mutual Insurance SE"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1006-ACCIDENT-SCAN:p1:c1",
+       "pred": {
+        "evidence": "TP-9214-EB",
+        "field": "registration",
+        "object": "TP-9214-EB",
+        "predicate": "has_field",
+        "subject": "Meridian Mutual Insurance SE"
+       }
+      }
+     ]
+    },
+    "fp:wrong_value": {
+     "count": 13,
+     "examples": [
+      {
+       "chunk_id": "DOC-C-1007-ACCIDENT-SCAN:p1:c1",
+       "pred": {
+        "evidence": "21/04/2024 theft Goanderen (Netherlands) HOT-0000024",
+        "field": "accident_policy",
+        "object": "HOT-0000024",
+        "predicate": "has_field",
+        "subject": "C-1007"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1007-ACCIDENT-SCAN:p1:c1",
+       "pred": {
+        "evidence": "BHW 3 Series (2008, white)",
+        "field": "vehicle",
+        "object": "BHW 3 Series (2008, white)",
+        "predicate": "has_field",
+        "subject": "C-1007"
+       }
+      },
+      {
+       "chunk_id": "DOC-C-1047-SETTLEMENT-SCAN:p1:c1",
+       "pred": {
+        "evidence": "Sincerely,\nNeana Antén-Andrés",
+        "field": "signing_adjuster",
+        "object": "Neana Antén-Andrés",
+        "predicate": "has_field",
+        "subject": "C-1047"
+       }
+      }
+     ]
+    }
+   },
+   "extraction_method": "regex_spacy/v0+spacy-3.8.18/en_core_web_sm-3.8.0",
+   "hallucination": {
+    "funsd": {
+     "accepted": 0,
+     "accepted_object_not_in_evidence_rate": null,
+     "chunks": 4,
+     "evidence_normalization_rate": null,
+     "false_rejection_rate": null,
+     "gold_matching_raw": 0,
+     "gold_matching_rejected": 0,
+     "json_failed_chunks": 0,
+     "json_repaired_chunks": 0,
+     "object_casefold_rate": null,
+     "raw_wellformed_triplets": 5,
+     "rejections_all_reasons": {
+      "low_confidence": 5
+     },
+     "rejections_primary": {
+      "low_confidence": 5
+     },
+     "subject_casefold_rate": null,
+     "unsupported_rate_after": null,
+     "unsupported_rate_before": 0.0
+    },
+    "massmutual": {
+     "accepted": 8,
+     "accepted_object_not_in_evidence_rate": 0.0,
+     "chunks": 6,
+     "evidence_normalization_rate": 0.0,
+     "false_rejection_rate": 0.0,
+     "gold_matching_raw": 8,
+     "gold_matching_rejected": 0,
+     "json_failed_chunks": 0,
+     "json_repaired_chunks": 0,
+     "object_casefold_rate": 0.0,
+     "raw_wellformed_triplets": 11,
+     "rejections_all_reasons": {
+      "field_not_in_vocabulary": 3,
+      "low_confidence": 3
+     },
+     "rejections_primary": {
+      "field_not_in_vocabulary": 3
+     },
+     "subject_casefold_rate": 0.0,
+     "unsupported_rate_after": 0.0,
+     "unsupported_rate_before": 0.0
+    },
+    "strata": {
+     "accepted": 246,
+     "accepted_object_not_in_evidence_rate": 0.0,
+     "chunks": 26,
+     "evidence_normalization_rate": 0.0,
+     "false_rejection_rate": 0.0,
+     "gold_matching_raw": 229,
+     "gold_matching_rejected": 0,
+     "json_failed_chunks": 0,
+     "json_repaired_chunks": 0,
+     "object_casefold_rate": 0.0,
+     "raw_wellformed_triplets": 246,
+     "rejections_all_reasons": {},
+     "rejections_primary": {},
+     "subject_casefold_rate": 0.0,
+     "unsupported_rate_after": 0.0,
+     "unsupported_rate_before": 0.0
+    }
+   },
+   "metrics": {
+    "funsd": {
+     "chunks": 4,
+     "endpoint": {
+      "f1": 0.0,
+      "fn": 18,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "entity_relaxed": {
+      "f1": 0.0,
+      "fn": 22,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "entity_relaxed_by_type": {
+      "Date": {
+       "f1": 0.0,
+       "fn": 4,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Document": {
+       "f1": 0.0,
+       "fn": 4,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Identifier": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Organization": {
+       "f1": 0.0,
+       "fn": 1,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Person": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Product": {
+       "f1": 0.0,
+       "fn": 1,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "TextValue": {
+       "f1": 0.0,
+       "fn": 8,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      }
+     },
+     "entity_strict": {
+      "f1": 0.0,
+      "fn": 22,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "entity_strict_by_type": {
+      "Date": {
+       "f1": 0.0,
+       "fn": 4,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Document": {
+       "f1": 0.0,
+       "fn": 4,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Identifier": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Organization": {
+       "f1": 0.0,
+       "fn": 1,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Person": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Product": {
+       "f1": 0.0,
+       "fn": 1,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "TextValue": {
+       "f1": 0.0,
+       "fn": 8,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      }
+     },
+     "gold_triplets": 18,
+     "observable_gold": 0,
+     "observable_only_recall": null,
+     "relaxed": {
+      "f1": 0.0,
+      "fn": 18,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "strict": {
+      "f1": 0.0,
+      "fn": 18,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "vocabulary_ceiling": {
+      "expressible": 18,
+      "share": 1.0,
+      "total": 18
+     }
+    },
+    "massmutual": {
+     "chunks": 6,
+     "endpoint": {
+      "f1": 0.32,
+      "fn": 34,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.1905,
+      "tp": 8
+     },
+     "entity_relaxed": {
+      "f1": 0.3636,
+      "fn": 35,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.2222,
+      "tp": 10
+     },
+     "entity_relaxed_by_type": {
+      "Coverage": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Date": {
+       "f1": 1.0,
+       "fn": 0,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 1.0,
+       "tp": 2
+      },
+      "Document": {
+       "f1": 0.6667,
+       "fn": 3,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.5,
+       "tp": 3
+      },
+      "Insurer": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Money": {
+       "f1": 0.0,
+       "fn": 12,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Organization": {
+       "f1": 0.0,
+       "fn": 1,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Person": {
+       "f1": 0.0,
+       "fn": 1,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Product": {
+       "f1": 0.6667,
+       "fn": 1,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.5,
+       "tp": 1
+      },
+      "TextValue": {
+       "f1": 0.381,
+       "fn": 13,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.2353,
+       "tp": 4
+      }
+     },
+     "entity_strict": {
+      "f1": 0.3636,
+      "fn": 35,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.2222,
+      "tp": 10
+     },
+     "entity_strict_by_type": {
+      "Coverage": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Date": {
+       "f1": 1.0,
+       "fn": 0,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 1.0,
+       "tp": 2
+      },
+      "Document": {
+       "f1": 0.6667,
+       "fn": 3,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.5,
+       "tp": 3
+      },
+      "Insurer": {
+       "f1": 0.0,
+       "fn": 2,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Money": {
+       "f1": 0.0,
+       "fn": 12,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Organization": {
+       "f1": 0.0,
+       "fn": 1,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Person": {
+       "f1": 0.0,
+       "fn": 1,
+       "fp": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Product": {
+       "f1": 0.6667,
+       "fn": 1,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.5,
+       "tp": 1
+      },
+      "TextValue": {
+       "f1": 0.381,
+       "fn": 13,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.2353,
+       "tp": 4
+      }
+     },
+     "gold_triplets": 42,
+     "observable_gold": 41,
+     "observable_only_recall": 0.1951,
+     "relaxed": {
+      "f1": 0.32,
+      "fn": 34,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.1905,
+      "tp": 8
+     },
+     "strict": {
+      "f1": 0.32,
+      "fn": 34,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.1905,
+      "tp": 8
+     },
+     "vocabulary_ceiling": {
+      "expressible": 42,
+      "share": 1.0,
+      "total": 42
+     }
+    },
+    "strata": {
+     "chunks": 26,
+     "endpoint": {
+      "f1": 0.8911,
+      "fn": 39,
+      "fp": 17,
+      "precision": 0.9309,
+      "recall": 0.8545,
+      "tp": 229
+     },
+     "entity_relaxed": {
+      "f1": 0.9107,
+      "fn": 35,
+      "fp": 14,
+      "precision": 0.947,
+      "recall": 0.8772,
+      "tp": 250
+     },
+     "entity_relaxed_by_type": {
+      "Claim": {
+       "f1": 0.9787,
+       "fn": 1,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.9583,
+       "tp": 23
+      },
+      "Coverage": {
+       "f1": 1.0,
+       "fn": 0,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 1.0,
+       "tp": 3
+      },
+      "Date": {
+       "f1": 0.9351,
+       "fn": 4,
+       "fp": 1,
+       "precision": 0.973,
+       "recall": 0.9,
+       "tp": 36
+      },
+      "Document": {
+       "f1": 0.0,
+       "fn": 0,
+       "fp": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Identifier": {
+       "f1": 0.7778,
+       "fn": 5,
+       "fp": 3,
+       "precision": 0.8235,
+       "recall": 0.7368,
+       "tp": 14
+      },
+      "Insurer": {
+       "f1": 1.0,
+       "fn": 0,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 1.0,
+       "tp": 26
+      },
+      "Money": {
+       "f1": 0.9846,
+       "fn": 1,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.9697,
+       "tp": 32
+      },
+      "Organization": {
+       "f1": 1.0,
+       "fn": 0,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 1.0,
+       "tp": 1
+      },
+      "Person": {
+       "f1": 0.8506,
+       "fn": 9,
+       "fp": 4,
+       "precision": 0.9024,
+       "recall": 0.8043,
+       "tp": 37
+      },
+      "Policy": {
+       "f1": 0.898,
+       "fn": 4,
+       "fp": 1,
+       "precision": 0.9565,
+       "recall": 0.8462,
+       "tp": 22
+      },
+      "TextValue": {
+       "f1": 0.9076,
+       "fn": 9,
+       "fp": 2,
+       "precision": 0.9643,
+       "recall": 0.8571,
+       "tp": 54
+      },
+      "Vehicle": {
+       "f1": 0.5,
+       "fn": 2,
+       "fp": 2,
+       "precision": 0.5,
+       "recall": 0.5,
+       "tp": 2
+      }
+     },
+     "entity_strict": {
+      "f1": 0.8998,
+      "fn": 38,
+      "fp": 17,
+      "precision": 0.9356,
+      "recall": 0.8667,
+      "tp": 247
+     },
+     "entity_strict_by_type": {
+      "Claim": {
+       "f1": 0.9362,
+       "fn": 2,
+       "fp": 1,
+       "precision": 0.9565,
+       "recall": 0.9167,
+       "tp": 22
+      },
+      "Coverage": {
+       "f1": 1.0,
+       "fn": 0,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 1.0,
+       "tp": 3
+      },
+      "Date": {
+       "f1": 0.9351,
+       "fn": 4,
+       "fp": 1,
+       "precision": 0.973,
+       "recall": 0.9,
+       "tp": 36
+      },
+      "Document": {
+       "f1": 0.0,
+       "fn": 0,
+       "fp": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "tp": 0
+      },
+      "Identifier": {
+       "f1": 0.7778,
+       "fn": 5,
+       "fp": 3,
+       "precision": 0.8235,
+       "recall": 0.7368,
+       "tp": 14
+      },
+      "Insurer": {
+       "f1": 1.0,
+       "fn": 0,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 1.0,
+       "tp": 26
+      },
+      "Money": {
+       "f1": 0.9846,
+       "fn": 1,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 0.9697,
+       "tp": 32
+      },
+      "Organization": {
+       "f1": 1.0,
+       "fn": 0,
+       "fp": 0,
+       "precision": 1.0,
+       "recall": 1.0,
+       "tp": 1
+      },
+      "Person": {
+       "f1": 0.8506,
+       "fn": 9,
+       "fp": 4,
+       "precision": 0.9024,
+       "recall": 0.8043,
+       "tp": 37
+      },
+      "Policy": {
+       "f1": 0.898,
+       "fn": 4,
+       "fp": 1,
+       "precision": 0.9565,
+       "recall": 0.8462,
+       "tp": 22
+      },
+      "TextValue": {
+       "f1": 0.8739,
+       "fn": 11,
+       "fp": 4,
+       "precision": 0.9286,
+       "recall": 0.8254,
+       "tp": 52
+      },
+      "Vehicle": {
+       "f1": 0.5,
+       "fn": 2,
+       "fp": 2,
+       "precision": 0.5,
+       "recall": 0.5,
+       "tp": 2
+      }
+     },
+     "gold_triplets": 268,
+     "observable_gold": 235,
+     "observable_only_recall": 0.9319,
+     "relaxed": {
+      "f1": 0.8911,
+      "fn": 39,
+      "fp": 17,
+      "precision": 0.9309,
+      "recall": 0.8545,
+      "tp": 229
+     },
+     "strict": {
+      "f1": 0.8521,
+      "fn": 49,
+      "fp": 27,
+      "precision": 0.8902,
+      "recall": 0.8172,
+      "tp": 219
+     },
+     "vocabulary_ceiling": {
+      "expressible": 268,
+      "share": 1.0,
+      "total": 268
+     }
+    }
+   },
+   "runtime": null,
+   "threshold": 0.65,
+   "threshold_curve": [
+    {
+     "by_dataset_relaxed_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.32,
+      "strata": 0.8911
+     },
+     "f1": 0.8075,
+     "fn": 91,
+     "fp": 22,
+     "precision": 0.9151,
+     "recall": 0.7226,
+     "threshold": 0.0,
+     "tp": 237
+    },
+    {
+     "by_dataset_relaxed_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.32,
+      "strata": 0.8911
+     },
+     "f1": 0.8075,
+     "fn": 91,
+     "fp": 22,
+     "precision": 0.9151,
+     "recall": 0.7226,
+     "threshold": 0.05,
+     "tp": 237
+    },
+    {
+     "by_dataset_relaxed_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.32,
+      "strata": 0.8911
+     },
+     "f1": 0.8075,
+     "fn": 91,
+     "fp": 22,
+     "precision": 0.9151,
+     "recall": 0.7226,
+     "threshold": 0.1,
+     "tp": 237
+    },
+    {
+     "by_dataset_relaxed_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.32,
+      "strata": 0.8911
+     },
+     "f1": 0.8075,
+     "fn": 91,
+     "fp": 22,
+     "precision": 0.9151,
+     "recall": 0.7226,
+     "threshold": 0.15,
+     "tp": 237
+    },
+    {
+     "by_dataset_relaxed_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.32,
+      "strata": 0.8911
+     },
+     "f1": 0.8075,
+     "fn": 91,
+     "fp": 22,
+     "precision": 0.9151,
+     "recall": 0.7226,
+     "threshold": 0.2,
+     "tp": 237
+    },
+    {
+     "by_dataset_relaxed_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.32,
+      "strata": 0.8911
+     },
+     "f1": 0.8075,
+     "fn": 91,
+     "fp": 22,
+     "precision": 0.9151,
+     "recall": 0.7226,
+     "threshold": 0.25,
+     "tp": 237
+    },
+    {
+     "by_dataset_relaxed_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.32,
+      "strata": 0.8911
+     },
+     "f1": 0.8075,
+     "fn": 91,
+     "fp": 22,
+     "precision": 0.9151,
+     "recall": 0.7226,
+     "threshold": 0.3,
+     "tp": 237
+    },
+    {
+     "by_dataset_relaxed_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.32,
+      "strata": 0.8911
+     },
+     "f1": 0.8075,
+     "fn": 91,
+     "fp": 22,
+     "precision": 0.9151,
+     "recall": 0.7226,
+     "threshold": 0.35,
+     "tp": 237
+    },
+    {
+     "by_dataset_relaxed_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.32,
+      "strata": 0.8911
+     },
+     "f1": 0.8075,
+     "fn": 91,
+     "fp": 22,
+     "precision": 0.9151,
+     "recall": 0.7226,
+     "threshold": 0.4,
+     "tp": 237
+    },
+    {
+     "by_dataset_relaxed_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.32,
+      "strata": 0.8911
+     },
+     "f1": 0.8075,
+     "fn": 91,
+     "fp": 22,
+     "precision": 0.9151,
+     "recall": 0.7226,
+     "threshold": 0.45,
+     "tp": 237
+    },
+    {
+     "by_dataset_relaxed_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.32,
+      "strata": 0.8911
+     },
+     "f1": 0.8075,
+     "fn": 91,
+     "fp": 22,
+     "precision": 0.9151,
+     "recall": 0.7226,
+     "threshold": 0.5,
+     "tp": 237
+    },
+    {
+     "by_dataset_relaxed_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.32,
+      "strata": 0.8911
+     },
+     "f1": 0.8075,
+     "fn": 91,
+     "fp": 22,
+     "precision": 0.9151,
+     "recall": 0.7226,
+     "threshold": 0.55,
+     "tp": 237
+    },
+    {
+     "by_dataset_relaxed_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.32,
+      "strata": 0.8911
+     },
+     "f1": 0.8075,
+     "fn": 91,
+     "fp": 22,
+     "precision": 0.9151,
+     "recall": 0.7226,
+     "threshold": 0.6,
+     "tp": 237
+    },
+    {
+     "by_dataset_relaxed_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.32,
+      "strata": 0.8911
+     },
+     "f1": 0.8144,
+     "fn": 91,
+     "fp": 17,
+     "precision": 0.9331,
+     "recall": 0.7226,
+     "threshold": 0.65,
+     "tp": 237
+    },
+    {
+     "by_dataset_relaxed_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.32,
+      "strata": 0.8911
+     },
+     "f1": 0.8144,
+     "fn": 91,
+     "fp": 17,
+     "precision": 0.9331,
+     "recall": 0.7226,
+     "threshold": 0.7,
+     "tp": 237
+    },
+    {
+     "by_dataset_relaxed_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.32,
+      "strata": 0.8911
+     },
+     "f1": 0.8144,
+     "fn": 91,
+     "fp": 17,
+     "precision": 0.9331,
+     "recall": 0.7226,
+     "threshold": 0.75,
+     "tp": 237
+    },
+    {
+     "by_dataset_relaxed_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.32,
+      "strata": 0.8867
+     },
+     "f1": 0.8103,
+     "fn": 93,
+     "fp": 17,
+     "precision": 0.9325,
+     "recall": 0.7165,
+     "threshold": 0.8,
+     "tp": 235
+    },
+    {
+     "by_dataset_relaxed_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.32,
+      "strata": 0.846
+     },
+     "f1": 0.7712,
+     "fn": 114,
+     "fp": 13,
+     "precision": 0.9427,
+     "recall": 0.6524,
+     "threshold": 0.85,
+     "tp": 214
+    },
+    {
+     "by_dataset_relaxed_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.1333,
+      "strata": 0.6921
+     },
+     "f1": 0.6141,
+     "fn": 180,
+     "fp": 6,
+     "precision": 0.961,
+     "recall": 0.4512,
+     "threshold": 0.9,
+     "tp": 148
+    },
+    {
+     "by_dataset_relaxed_f1": {
+      "funsd": 0.0,
+      "massmutual": 0.1333,
+      "strata": 0.5243
+     },
+     "f1": 0.4619,
+     "fn": 228,
+     "fp": 5,
+     "precision": 0.9524,
+     "recall": 0.3049,
+     "threshold": 0.95,
+     "tp": 100
+    }
+   ]
+  }
+ },
+ "not_run": {
+  "mistral-ontology": "no cached responses for every chunk in this split",
+  "mistral-open": "no cached responses for every chunk in this split",
+  "qwen-ontology": "no cached responses for every chunk in this split",
+  "qwen-open": "no cached responses for every chunk in this split"
+ },
+ "ollama": {
+  "models": {
+   "mistral": {
+    "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+    "family": "llama",
+    "name": "mistral:7b-instruct",
+    "parameter_size": "7.2B",
+    "quantization": "Q4_K_M",
+    "size": 4372824384
+   },
+   "qwen": {
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "family": "qwen2",
+    "name": "qwen2.5:7b-instruct",
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "size": 4683087332
+   }
+  },
+  "ollama_version": "0.40.18"
+ },
+ "scored_chunks": 36,
+ "split": "development",
+ "statistics": {
+  "funsd": {
+   "relaxed": {
+    "chunks": 4,
+    "groups": 4,
+    "methods": {
+     "baseline": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "f1": 0.0
+     }
+    },
+    "mode": "relaxed",
+    "paired_tests_holm": [],
+    "samples": 5000,
+    "seed": 32
+   },
+   "strict": {
+    "chunks": 4,
+    "groups": 4,
+    "methods": {
+     "baseline": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "f1": 0.0
+     }
+    },
+    "mode": "strict",
+    "paired_tests_holm": [],
+    "samples": 5000,
+    "seed": 32
+   }
+  },
+  "massmutual": {
+   "relaxed": {
+    "chunks": 6,
+    "groups": 1,
+    "methods": {
+     "baseline": {
+      "ci95": [
+       0.32,
+       0.32
+      ],
+      "f1": 0.32
+     }
+    },
+    "mode": "relaxed",
+    "paired_tests_holm": [],
+    "samples": 5000,
+    "seed": 32
+   },
+   "strict": {
+    "chunks": 6,
+    "groups": 1,
+    "methods": {
+     "baseline": {
+      "ci95": [
+       0.32,
+       0.32
+      ],
+      "f1": 0.32
+     }
+    },
+    "mode": "strict",
+    "paired_tests_holm": [],
+    "samples": 5000,
+    "seed": 32
+   }
+  },
+  "strata": {
+   "relaxed": {
+    "chunks": 26,
+    "groups": 9,
+    "methods": {
+     "baseline": {
+      "ci95": [
+       0.802,
+       0.9479
+      ],
+      "f1": 0.8911
+     }
+    },
+    "mode": "relaxed",
+    "paired_tests_holm": [],
+    "samples": 5000,
+    "seed": 32
+   },
+   "strict": {
+    "chunks": 26,
+    "groups": 9,
+    "methods": {
+     "baseline": {
+      "ci95": [
+       0.7325,
+       0.9326
+      ],
+      "f1": 0.8521
+     }
+    },
+    "mode": "strict",
+    "paired_tests_holm": [],
+    "samples": 5000,
+    "seed": 32
+   }
+  }
+ },
+ "unreferenced_chunks": [
+  "funsd-0000990274:p1:c1"
+ ]
+}

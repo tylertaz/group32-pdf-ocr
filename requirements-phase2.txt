@@ -1,0 +1,8 @@
+# Phase 2 extraction (install on top of requirements.txt)
+spacy==3.8.18
+en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+pytest
+# LLMs are served by Ollama 0.40.18 (brew install ollama); models are pulled with
+#   ollama pull qwen2.5:7b-instruct     (Q4_K_M, digest 845dbda0ea48...)
+#   ollama pull mistral:7b-instruct     (Q4_K_M, digest 6577803aa9a0...)
+# Exact digests are logged in config/phase2_freeze.json and each run's meta file.

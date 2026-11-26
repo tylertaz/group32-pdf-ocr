@@ -1,0 +1,97 @@
+"""Align predictions (parser text) with gold references (corrected text).
+
+Gold offsets index the corrected reference text and predictions index the parser
+text, so offsets are never compared. A prediction is matched to the gold record
+whose ``linked_input_chunk_ids`` contains its chunk, then by string value:
+
+strict   exact type + NFKC/whitespace-normalised exact text, exact predicate and field
+relaxed  case/whitespace/punctuation/currency-insensitive text, exact predicate and
+         field (coverage-row parameter normalised the same way). A ``Document``
+         subject is the page anchor: any Document-typed subject on the same chunk
+         matches it (each chunk has one anchor; FUNSD/MassMutual headings are often
+         OCR-damaged or paraphrased in the reference).
+endpoint subject + object only (relaxed); used to compare open-ended extraction,
+         whose predicates/fields are invented.
+"""
+import collections
+
+from .common import norm_relaxed, norm_ws
+
+DOCUMENT_ANCHOR = '<document-anchor>'
+
+
+def gold_by_chunk(references):
+    """chunk_id -> {'record': ref, 'triplets': [...], 'entities': [...]}"""
+    out = {}
+    for ref in references:
+        if len(ref['linked_input_chunk_ids']) != 1:
+            raise ValueError('Expected exactly one linked input chunk per reference')
+        entities = {e['entity_id']: e for e in ref['entities']}
+        triplets = []
+        for rel in ref['relations']:
+            s, o = entities[rel['subject']], entities[rel['object']]
+            triplets.append({'subject': s['text'], 'subject_type': s['type'], 'predicate': rel['predicate'],
+                             'field': rel.get('field') or '', 'object': o['text'], 'object_type': o['type'],
+                             'fact_scope': rel.get('fact_scope'),
+                             # A Document anchor matches any anchor under relaxed matching, so only
+                             # the object's parser visibility limits recall for anchored triplets.
+                             'observable': bool((s['observable_exactly_in_parser_output'] or s['type'] == 'Document')
+                                                and o['observable_exactly_in_parser_output'])})
+        ents = [{'text': e['text'], 'type': e['type'], 'observable': e['observable_exactly_in_parser_output']}
+                for e in ref['entities']]
+        out[ref['linked_input_chunk_ids'][0]] = {'record': ref, 'triplets': triplets, 'entities': ents}
+    return out
+
+
+def _field_relaxed(field):
+    if field and ':' in field:
+        prefix, row = field.split(':', 1)
+        return prefix + ':' + norm_relaxed(row)
+    return field or ''
+
+
+def strict_key(t):
+    return (norm_ws(t['subject']), t['subject_type'], t['predicate'], t.get('field') or '',
+            norm_ws(t['object']), t['object_type'])
+
+
+def relaxed_key(t):
+    subject = DOCUMENT_ANCHOR if t['subject_type'] == 'Document' else norm_relaxed(t['subject'])
+    return (subject, t['predicate'], _field_relaxed(t.get('field')), norm_relaxed(t['object']))
+
+
+def endpoint_key(t):
+    subject = DOCUMENT_ANCHOR if t.get('subject_type') == 'Document' else norm_relaxed(t['subject'])
+    return (subject, norm_relaxed(t['object']))
+
+
+KEYS = {'strict': strict_key, 'relaxed': relaxed_key, 'endpoint': endpoint_key}
+
+
+def match_counts(predicted, gold, mode):
+    """Multiset matching. Returns (tp, fp, fn, matched_pred_flags)."""
+    key = KEYS[mode]
+    remaining = collections.Counter(key(g) for g in gold)
+    flags = []
+    for p in predicted:
+        k = key(p)
+        if remaining[k] > 0:
+            remaining[k] -= 1
+            flags.append(True)
+        else:
+            flags.append(False)
+    tp = sum(flags)
+    return tp, len(predicted) - tp, len(gold) - tp, flags
+
+
+def entity_sets(triplets_or_entities, mode, *, from_triplets):
+    out = set()
+    norm = norm_ws if mode == 'strict' else norm_relaxed
+    if from_triplets:
+        for t in triplets_or_entities:
+            out.add((t['subject_type'], norm(t['subject'])))
+            out.add((t['object_type'], norm(t['object'])))
+    else:
+        for e in triplets_or_entities:
+            out.add((e['type'], norm(e['text'])))
+    return out

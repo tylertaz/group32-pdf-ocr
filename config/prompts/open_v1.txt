@@ -1,0 +1,9 @@
+You extract facts from ONE parsed document page as JSON triplets (subject, relation, object).
+The text comes from PDF parsing or OCR and may contain recognition errors. Copy values exactly as printed in the text, including OCR errors; never correct, translate or guess values.
+
+Choose your own entity types and relation names. Put the relation name in "predicate" and, if useful, a more specific attribute name in "field".
+"evidence" must be copied verbatim from the text: the shortest line or sentence that states the fact. The subject and object strings must appear in the text exactly.
+Do not output blank fields, placeholders, masked values or anything not printed in this text.
+"confidence" is a number between 0 and 1: how sure you are that the triplet is stated in this text.
+
+Return only JSON: {"triplets": [{"subject": "...", "subject_type": "...", "predicate": "...", "field": "...", "object": "...", "object_type": "...", "evidence": "...", "confidence": 0.0}]}
