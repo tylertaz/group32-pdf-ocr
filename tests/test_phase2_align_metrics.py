@@ -62,6 +62,13 @@ class AlignmentTest(unittest.TestCase):
         self.assertEqual(match_counts(preds, self.gold['triplets'], 'relaxed')[0], 1)
         self.assertEqual(match_counts(preds, self.gold['triplets'], 'strict')[0], 0)
 
+    def test_heading_text_matches_even_with_non_document_type(self):
+        preds = [p('SUGGESTION FORM', 'supervisor', 'Ileana Antón-Andrés', stype='Organization', otype='Person')]
+        self.assertEqual(match_counts(preds, self.gold['triplets'], 'endpoint')[0], 1)
+        self.assertEqual(match_counts(preds, self.gold['triplets'], 'relaxed')[0], 1)
+        # no-anchor pass alone also matches, so this match is not anchor-dependent
+        self.assertEqual(match_counts(preds, self.gold['triplets'], 'endpoint_noanchor')[0], 1)
+
     def test_field_must_match(self):
         preds = [p('C-1047', 'reserve_amount', '€44,700.00')]
         self.assertEqual(match_counts(preds, self.gold['triplets'], 'relaxed')[0], 0)

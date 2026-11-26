@@ -836,10 +836,10 @@ and for development-only prompt design.
 | Ontology (insurance + form), built from development references | done: `config/ontology_insurance.json`, `config/ontology_mapping.md` |
 | Regex + spaCy baseline | done, frozen (threshold 0.65) |
 | Validator (grounding / hallucination control) | done |
-| Baseline triplets for Phase 3 | **published**: `handoff/phase2/triplets_baseline_v0.jsonl` (all 70 chunks) |
-| Qwen 2.5 7B / Mistral 7B, ontology-constrained and open-ended modes | development runs in progress |
-| Best LLM method for Phase 3 | pending: `handoff/phase2/triplets_validated.jsonl` (same format) |
-| Sealed test evaluation | pending (runs once, after the freeze) |
+| Qwen 2.5 7B / Mistral 7B: ontology few-shot (v1, v2), zero-shot, open-ended; baseline ∪ LLM hybrid | done: development and test |
+| Final triplets for Phase 3 | **published**: `handoff/phase2/triplets_validated.jsonl` from the frozen baseline (rules beat the LLMs on dev for every dataset) |
+| Sealed test evaluation | done once, 2026-11-26: `reports/phase2_test.json`, `reports/phase2_test_tables.md`. Criterion (ii) not met |
+| Report | `docs/phase2_report.md` |
 | Human audit and Cohen's kappa | sheets in `reports/audit/`; labels pending |
 
 Progress checklist: `docs/phase2_progress.md`.
@@ -870,15 +870,18 @@ ollama pull qwen2.5:7b-instruct && ollama pull mistral:7b-instruct   # Q4_K_M
 .venv/bin/python scripts/build_phase2_ontology.py
 # LLM extraction: cached and resumable, one model at a time.
 caffeinate -i .venv/bin/python scripts/run_phase2_llm.py --split development \
-    --configs qwen:ontology,mistral:ontology,qwen:open,mistral:open
+    --configs qwen:ontology,mistral:ontology,qwen:ontologyv2,mistral:ontologyv2,qwen:ontozero,qwen:open,mistral:open
 # Development scores, threshold curves and statistics -> reports/phase2_development.json
 .venv/bin/python scripts/run_phase2.py --split development
 .venv/bin/python scripts/render_phase2_tables.py development
 # Freeze a method, then write its triplets for all 70 chunks to handoff/phase2/.
 .venv/bin/python scripts/run_phase2.py --freeze baseline
-.venv/bin/python scripts/run_phase2.py --handoff baseline --name triplets_baseline_v0
-# Sealed test evaluation, frozen settings only -> reports/phase2_test.json
+.venv/bin/python scripts/run_phase2.py --handoff baseline --name triplets_validated --rejected-name rejected_triplets
+# Sealed test evaluation, frozen settings only -> reports/phase2_test.json (already run once)
+caffeinate -i .venv/bin/python scripts/run_phase2_llm.py --split test --frozen \
+    --configs qwen:ontology,qwen:ontozero,qwen:open,mistral:ontology,mistral:open
 .venv/bin/python scripts/run_phase2.py --split test --frozen
+.venv/bin/python scripts/render_phase2_tables.py test > reports/phase2_test_tables.md
 # Tests
 .venv/bin/python -m pytest -q tests
 ```

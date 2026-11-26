@@ -1,22 +1,310 @@
 {
  "methods": {
   "baseline": {
+   "confidence_profile": null,
    "extraction_method": "regex_spacy/v0+spacy-3.8.18/en_core_web_sm-3.8.0",
    "files_sha256": {
     "config/ontology_insurance.json": "6633e3efa3668169deea4cbdabf885d6aed246bb842d334253d061fcc5578a05",
+    "scripts/run_phase2.py": "7da3c481aec7fe407e373a6faf3ca68bffa3763745e600b71728ad1e25dc3a49",
+    "src/extraction/align.py": "0105bb879511f20caf91f9ad95ad5a9e41238d395436c6161d7316e24654e538",
     "src/extraction/baseline_regex.py": "9cf9744303267f766605b777415abdc3c53a57869bd56b59389be5a2a520a777",
     "src/extraction/baseline_spacy.py": "25dda86747077e41d70c8a2d2dedeb2f15d5dbb31631c493f846f389fd5962e9",
     "src/extraction/common.py": "ef84488c258e979b968ceb977b8c823a340ba9c8c136cf751fe07ed5b9a9b874",
-    "src/extraction/handoff.py": "d9e2d7861dda46cac7610243a9d4adca6f1d160aea6f53ab8adc6d229846fb71",
+    "src/extraction/evaluate.py": "c822b566bfb59590214c578691de9a8189724f5af4e659196111e4c20d708e45",
+    "src/extraction/handoff.py": "afc463dc6206b330de5d9e00305cbd742aa911560098a7526f3e822c27ccf555",
     "src/extraction/ontology.py": "0b814e378f786755d3a09d8b27f6315aa7237da4e1bd8bcdfc474e438321bbe4",
-    "src/extraction/validator.py": "529410305fbb72fa023ace272776274d3a4e3c9962ff42977c26ecd324440bab"
+    "src/extraction/validator.py": "fafc89d7931b5d0665ce0d4aa2e8ad983a752e4126ba7b4970291be9e2f66707"
    },
-   "frozen_at": "2026-11-25T21:01:25-0700",
+   "frozen_at": "2026-11-26T12:21:21-0700",
    "model": "en_core_web_sm",
    "model_version": "3.8.0",
-   "selected_on": "development (few-shot chunks excluded), max relaxed micro-F1; tie -> lower threshold",
+   "selected_on": "Per method on development (few-shot chunks excluded): threshold in {0, 0.05, ..., 0.95} maximising relaxed triplet micro-F1 (pair micro-F1 for open mode); ties -> lowest threshold.",
    "spacy": "3.8.18",
-   "threshold": 0.65
+   "threshold": 0.65,
+   "threshold_rule": null
+  },
+  "hybrid+mistral-ontology": {
+   "component_thresholds": {
+    "baseline": 0.65,
+    "mistral-ontology": 0.0
+   },
+   "components": [
+    "baseline",
+    "mistral-ontology"
+   ],
+   "confidence_profile": null,
+   "extraction_method": "hybrid(regex_spacy/v0+spacy-3.8.18/en_core_web_sm-3.8.0 + mistral:7b-instruct@6577803aa9a0/Q4_K_M/ontology)",
+   "files_sha256": {
+    "config/ontology_insurance.json": "6633e3efa3668169deea4cbdabf885d6aed246bb842d334253d061fcc5578a05",
+    "config/prompts/fewshot_v1.json": "59905c77efac1d22bbc8e877cb4b3c6bc13e2a22d5d0ce43c3cb50a5219736b5",
+    "config/prompts/ontology_v1.txt": "f46ff6c9fb27afc69e02a1dc9dedf817dffbf6603f08578c9f6f56cf955050f8",
+    "config/prompts/repair_v1.txt": "03665184e7468ce4f5a48233d71ea58def53f2d2ff06bff01a52492e5e7fa54b",
+    "scripts/run_phase2.py": "7da3c481aec7fe407e373a6faf3ca68bffa3763745e600b71728ad1e25dc3a49",
+    "src/extraction/align.py": "0105bb879511f20caf91f9ad95ad5a9e41238d395436c6161d7316e24654e538",
+    "src/extraction/baseline_regex.py": "9cf9744303267f766605b777415abdc3c53a57869bd56b59389be5a2a520a777",
+    "src/extraction/baseline_spacy.py": "25dda86747077e41d70c8a2d2dedeb2f15d5dbb31631c493f846f389fd5962e9",
+    "src/extraction/common.py": "ef84488c258e979b968ceb977b8c823a340ba9c8c136cf751fe07ed5b9a9b874",
+    "src/extraction/evaluate.py": "c822b566bfb59590214c578691de9a8189724f5af4e659196111e4c20d708e45",
+    "src/extraction/handoff.py": "afc463dc6206b330de5d9e00305cbd742aa911560098a7526f3e822c27ccf555",
+    "src/extraction/hybrid.py": "ba6f0a4eeb80143b71a4bcc0ac76c8d371ca228557cc17f1c56d3337dafc2ae4",
+    "src/extraction/llm_extract.py": "320cbb51920342e705b0f5ba53457623768bbdf0277ac40cd872c4c617ab469c",
+    "src/extraction/ontology.py": "0b814e378f786755d3a09d8b27f6315aa7237da4e1bd8bcdfc474e438321bbe4",
+    "src/extraction/validator.py": "fafc89d7931b5d0665ce0d4aa2e8ad983a752e4126ba7b4970291be9e2f66707"
+   },
+   "frozen_at": "2026-11-26T12:21:50-0700",
+   "selected_on": "Per method on development (few-shot chunks excluded): threshold in {0, 0.05, ..., 0.95} maximising relaxed triplet micro-F1 (pair micro-F1 for open mode); ties -> lowest threshold.",
+   "threshold": null,
+   "threshold_rule": null
+  },
+  "hybrid+qwen-ontology": {
+   "component_thresholds": {
+    "baseline": 0.65,
+    "qwen-ontology": 0.0
+   },
+   "components": [
+    "baseline",
+    "qwen-ontology"
+   ],
+   "confidence_profile": null,
+   "extraction_method": "hybrid(regex_spacy/v0+spacy-3.8.18/en_core_web_sm-3.8.0 + qwen2.5:7b-instruct@845dbda0ea48/Q4_K_M/ontology)",
+   "files_sha256": {
+    "config/ontology_insurance.json": "6633e3efa3668169deea4cbdabf885d6aed246bb842d334253d061fcc5578a05",
+    "config/prompts/fewshot_v1.json": "59905c77efac1d22bbc8e877cb4b3c6bc13e2a22d5d0ce43c3cb50a5219736b5",
+    "config/prompts/ontology_v1.txt": "f46ff6c9fb27afc69e02a1dc9dedf817dffbf6603f08578c9f6f56cf955050f8",
+    "config/prompts/repair_v1.txt": "03665184e7468ce4f5a48233d71ea58def53f2d2ff06bff01a52492e5e7fa54b",
+    "scripts/run_phase2.py": "7da3c481aec7fe407e373a6faf3ca68bffa3763745e600b71728ad1e25dc3a49",
+    "src/extraction/align.py": "0105bb879511f20caf91f9ad95ad5a9e41238d395436c6161d7316e24654e538",
+    "src/extraction/baseline_regex.py": "9cf9744303267f766605b777415abdc3c53a57869bd56b59389be5a2a520a777",
+    "src/extraction/baseline_spacy.py": "25dda86747077e41d70c8a2d2dedeb2f15d5dbb31631c493f846f389fd5962e9",
+    "src/extraction/common.py": "ef84488c258e979b968ceb977b8c823a340ba9c8c136cf751fe07ed5b9a9b874",
+    "src/extraction/evaluate.py": "c822b566bfb59590214c578691de9a8189724f5af4e659196111e4c20d708e45",
+    "src/extraction/handoff.py": "afc463dc6206b330de5d9e00305cbd742aa911560098a7526f3e822c27ccf555",
+    "src/extraction/hybrid.py": "ba6f0a4eeb80143b71a4bcc0ac76c8d371ca228557cc17f1c56d3337dafc2ae4",
+    "src/extraction/llm_extract.py": "320cbb51920342e705b0f5ba53457623768bbdf0277ac40cd872c4c617ab469c",
+    "src/extraction/ontology.py": "0b814e378f786755d3a09d8b27f6315aa7237da4e1bd8bcdfc474e438321bbe4",
+    "src/extraction/validator.py": "fafc89d7931b5d0665ce0d4aa2e8ad983a752e4126ba7b4970291be9e2f66707"
+   },
+   "frozen_at": "2026-11-26T12:21:49-0700",
+   "selected_on": "Per method on development (few-shot chunks excluded): threshold in {0, 0.05, ..., 0.95} maximising relaxed triplet micro-F1 (pair micro-F1 for open mode); ties -> lowest threshold.",
+   "threshold": null,
+   "threshold_rule": null
+  },
+  "mistral-ontology": {
+   "confidence_profile": {
+    "distinct": 3,
+    "n": 387,
+    "top_share": 0.8553,
+    "top_value": 0.95
+   },
+   "extraction_method": "mistral:7b-instruct@6577803aa9a0/Q4_K_M/ontology",
+   "files_sha256": {
+    "config/ontology_insurance.json": "6633e3efa3668169deea4cbdabf885d6aed246bb842d334253d061fcc5578a05",
+    "config/prompts/fewshot_v1.json": "59905c77efac1d22bbc8e877cb4b3c6bc13e2a22d5d0ce43c3cb50a5219736b5",
+    "config/prompts/ontology_v1.txt": "f46ff6c9fb27afc69e02a1dc9dedf817dffbf6603f08578c9f6f56cf955050f8",
+    "config/prompts/repair_v1.txt": "03665184e7468ce4f5a48233d71ea58def53f2d2ff06bff01a52492e5e7fa54b",
+    "scripts/run_phase2.py": "7da3c481aec7fe407e373a6faf3ca68bffa3763745e600b71728ad1e25dc3a49",
+    "src/extraction/align.py": "0105bb879511f20caf91f9ad95ad5a9e41238d395436c6161d7316e24654e538",
+    "src/extraction/common.py": "ef84488c258e979b968ceb977b8c823a340ba9c8c136cf751fe07ed5b9a9b874",
+    "src/extraction/evaluate.py": "c822b566bfb59590214c578691de9a8189724f5af4e659196111e4c20d708e45",
+    "src/extraction/handoff.py": "afc463dc6206b330de5d9e00305cbd742aa911560098a7526f3e822c27ccf555",
+    "src/extraction/llm_extract.py": "320cbb51920342e705b0f5ba53457623768bbdf0277ac40cd872c4c617ab469c",
+    "src/extraction/ontology.py": "0b814e378f786755d3a09d8b27f6315aa7237da4e1bd8bcdfc474e438321bbe4",
+    "src/extraction/validator.py": "fafc89d7931b5d0665ce0d4aa2e8ad983a752e4126ba7b4970291be9e2f66707"
+   },
+   "frozen_at": "2026-11-26T12:21:48-0700",
+   "mode": "ontology",
+   "model": {
+    "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+    "family": "llama",
+    "name": "mistral:7b-instruct",
+    "parameter_size": "7.2B",
+    "quantization": "Q4_K_M",
+    "size": 4372824384
+   },
+   "ollama_version": "0.40.18",
+   "options": {
+    "num_ctx": 12288,
+    "num_predict": 4096,
+    "seed": 42,
+    "temperature": 0,
+    "top_k": 1
+   },
+   "selected_on": "Per method on development (few-shot chunks excluded): threshold in {0, 0.05, ..., 0.95} maximising relaxed triplet micro-F1 (pair micro-F1 for open mode); ties -> lowest threshold.",
+   "threshold": 0.0,
+   "threshold_rule": "verbalised confidence has no signal: 85.5% of triplets at 0.95 (> 80%); threshold set to 0, grounding only"
+  },
+  "mistral-open": {
+   "confidence_profile": {
+    "distinct": 5,
+    "n": 346,
+    "top_share": 0.8699,
+    "top_value": 1.0
+   },
+   "extraction_method": "mistral:7b-instruct@6577803aa9a0/Q4_K_M/open",
+   "files_sha256": {
+    "config/ontology_insurance.json": "6633e3efa3668169deea4cbdabf885d6aed246bb842d334253d061fcc5578a05",
+    "config/prompts/open_v1.txt": "6387c2de9c2fbe2de02e8507d6e724fe35d662567c2f9a96415626ac386204b8",
+    "config/prompts/repair_v1.txt": "03665184e7468ce4f5a48233d71ea58def53f2d2ff06bff01a52492e5e7fa54b",
+    "scripts/run_phase2.py": "7da3c481aec7fe407e373a6faf3ca68bffa3763745e600b71728ad1e25dc3a49",
+    "src/extraction/align.py": "0105bb879511f20caf91f9ad95ad5a9e41238d395436c6161d7316e24654e538",
+    "src/extraction/common.py": "ef84488c258e979b968ceb977b8c823a340ba9c8c136cf751fe07ed5b9a9b874",
+    "src/extraction/evaluate.py": "c822b566bfb59590214c578691de9a8189724f5af4e659196111e4c20d708e45",
+    "src/extraction/handoff.py": "afc463dc6206b330de5d9e00305cbd742aa911560098a7526f3e822c27ccf555",
+    "src/extraction/llm_extract.py": "320cbb51920342e705b0f5ba53457623768bbdf0277ac40cd872c4c617ab469c",
+    "src/extraction/ontology.py": "0b814e378f786755d3a09d8b27f6315aa7237da4e1bd8bcdfc474e438321bbe4",
+    "src/extraction/validator.py": "fafc89d7931b5d0665ce0d4aa2e8ad983a752e4126ba7b4970291be9e2f66707"
+   },
+   "frozen_at": "2026-11-26T12:21:49-0700",
+   "mode": "open",
+   "model": {
+    "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+    "family": "llama",
+    "name": "mistral:7b-instruct",
+    "parameter_size": "7.2B",
+    "quantization": "Q4_K_M",
+    "size": 4372824384
+   },
+   "ollama_version": "0.40.18",
+   "options": {
+    "num_ctx": 12288,
+    "num_predict": 4096,
+    "seed": 42,
+    "temperature": 0,
+    "top_k": 1
+   },
+   "selected_on": "Per method on development (few-shot chunks excluded): threshold in {0, 0.05, ..., 0.95} maximising relaxed triplet micro-F1 (pair micro-F1 for open mode); ties -> lowest threshold.",
+   "threshold": 0.0,
+   "threshold_rule": "verbalised confidence has no signal: 87.0% of triplets at 1.0 (> 80%); threshold set to 0, grounding only"
+  },
+  "qwen-ontology": {
+   "confidence_profile": {
+    "distinct": 3,
+    "n": 351,
+    "top_share": 0.9715,
+    "top_value": 0.95
+   },
+   "extraction_method": "qwen2.5:7b-instruct@845dbda0ea48/Q4_K_M/ontology",
+   "files_sha256": {
+    "config/ontology_insurance.json": "6633e3efa3668169deea4cbdabf885d6aed246bb842d334253d061fcc5578a05",
+    "config/prompts/fewshot_v1.json": "59905c77efac1d22bbc8e877cb4b3c6bc13e2a22d5d0ce43c3cb50a5219736b5",
+    "config/prompts/ontology_v1.txt": "f46ff6c9fb27afc69e02a1dc9dedf817dffbf6603f08578c9f6f56cf955050f8",
+    "config/prompts/repair_v1.txt": "03665184e7468ce4f5a48233d71ea58def53f2d2ff06bff01a52492e5e7fa54b",
+    "scripts/run_phase2.py": "7da3c481aec7fe407e373a6faf3ca68bffa3763745e600b71728ad1e25dc3a49",
+    "src/extraction/align.py": "0105bb879511f20caf91f9ad95ad5a9e41238d395436c6161d7316e24654e538",
+    "src/extraction/common.py": "ef84488c258e979b968ceb977b8c823a340ba9c8c136cf751fe07ed5b9a9b874",
+    "src/extraction/evaluate.py": "c822b566bfb59590214c578691de9a8189724f5af4e659196111e4c20d708e45",
+    "src/extraction/handoff.py": "afc463dc6206b330de5d9e00305cbd742aa911560098a7526f3e822c27ccf555",
+    "src/extraction/llm_extract.py": "320cbb51920342e705b0f5ba53457623768bbdf0277ac40cd872c4c617ab469c",
+    "src/extraction/ontology.py": "0b814e378f786755d3a09d8b27f6315aa7237da4e1bd8bcdfc474e438321bbe4",
+    "src/extraction/validator.py": "fafc89d7931b5d0665ce0d4aa2e8ad983a752e4126ba7b4970291be9e2f66707"
+   },
+   "frozen_at": "2026-11-26T12:21:47-0700",
+   "mode": "ontology",
+   "model": {
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "family": "qwen2",
+    "name": "qwen2.5:7b-instruct",
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "size": 4683087332
+   },
+   "ollama_version": "0.40.18",
+   "options": {
+    "num_ctx": 12288,
+    "num_predict": 4096,
+    "seed": 42,
+    "temperature": 0,
+    "top_k": 1
+   },
+   "selected_on": "Per method on development (few-shot chunks excluded): threshold in {0, 0.05, ..., 0.95} maximising relaxed triplet micro-F1 (pair micro-F1 for open mode); ties -> lowest threshold.",
+   "threshold": 0.0,
+   "threshold_rule": "verbalised confidence has no signal: 97.2% of triplets at 0.95 (> 80%); threshold set to 0, grounding only"
+  },
+  "qwen-ontozero": {
+   "confidence_profile": {
+    "distinct": 3,
+    "n": 265,
+    "top_share": 0.9358,
+    "top_value": 1.0
+   },
+   "extraction_method": "qwen2.5:7b-instruct@845dbda0ea48/Q4_K_M/ontozero",
+   "files_sha256": {
+    "config/ontology_insurance.json": "6633e3efa3668169deea4cbdabf885d6aed246bb842d334253d061fcc5578a05",
+    "config/prompts/ontology_v1.txt": "f46ff6c9fb27afc69e02a1dc9dedf817dffbf6603f08578c9f6f56cf955050f8",
+    "config/prompts/repair_v1.txt": "03665184e7468ce4f5a48233d71ea58def53f2d2ff06bff01a52492e5e7fa54b",
+    "scripts/run_phase2.py": "7da3c481aec7fe407e373a6faf3ca68bffa3763745e600b71728ad1e25dc3a49",
+    "src/extraction/align.py": "0105bb879511f20caf91f9ad95ad5a9e41238d395436c6161d7316e24654e538",
+    "src/extraction/common.py": "ef84488c258e979b968ceb977b8c823a340ba9c8c136cf751fe07ed5b9a9b874",
+    "src/extraction/evaluate.py": "c822b566bfb59590214c578691de9a8189724f5af4e659196111e4c20d708e45",
+    "src/extraction/handoff.py": "afc463dc6206b330de5d9e00305cbd742aa911560098a7526f3e822c27ccf555",
+    "src/extraction/llm_extract.py": "320cbb51920342e705b0f5ba53457623768bbdf0277ac40cd872c4c617ab469c",
+    "src/extraction/ontology.py": "0b814e378f786755d3a09d8b27f6315aa7237da4e1bd8bcdfc474e438321bbe4",
+    "src/extraction/validator.py": "fafc89d7931b5d0665ce0d4aa2e8ad983a752e4126ba7b4970291be9e2f66707"
+   },
+   "frozen_at": "2026-11-26T12:21:48-0700",
+   "mode": "ontozero",
+   "model": {
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "family": "qwen2",
+    "name": "qwen2.5:7b-instruct",
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "size": 4683087332
+   },
+   "ollama_version": "0.40.18",
+   "options": {
+    "num_ctx": 12288,
+    "num_predict": 4096,
+    "seed": 42,
+    "temperature": 0,
+    "top_k": 1
+   },
+   "selected_on": "Per method on development (few-shot chunks excluded): threshold in {0, 0.05, ..., 0.95} maximising relaxed triplet micro-F1 (pair micro-F1 for open mode); ties -> lowest threshold.",
+   "threshold": 0.0,
+   "threshold_rule": "verbalised confidence has no signal: 93.6% of triplets at 1.0 (> 80%); threshold set to 0, grounding only"
+  },
+  "qwen-open": {
+   "confidence_profile": {
+    "distinct": 4,
+    "n": 281,
+    "top_share": 0.879,
+    "top_value": 1.0
+   },
+   "extraction_method": "qwen2.5:7b-instruct@845dbda0ea48/Q4_K_M/open",
+   "files_sha256": {
+    "config/ontology_insurance.json": "6633e3efa3668169deea4cbdabf885d6aed246bb842d334253d061fcc5578a05",
+    "config/prompts/open_v1.txt": "6387c2de9c2fbe2de02e8507d6e724fe35d662567c2f9a96415626ac386204b8",
+    "config/prompts/repair_v1.txt": "03665184e7468ce4f5a48233d71ea58def53f2d2ff06bff01a52492e5e7fa54b",
+    "scripts/run_phase2.py": "7da3c481aec7fe407e373a6faf3ca68bffa3763745e600b71728ad1e25dc3a49",
+    "src/extraction/align.py": "0105bb879511f20caf91f9ad95ad5a9e41238d395436c6161d7316e24654e538",
+    "src/extraction/common.py": "ef84488c258e979b968ceb977b8c823a340ba9c8c136cf751fe07ed5b9a9b874",
+    "src/extraction/evaluate.py": "c822b566bfb59590214c578691de9a8189724f5af4e659196111e4c20d708e45",
+    "src/extraction/handoff.py": "afc463dc6206b330de5d9e00305cbd742aa911560098a7526f3e822c27ccf555",
+    "src/extraction/llm_extract.py": "320cbb51920342e705b0f5ba53457623768bbdf0277ac40cd872c4c617ab469c",
+    "src/extraction/ontology.py": "0b814e378f786755d3a09d8b27f6315aa7237da4e1bd8bcdfc474e438321bbe4",
+    "src/extraction/validator.py": "fafc89d7931b5d0665ce0d4aa2e8ad983a752e4126ba7b4970291be9e2f66707"
+   },
+   "frozen_at": "2026-11-26T12:21:48-0700",
+   "mode": "open",
+   "model": {
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "family": "qwen2",
+    "name": "qwen2.5:7b-instruct",
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "size": 4683087332
+   },
+   "ollama_version": "0.40.18",
+   "options": {
+    "num_ctx": 12288,
+    "num_predict": 4096,
+    "seed": 42,
+    "temperature": 0,
+    "top_k": 1
+   },
+   "selected_on": "Per method on development (few-shot chunks excluded): threshold in {0, 0.05, ..., 0.95} maximising relaxed triplet micro-F1 (pair micro-F1 for open mode); ties -> lowest threshold.",
+   "threshold": 0.0,
+   "threshold_rule": "verbalised confidence has no signal: 87.9% of triplets at 1.0 (> 80%); threshold set to 0, grounding only"
   }
  },
  "scoring_protocol": {
@@ -161,5 +449,32 @@
    "recorded_at": "2026-11-25T22:07:30-0700"
   }
  ],
+ "superseded": [
+  {
+   "entry": {
+    "extraction_method": "regex_spacy/v0+spacy-3.8.18/en_core_web_sm-3.8.0",
+    "files_sha256": {
+     "config/ontology_insurance.json": "6633e3efa3668169deea4cbdabf885d6aed246bb842d334253d061fcc5578a05",
+     "src/extraction/baseline_regex.py": "9cf9744303267f766605b777415abdc3c53a57869bd56b59389be5a2a520a777",
+     "src/extraction/baseline_spacy.py": "25dda86747077e41d70c8a2d2dedeb2f15d5dbb31631c493f846f389fd5962e9",
+     "src/extraction/common.py": "ef84488c258e979b968ceb977b8c823a340ba9c8c136cf751fe07ed5b9a9b874",
+     "src/extraction/handoff.py": "d9e2d7861dda46cac7610243a9d4adca6f1d160aea6f53ab8adc6d229846fb71",
+     "src/extraction/ontology.py": "0b814e378f786755d3a09d8b27f6315aa7237da4e1bd8bcdfc474e438321bbe4",
+     "src/extraction/validator.py": "529410305fbb72fa023ace272776274d3a4e3c9962ff42977c26ecd324440bab"
+    },
+    "frozen_at": "2026-11-25T21:01:25-0700",
+    "model": "en_core_web_sm",
+    "model_version": "3.8.0",
+    "selected_on": "development (few-shot chunks excluded), max relaxed micro-F1; tie -> lower threshold",
+    "spacy": "3.8.18",
+    "threshold": 0.65
+   },
+   "method": "baseline",
+   "reason": "Code changed after the 2026-11-25 freeze (multi-span evidence in validator.py, additional_spans in handoff.py, two-pass evaluator fix); threshold unchanged at the development-selected value; evaluator files now hashed.",
+   "superseded_at": "2026-11-26T12:21:21-0700"
+  }
+ ],
+ "test_evaluated_at": "2026-11-26T13:55:42-0700",
+ "test_report_sha256": "f9c2ea9e43b9890f18e58374e936249ea7bd058a0dfaced61034498d5e44a2bf",
  "version": 1
 }

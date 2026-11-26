@@ -8,17 +8,52 @@ v0.1-proposed. Nothing you have built needs to change.
 
 | File | Status |
 | --- | --- |
-| `handoff/phase2/triplets_baseline_v0.jsonl` | Published now. Regex + spaCy baseline over all 70 chunks. 457 records, 0 flagged by your `validate()`. |
-| `handoff/phase2/triplets_validated.jsonl` | Comes later: the best frozen LLM method, in the same format. |
-| `*_rejected.jsonl` / `rejected_triplets.jsonl` | What the validator rejected, with reasons. Do not load these. |
+| `handoff/phase2/triplets_validated.jsonl` | **Final.** The frozen regex + spaCy baseline over all 70 chunks: 457 records, 0 flagged by your `validate()`. Load this one. |
+| `handoff/phase2/rejected_triplets.jsonl` | Validator rejections for the final file, with reasons (25 records). Do not load these. |
+| `handoff/phase2/triplets_baseline_v0.jsonl` (+ `_rejected`) | The early copy published on 2026-11-25. Byte-identical to the final files (same SHA-256), kept so anything you already loaded stays valid. |
 | `MANIFEST.json`, `SHA256SUMS` | Record counts and hashes. |
+
+### Why the final file comes from the baseline
+
+Rules beat the LLMs on development data for every dataset:
+
+| Dataset (dev) | Baseline triplet F1 | Best LLM | Best hybrid |
+| --- | ---: | ---: | ---: |
+| Strata | **0.891** | Qwen 0.734 | baseline + Mistral 0.869 |
+| MassMutual | **0.320** | Qwen 0.130 | baseline + Qwen 0.286 |
+| FUNSD | 0.000 | 0.000 | 0.000 |
+
+Mistral was significantly worse than the baseline on Strata development data (−0.27 F1,
+Holm p = 0.039). The hybrid, which adds LLM triplets to slots the baseline left empty,
+adds recall but loses more precision. The decision was frozen before the sealed test run.
+
+On test, the best hybrid was 0.008 F1 above the baseline on Strata, which is not
+significant (Holm p = 1.0), so the decision stands. Details are in `docs/phase2_report.md`.
+
+### Changes since v0
+
+None. Re-freezing the baseline after the code changes produced the same output:
+
+| Change | Records |
+| --- | ---: |
+| Added | 0 |
+| Removed | 0 |
+| Changed | 0 |
+| Total | 457 → 457, same `triplet_id`s |
+
+Those code changes were:
+- multi-span evidence support in the validator;
+- an optional `provenance.additional_spans` field;
+- the evaluator's two-pass matching fix.
+
+The baseline never emits multi-span evidence, so `additional_spans` does not occur in this file.
 
 Working copies are in `data/processed/extraction/<method>/` (not committed).
 `handoff/phase2/` is the tracked copy.
 
 ## One record
 
-This is a real record from `triplets_baseline_v0.jsonl`, with the source hash shortened:
+This is a real record from `triplets_validated.jsonl`, with the source hash shortened:
 
 ```json
 {"contract_version": "0.1-proposed", "triplet_id": "p2-1e280ed1eef03d3a",
@@ -64,9 +99,10 @@ FUNSD uses `has_field` with snake_case printed labels. See `config/ontology_mapp
 ## Answers to your questions
 
 **1. Does the validator output look like your contract?**
-Yes. It is your contract, plus the extra fields listed above. All 457 baseline
-records pass `src/kg/contract.py::validate`. Your `build_plan` on the baseline file gives
-50 documents, 395 entities, 371 facts, 457 evidence links and 0 flagged.
+Yes. It is your contract, plus the extra fields listed above. All 457 records
+in `triplets_validated.jsonl` pass `src/kg/contract.py::validate` (checked against `tyler/phase3-kg`
+at `17ac05b`). Your `build_plan` on it gives 50 documents, 395 entities, 371 facts, 457
+evidence links and 0 flagged.
 
 **2. Which types carry a printed identifier, and with which schemes?**
 Only two types get one, and only when the printed value matches the ID pattern:

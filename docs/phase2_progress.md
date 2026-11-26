@@ -11,11 +11,11 @@
 - [x] Baseline dev evaluation, threshold curve, freeze (`config/phase2_freeze.json`)
 - [x] **Baseline handoff v0 published**: `handoff/phase2/triplets_baseline_v0.jsonl` (all 70 chunks; passes Tyler's `validate()`)
 - [x] Phase 3 handoff doc, with answers to Tyler's five questions
-- [ ] LLM dev runs: Qwen and Mistral × ontology and open (running in the background)
-- [ ] LLM dev evaluation, model and mode comparison, freeze
-- [ ] Sealed test run (**ask Prakruti first**)
-- [ ] `triplets_validated.jsonl` from the best frozen method
-- [ ] Audit tooling: `accepted_sample_100.csv`, `double_annotation_20pct.csv`, `score_audit.py`, `cohen_kappa.py`
-- [ ] `docs/phase2_report.md`, `docs/phase2_proposal_updates.md`, README section
-- [ ] LoRA: skip unless prompting plateaus (no CUDA; see report)
+- [x] LLM dev runs: Qwen and Mistral × ontology v1/v2 and open, plus Qwen zero-shot (0 JSON failures)
+- [x] LLM dev evaluation, model and mode comparison, hybrid; 8 methods frozen 2026-11-26 (evaluator hashed)
+- [x] Sealed test run, once, approved by Prakruti (`test_evaluated_at` 2026-11-26T13:55:42-0700)
+- [x] `triplets_validated.jsonl` from the frozen baseline (best on dev); identical to v0; passes Tyler's `validate()`
+- [x] Audit tooling: `accepted_sample_100.csv`, `double_annotation_20pct_annotator{1,2}.csv`, `score_audit.py`, `cohen_kappa.py`
+- [x] `docs/phase2_report.md`, `docs/phase2_proposal_updates.md`, README section
+- [x] LoRA: plateau trigger fired (v2 ≤ v1) but skipped: no CUDA, only 39 dev chunks; future work (see report)
 - [ ] Human audit labels and double annotation (**done by people, pending**)

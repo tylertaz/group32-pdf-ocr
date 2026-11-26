@@ -121,6 +121,11 @@ def record_protocol():
 for _m in [m for m in list(METHOD_FILES) if m != 'baseline' and not m.endswith('-open')]:
     METHOD_FILES['hybrid+' + _m] = sorted(set(METHOD_FILES['baseline']) | set(METHOD_FILES[_m]) | {'src/extraction/hybrid.py'})
 
+# Every method also pins the evaluator (incl. the 2026-11-26 two-pass matching fix), so a
+# scoring change after freezing makes check_frozen refuse the test run.
+for _m in METHOD_FILES:
+    METHOD_FILES[_m] = sorted(set(METHOD_FILES[_m]) | set(SCORING_PROTOCOL['evaluator_files']))
+
 
 def load():
     return json.loads(FREEZE.read_text(encoding='utf-8')) if FREEZE.exists() else {'version': 1, 'methods': {}}
@@ -143,6 +148,17 @@ def freeze(method, settings, supersede_reason=None):
     data['methods'][method] = {'frozen_at': time.strftime('%Y-%m-%dT%H:%M:%S%z'), 'files_sha256': file_hashes(method), **settings}
     FREEZE.write_text(json.dumps(data, indent=1, sort_keys=True) + '\n', encoding='utf-8')
     return data['methods'][method]
+
+
+def record_test_evaluated(report_path):
+    """Mark the sealed test run as done; after this, freeze() refuses any change."""
+    data = load()
+    if data.get('test_evaluated_at'):
+        return data['test_evaluated_at']
+    data['test_evaluated_at'] = time.strftime('%Y-%m-%dT%H:%M:%S%z')
+    data['test_report_sha256'] = sha256_file(report_path)
+    FREEZE.write_text(json.dumps(data, indent=1, sort_keys=True) + '\n', encoding='utf-8')
+    return data['test_evaluated_at']
 
 
 def check_frozen(method):

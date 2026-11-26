@@ -6,14 +6,15 @@ Full documentation and answers to Tyler's questions: `docs/phase2_handoff_for_ph
 
 | File | What it is |
 | --- | --- |
-| `triplets_baseline_v0.jsonl` | Regex + spaCy baseline, frozen 2026-11-25 (threshold 0.65). Use it to start loading now. |
-| `triplets_baseline_v0_rejected.jsonl` | What the validator rejected from the baseline, with reasons. |
-| `triplets_validated.jsonl` | Best frozen LLM method. **Not yet published**; same format as v0. |
-| `rejected_triplets.jsonl` | Rejections for `triplets_validated.jsonl` (published with it). |
+| `triplets_validated.jsonl` | **Final.** Best method on development data: the frozen regex + spaCy baseline (threshold 0.65). 457 records. |
+| `rejected_triplets.jsonl` | What the validator rejected for the final file, with reasons. Do not load. |
+| `triplets_baseline_v0.jsonl` | Early copy from 2026-11-25. Byte-identical to `triplets_validated.jsonl` (0 added, removed or changed). |
+| `triplets_baseline_v0_rejected.jsonl` | Byte-identical to `rejected_triplets.jsonl`. |
 | `MANIFEST.json`, `SHA256SUMS` | Record counts and SHA-256 of every file. Check with `shasum -a 256 -c SHA256SUMS`. |
 
-All 457 baseline records pass `src/kg/contract.py::validate` from `tyler/phase3-kg`
-(0 flagged). Every record carries `dataset`, `split`, `group_id` and `synthetic`.
+All 457 records pass `src/kg/contract.py::validate` from `tyler/phase3-kg` at `17ac05b`
+(0 flagged). Why the baseline and not an LLM: rules beat the LLMs on development data for every
+dataset (see `docs/phase2_handoff_for_phase3.md`). Every record carries `dataset`, `split`, `group_id` and `synthetic`.
 
 Caveats, in short:
 - Strata is synthetic (`synthetic: true`), MassMutual is one real proposal (terms, not customer facts),

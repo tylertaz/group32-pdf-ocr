@@ -29,9 +29,10 @@ baseline emits evidence spans and confidences, so the same validator and evaluat
 4-bit quantization (Q4_K_M), temperature 0, a fixed seed and JSON-schema output. Each triplet
 carries an evidence span and a confidence score. There are three prompt modes:
 - *Ontology-constrained (few-shot):* the ontology, the field vocabulary and three development few-shot examples.
-  Two prompt versions were tried on development data: v2 asks for a single verbatim evidence line and graded
-  confidences, after v1 runs showed stitched evidence and a constant 0.95 confidence copied from the examples.
-  For each model, the version with the higher development score is frozen.
+  Two prompt versions were tried on development data. v2 asks for graded confidences and allows a list of
+  1–3 verbatim evidence spans; it was written after the v1 runs showed stitched evidence and a constant 0.95
+  confidence copied from the examples. v2 was the last prompt iteration. It did not beat v1 for either model,
+  so v1 is each model's frozen ontology method.
 - *Ontology-constrained zero-shot (ablation, Qwen):* the same ontology prompt with no examples.
 - *Open-ended:* the same output shape, with no ontology and no examples.
 
@@ -63,6 +64,7 @@ reported as carrying no signal.
 triplets only for (subject, predicate, field) slots that the baseline left empty. It is built
 from cached outputs and scored like every other method. The method that scores best on
 development data after prompt v2 — LLM, baseline or hybrid — is frozen and handed to Phase 3.
+That was the regex + spaCy baseline: rules beat the LLMs on development data for every dataset.
 
 **Fine-tuning.** QLoRA fine-tuning was planned only if prompting stopped improving. It was not
 performed: see the report for the hardware and data reasons.
@@ -127,7 +129,10 @@ reliability table and ECE.
 Success criterion (ii) asks whether validated LLM extraction improves relation F1 over regex +
 spaCy without raising the unsupported-triplet rate. It is judged on the frozen test results,
 separately for Strata and FUNSD. MassMutual has no test pages, so its result can only be a
-development-only observation, and it is labelled as such. The outcome is stated in the report.
+development-only observation, and it is labelled as such. On the frozen test results the
+criterion is not met: on Strata no LLM method beat the baseline significantly (the best hybrid
+gained +0.008 F1, Holm p = 1.0), and on FUNSD every method scored 0. On MassMutual, as a
+development-only observation, the baseline also led. Details are in `docs/phase2_report.md`.
 
 ## Table IV: Prakruti's row
 

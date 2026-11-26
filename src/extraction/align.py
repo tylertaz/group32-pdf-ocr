@@ -79,18 +79,32 @@ KEYS = {'strict': strict_key, 'relaxed': relaxed_key, 'endpoint': endpoint_key,
         'relaxed_noanchor': relaxed_noanchor_key, 'endpoint_noanchor': pair_noanchor_key}
 
 
+SECOND_PASS = {'relaxed': 'relaxed_noanchor', 'endpoint': 'endpoint_noanchor'}
+
+
 def match_counts(predicted, gold, mode):
-    """Multiset matching. Returns (tp, fp, fn, matched_pred_flags)."""
-    key = KEYS[mode]
-    remaining = collections.Counter(key(g) for g in gold)
-    flags = []
-    for p in predicted:
-        k = key(p)
-        if remaining[k] > 0:
-            remaining[k] -= 1
-            flags.append(True)
-        else:
-            flags.append(False)
+    """Multiset matching. Returns (tp, fp, fn, matched_pred_flags).
+
+    Relaxed and pair (endpoint) matching use two passes: first with the Document-anchor
+    key, then, for what is still unmatched, with the exact subject text. A prediction
+    whose subject text equals the gold heading therefore matches even if its subject
+    type is not Document (fix 2026-11-26: anchor-dependent counts can no longer be negative).
+    """
+    flags = [False] * len(predicted)
+    gold_left = list(range(len(gold)))
+    for key in [KEYS[mode]] + ([KEYS[SECOND_PASS[mode]]] if mode in SECOND_PASS else []):
+        remaining = collections.defaultdict(list)
+        for gi in gold_left:
+            remaining[key(gold[gi])].append(gi)
+        used = set()
+        for pi, p in enumerate(predicted):
+            if flags[pi]:
+                continue
+            bucket = remaining.get(key(p))
+            if bucket:
+                used.add(bucket.pop())
+                flags[pi] = True
+        gold_left = [gi for gi in gold_left if gi not in used]
     tp = sum(flags)
     return tp, len(predicted) - tp, len(gold) - tp, flags
 
