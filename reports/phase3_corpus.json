@@ -1,0 +1,141 @@
+{
+  "phase2_commit": "afb9f28218200248063eff3037f8f41998fead4c",
+  "sha256": "83057825ea345d5200377af78f3e9dc76886810b0bfd794cd081fa97a6c89fe6",
+  "summary": {
+    "records_seen": 457,
+    "records_accepted": 457,
+    "records_flagged": 0,
+    "flagged_by_reason": {},
+    "documents": 50,
+    "entities": 395,
+    "entities_by_identity_basis": {
+      "identifier": 37,
+      "document_local": 182,
+      "value": 176
+    },
+    "facts": 371,
+    "evidence": 457
+  },
+  "split_rows": {
+    "strata/development": 283,
+    "strata/test": 166,
+    "massmutual/development": 8
+  },
+  "funsd_accepted": 0,
+  "rejected_upstream": 25,
+  "source_groups": 20,
+  "groups_with_multiple_documents": 15,
+  "facts_with_multiple_documents": 72,
+  "parse_methods": {
+    "tesseract": 143,
+    "pdfplumber": 314
+  },
+  "evidence_match": {
+    "exact": 457
+  },
+  "coverage_limit_or_deductible_facts": 27,
+  "coverage_limit_or_deductible_with_policy_path": 27,
+  "shared_database": {
+    "status": "unknown",
+    "reason": "No confirmed team endpoint or owner."
+  },
+  "isolated_database": {
+    "target": {
+      "host": "127.0.0.1",
+      "port": 27867,
+      "database": "neo4j"
+    },
+    "checked_at": "2026-11-28T02:51:08.430710+00:00",
+    "verification": {
+      "status": "complete",
+      "expected_nodes": 1273,
+      "expected_relationships": 2027,
+      "missing": [],
+      "conflicts": []
+    },
+    "graph_counts_after_load": {
+      "node:Claim": 17,
+      "node:Coverage": 18,
+      "node:Date": 48,
+      "node:Document": 59,
+      "node:Entity": 395,
+      "node:Evidence": 457,
+      "node:Fact": 371,
+      "node:Identifier": 25,
+      "node:Insurer": 49,
+      "node:Money": 64,
+      "node:Organization": 3,
+      "node:Person": 71,
+      "node:Policy": 21,
+      "node:Product": 1,
+      "node:TextValue": 64,
+      "node:Vehicle": 5,
+      "nodes": 1273,
+      "rel:DEDUCTIBLE": 9,
+      "rel:FROM_DOCUMENT": 457,
+      "rel:HAS_FIELD": 308,
+      "rel:LIMIT": 18,
+      "rel:OBJECT": 371,
+      "rel:PROVIDES_COVERAGE": 18,
+      "rel:SUBJECT": 371,
+      "rel:SUPPORTED_BY": 457,
+      "rel:UNDER_POLICY": 18,
+      "relationships": 2027
+    },
+    "untraceable_facts": [],
+    "orphan_nodes": [],
+    "server_version": "5.26.33",
+    "driver_version": "6.4.1",
+    "endpoint_lifetime": "disposable test run"
+  },
+  "development_examples": {
+    "cite": {
+      "total_facts": 1,
+      "example_fact_key": "f_f556ee586d86578e5d0d",
+      "subject": "C-1047",
+      "predicate": "has_field",
+      "field": "paid_to_date",
+      "object": "€44,700.00",
+      "citation": {
+        "confidence": 0.95,
+        "start": 335,
+        "extraction_method": "baseline",
+        "document_id": "DOC-C-1047-ADJ",
+        "chunk_id": "DOC-C-1047-ADJ:p1:c1",
+        "supporting_text": "Paid to date €44,700.00",
+        "evidence_match": "exact",
+        "synthetic": true,
+        "split": "development",
+        "parse_method": "pdfplumber",
+        "group_id": "group-dc8899e3868ec4e5",
+        "end": 358,
+        "page": 1,
+        "dataset": "strata"
+      }
+    },
+    "chunk": {
+      "total_facts": 10,
+      "example_fact_key": "f_098381e7c12029d96de3",
+      "subject": "C-1047",
+      "predicate": "has_field",
+      "field": "insurer",
+      "object": "Meridian Mutual Insurance SE",
+      "citation": {
+        "confidence": 0.9,
+        "start": 40,
+        "extraction_method": "baseline",
+        "document_id": "DOC-C-1047-ADJ",
+        "chunk_id": "DOC-C-1047-ADJ:p1:c1",
+        "supporting_text": "Meridian Mutual Insurance SE",
+        "evidence_match": "exact",
+        "synthetic": true,
+        "split": "development",
+        "parse_method": "pdfplumber",
+        "group_id": "group-dc8899e3868ec4e5",
+        "end": 68,
+        "page": 1,
+        "dataset": "strata"
+      }
+    }
+  }
+}

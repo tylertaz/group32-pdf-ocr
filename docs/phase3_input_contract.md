@@ -1,10 +1,6 @@
-# Phase 3 input contract (proposed, v0.1)
+# Phase 3 input contract
 
-**Status: proposal from Tyler, not yet agreed with Prakruti.** As of 2026-11-16 the
-repository has no Phase 2 branch, ontology file or sample triplets, so this is my
-best guess at a format that needs the least extra work from the extractor. It
-reuses Phase 1's chunk fields unchanged. If Phase 2 already emits something
-different, send me a sample and I will adapt the loader to it instead.
+Prakruti’s frozen Phase 2 export uses contract version `0.1-proposed`. All 457 accepted rows pass this contract. See [the pinned handoff](https://github.com/tylertaz/group32-pdf-ocr/blob/afb9f28218200248063eff3037f8f41998fead4c/docs/phase2_handoff_for_phase3.md).
 
 Input is JSON Lines: one validated triplet per line, UTF-8.
 
@@ -98,15 +94,6 @@ The full fixture (15 records, 2 deliberately broken) is
 vocabulary (`config/reference_schema.json`) only because that is the vocabulary
 in the repository today; the loader accepts any type and predicate names.
 
-## Questions for Prakruti
+## Confirmed extraction behavior
 
-1. Does your validator output already look like this? If not, a 10-line sample
-   of the real thing is enough for me to switch.
-2. Which entity types carry a printed identifier (policy, claim, group,
-   certificate, employee numbers), and what are the scheme names?
-3. Coverage rows have no identifier of their own. Should "Collision" under one
-   policy be one coverage across that policy's documents (identity scoped to
-   the policy) or stay per document as it is now?
-4. Do you emit normalized dates and amounts? Without `normalized`, `01/15/2026`
-   and `January 15, 2026` count as different values.
-5. Can you mark `ambiguous` and `redacted`, or should I rely on mask detection?
+Claim and Policy supply printed identifiers. Coverage subjects may carry a policy scope identifier. The baseline graph preserves document-local Coverage keys. Amounts and unambiguous written dates may supply normalized values. Ambiguous numeric dates retain their printed form. Phase 2 rejects masked placeholders and supplies no ambiguity score. Evidence offsets index the original chunk. All frozen rows have an exact evidence match.

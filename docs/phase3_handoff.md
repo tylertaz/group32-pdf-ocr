@@ -1,111 +1,62 @@
-# Phase 3 knowledge graph: first slice and handoff
+# Phase 3 knowledge graph handoff
 
-Tyler, 2026-11-16. Branch `tyler/phase3-kg`.
+Prakruti’s final file contains 457 accepted triplets. The baseline and final files have identical bytes. On November 27, 2026 (Phoenix), Tyler’s Phase 3 code loaded the final file into a fresh, isolated Neo4j Community 5.26.33 instance. Read-only verification matched 1,273 nodes and 2,027 relationships, with zero discrepancies, untraceable facts or orphan nodes. The shared/demo database is still unverified.
 
-**Everything measured so far is on a 15-record synthetic fixture
-(`dataset = synthetic-fixture`, document ids `FIXTURE-*`). There are no results
-on the team corpus yet**, because no Phase 2 triplets exist in the repository.
+| Measure | Corpus result |
+| --- | ---: |
+| Accepted / flagged by Phase 3 | 457 / 0 |
+| Source documents / entities | 50 / 395 |
+| Distinct facts / evidence | 371 / 457 |
+| Identifier / document-local / value entities | 37 / 182 / 176 |
+| Strata synthetic development / test records | 283 / 166 |
+| MassMutual public proposal development records | 8 |
+| FUNSD control records | 0 |
 
-## What works
+The [corpus report](../reports/phase3_corpus.json) records the isolated run and sample citations. The [earlier fixture report](../reports/phase3_FIXTURE_slice.json) covers 15 synthetic test inputs. Historic graph counts by label include 59 Document-labeled nodes on the corpus because nine entities also carry the ontology type Document. Count source documents using their document_id and exclude Entity nodes.
 
-Validated triplets (JSON Lines) are loaded into Neo4j, and one query returns a
-fact with every document, page and supporting text that backs it.
+## Reproduce the input
 
-| Check (fixture, Neo4j 5.26.33 local) | Result |
-| --- | --- |
-| Load 15 records | 13 loaded, 2 flagged; 41 nodes, 59 relationships |
-| Load the same batch again | Every per-label and per-type count unchanged |
-| Fact stated in two documents | One fact, two citations (FNOL p1, SETTLEMENT p2) |
-| Record missing provenance | Flagged with reason, not in the graph; 0 untraceable facts |
-| Extraction method and confidence | Stored when supplied, absent when not |
-| Same printed identifier in two documents | One node |
-| Same name, no identifier, two documents | Two nodes |
-| Same masked value in two documents | Two nodes |
-| Identifier flagged ambiguous | Own node, not merged with the clean identifier |
-
-## Run it
+Run from the repository root. The offline plan uses Python’s standard library. The 25 upstream rejections are outside the validated input.
 
 ```sh
-python -m venv .venv
-.venv/bin/python -m pip install -r requirements-kg.txt     # Windows: .venv\Scripts\python
-export NEO4J_URI=bolt://localhost:7687 NEO4J_USER=neo4j NEO4J_PASSWORD=...
-python scripts/kg_cli.py plan  tests/fixtures/phase3_SYNTHETIC_triplets.jsonl   # no database
-python scripts/kg_cli.py load  tests/fixtures/phase3_SYNTHETIC_triplets.jsonl
-python scripts/kg_cli.py cite  SYN-C-9001 --predicate under_policy
-python -m unittest discover -s tests -p "test_kg_*.py" -v
+git fetch origin phase2-extraction
+triplets=$(mktemp)
+git show afb9f28218200248063eff3037f8f41998fead4c:handoff/phase2/triplets_validated.jsonl > "$triplets"
+shasum -a 256 "$triplets"
+python3 scripts/kg_cli.py plan "$triplets"
 ```
 
-`plan` and the 15 tests in `tests/test_kg_contract.py` need no database. The
-other commands and the 7 tests in `tests/test_kg_neo4j_slice.py` need a running
-Neo4j; those tests skip when `NEO4J_URI` is not set.
+Expected SHA-256 is `83057825ea345d5200377af78f3e9dc76886810b0bfd794cd081fa97a6c89fe6`.
 
-No Neo4j server is included in the repository. I used Neo4j Community 5.26.33
-(the ZIP/TAR from neo4j.com/deployment-center, which needs Java 21): unpack it,
-run `bin/neo4j-admin dbms set-initial-password <password>` once, then
-`bin/neo4j console`. It listens on `localhost:7687` by default.
+## Verify a team database
 
-Tested only against that version with Python driver 6.4.1. The connection comes
-from the environment, so a Docker or Aura instance should work the same way,
-but that is untried. The integration test wipes its target database and refuses
-if it finds non-fixture documents, so do not point it at a shared instance that
-holds project data you have not labelled.
+Confirm the intended URI, database and owner with whoever provisioned the demo. Ask which branch or loader last wrote it, if known. The earlier localhost:7687 address was used for fixture tests. Configure NEO4J_URI, NEO4J_DATABASE, NEO4J_USER and NEO4J_PASSWORD locally. Prefer a read-only account for verification.
 
-## For Prakruti (extraction)
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-kg.txt
+.venv/bin/python scripts/kg_cli.py verify "$triplets" --report /tmp/phase3_verify.json
+```
 
-`docs/phase3_input_contract.md` is my proposed input format and has five
-questions for you. The short version of what I need per triplet:
+Verification uses read transactions and checks expected labels, stored properties, evidence keys, triplet IDs, subject/object links, shortcut edges and document citations. A historical import may omit the optional evidence_match property. A complete match exits zero. Missing paths and conflicts are listed in the JSON report. A connection failure leaves status unknown.
 
-- subject, predicate, object with ontology types and the text as printed;
-- `document_id`, `page`, `supporting_text`, and the Phase 1 `chunk_id`;
-- a printed **identifier** (scheme + value) wherever one exists, since that is
-  the only thing I merge across documents;
-- method and confidence if you have them.
+| Result | Action |
+| --- | --- |
+| complete | Record the report and skip import. |
+| empty | On the confirmed target, run `load "$triplets"` with write credentials, then verify. |
+| partial | Inspect missing nodes and edges. Use `load "$triplets" --reviewed-target` only after confirming compatible existing data. |
+| unrecognized_or_unrelated | Identify schema and owner before deciding whether these graphs belong together. |
+| conflict | Investigate the reported keys before any replay or migration. |
 
-If your validator already writes a different shape, send me ten real lines and
-I will adapt the loader rather than ask you to change.
+The loader creates constraints and indexes, sets document and evidence properties, and initializes entity properties on creation. Use an exclusive write window for a corpus import. Another writer could change the graph between preflight verification and the load transaction. Fixture integration tests require both NEO4J_URI and KG_TEST_DISPOSABLE=1. Run them only against an isolated test instance.
 
-## For Jayati (retrieval)
+## Retrieval examples for Jayati
 
-Graph shape:
+```sh
+.venv/bin/python scripts/kg_cli.py cite C-1047 --predicate has_field --field paid_to_date --split development
+.venv/bin/python scripts/kg_cli.py chunk DOC-C-1047-ADJ:p1:c1 --split development
+```
 
-    (:Entity:<Type>)<-[:SUBJECT]-(:Fact)-[:OBJECT]->(:Entity:<Type>)
-    (:Fact)-[:SUPPORTED_BY]->(:Evidence {page, supporting_text, chunk_id, method, confidence})
-           -[:FROM_DOCUMENT]->(:Document {document_id, dataset, synthetic})
-    (:Entity)-[:<PREDICATE> {fact_key}]->(:Entity)        direct edge for 1-2 hop expansion
+Both commands ran against the isolated corpus. The first returns the printed paid-to-date value with source text and offsets. The second starts from the retrieved chunk and expands to facts with development citations. Split filtering applies to seed chunks and returned evidence. Document and group counts reflect only visible citations. Keep the 166 test rows out of development tuning.
 
-Two entry points in `src/kg/queries.py`, both returning facts with a
-`citations` list (`document_id`, `page`, `supporting_text`, `chunk_id`,
-`extraction_method`, `confidence`, `dataset`, `synthetic`):
-
-- `facts_about(driver, subject, predicate=None, field=None)`: start from an
-  identifier such as a claim or policy number.
-- `facts_for_chunk(driver, chunk_id)`: start from a chunk your BM25/vector
-  search returned. This is the bridge for graph-aware expansion.
-
-For multi-hop expansion follow the direct edges, then look up each edge's
-`fact_key` to get citations (example in `docs/phase3_schema_comparison_plan.md`).
-
-Things to know when answering from the graph:
-
-- `Fact.document_count` counts distinct `document_id`s. Clean/scan twins of one
-  document currently count as two.
-- Entities with `identity_basis` of `document_local`, `ambiguous` or `redacted`
-  are deliberately not merged. Two "Avery Example" nodes do not mean two people,
-  and do not mean one.
-- Conflicting values (two loss dates for one claim) are both kept, each with its
-  own citation. Nothing picks a winner yet.
-
-Tell me which other lookups you need (by entity type, by document, k-hop
-neighbourhood with citations) and what return shape suits the answer prompt.
-
-## Not done yet
-
-- No team data loaded. Needs Phase 2 triplets, and Phase 1's `chunks.jsonl`
-  (git-ignored, in the handoff ZIP) for Chunk nodes.
-- Document-centric schema and the comparison metrics: outlined in
-  `docs/phase3_schema_comparison_plan.md`, not built.
-- No duplicate or conflict report yet; orphan and untraceable-fact checks exist.
-- The team has not chosen a shared Neo4j instance for the demo.
-- Based on `main`. Phase 1 is still on `aarav/data-inventory`; my files do not
-  overlap with it. `.gitignore` here is an exact copy of the one on that branch,
-  so the two merge without a conflict.
+Preserve source context when interpreting results. Strata is synthetic. MassMutual values describe a proposal or illustration under the recorded fact_scope. FUNSD yielded zero accepted facts. Clean/scan twins are distinct document IDs. Report the distinct group count alongside document counts. Group membership can encompass several documents and does not establish independent corroboration.

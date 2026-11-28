@@ -209,7 +209,8 @@ def build_plan(records):
         plan.evidence[evidence_key] = dict(
             key=evidence_key, fact_key=fact_key, document_id=prov['document_id'], page=prov['page'],
             chunk_id=prov.get('chunk_id'), supporting_text=prov['supporting_text'],
-            start=prov.get('start'), end=prov.get('end'), parse_method=prov.get('parse_method'),
+            start=prov.get('start'), end=prov.get('end'), evidence_match=prov.get('evidence_match'),
+            parse_method=prov.get('parse_method'),
             method=method, model=extraction.get('model'), confidence=extraction.get('confidence'),
             triplet_id=record.get('triplet_id'))
     return plan

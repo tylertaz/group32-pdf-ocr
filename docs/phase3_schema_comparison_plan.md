@@ -1,8 +1,8 @@
 # Phase 3 schema comparison: outline
 
-Next step after the runnable slice (RQ3). Nothing in the "document-centric"
-half is implemented yet; only the entity-centric query at the end has been run,
-and only on the synthetic fixture.
+Entity-centric corpus verification is complete on an isolated database. All 371 facts have citations, with zero orphan nodes. All 27 limit and deductible facts already share their Coverage endpoint with a policy’s provides_coverage edge. Keep current keys for baseline compatibility. Policy-scoped merging across documents and a distinct source-document label are separate migration decisions.
+
+The document-centric writer, duplicate/conflict comparison and held-out QA evaluation remain pending. The comparison requires Aarav’s Phase 1 archive, including ingestion/chunks.jsonl. See [Phase 3 handoff](phase3_handoff.md) for reproducible measurements and retrieval examples.
 
 ## Loading the same records into both schemas
 
@@ -79,9 +79,7 @@ deliberately keeps apart.
 ## Open points before running on team data
 
 - Clean/scan twins (`DOC-C-1047-FNOL` and `-FNOL-SCAN`) are two `document_id`s
-  with the same content. They currently count as two supporting documents. I
-  need a twin marker from Phase 1 so corroboration counts distinct sources.
-- Conflict counting needs normalized values from Phase 2, or it will report
-  format differences as conflicts.
+  with the same content. They currently count as two supporting documents. Phase 2 supplies group_id; report distinct groups alongside document counts.
+- Phase 2 supplies normalized amounts and unambiguous written dates. Count unresolved numeric date formats separately.
 - Which predicates are single-valued (one loss date per claim) has to come
   from the ontology; multi-valued ones (coverages per policy) are not conflicts.

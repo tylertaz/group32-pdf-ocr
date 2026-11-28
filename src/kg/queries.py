@@ -3,15 +3,18 @@ from .loader import database
 
 _CITATIONS = '''
     MATCH (f)-[:SUPPORTED_BY]->(ev:Evidence)-[:FROM_DOCUMENT]->(d:Document)
+    WHERE $split IS NULL OR d.split = $split
     WITH s, f, o, ev, d ORDER BY d.document_id, ev.page, ev.key
     RETURN f.key AS fact_key,
            {type: s.type, name: s.name, key: s.key, identity_basis: s.identity_basis} AS subject,
            f.predicate AS predicate, f.field AS field, f.fact_scope AS fact_scope,
            {type: o.type, name: o.name, key: o.key, identity_basis: o.identity_basis} AS object,
            count(DISTINCT d) AS document_count,
+           count(DISTINCT d.group_id) AS group_count,
            collect({document_id: d.document_id, page: ev.page, supporting_text: ev.supporting_text,
                     chunk_id: ev.chunk_id, start: ev.start, end: ev.end, dataset: d.dataset,
-                    synthetic: d.synthetic, extraction_method: ev.method,
+                    synthetic: d.synthetic, split: d.split, group_id: d.group_id,
+                    evidence_match: ev.evidence_match, parse_method: ev.parse_method, extraction_method: ev.method,
                     confidence: ev.confidence}) AS citations
     ORDER BY fact_key
 '''
@@ -25,6 +28,8 @@ FACTS_ABOUT = '''
 
 FACTS_FOR_CHUNK = '''
     MATCH (hit:Evidence {chunk_id: $chunk_id})<-[:SUPPORTED_BY]-(f:Fact)
+    MATCH (hit)-[:FROM_DOCUMENT]->(source:Document)
+    WHERE $split IS NULL OR source.split = $split
     WITH DISTINCT f
     MATCH (s:Entity)<-[:SUBJECT]-(f)-[:OBJECT]->(o:Entity)
 ''' + _CITATIONS
@@ -61,14 +66,14 @@ def _rows(driver, query, **parameters):
     return [record.data() for record in records]
 
 
-def facts_about(driver, subject, predicate=None, field=None):
+def facts_about(driver, subject, predicate=None, field=None, split=None):
     """Facts whose subject has this identifier value (or entity key), each with all citations."""
-    return _rows(driver, FACTS_ABOUT, subject=subject, predicate=predicate, field=field)
+    return _rows(driver, FACTS_ABOUT, subject=subject, predicate=predicate, field=field, split=split)
 
 
-def facts_for_chunk(driver, chunk_id):
+def facts_for_chunk(driver, chunk_id, split=None):
     """Facts that cite a Phase 1 chunk: the bridge from a retrieved chunk into the graph."""
-    return _rows(driver, FACTS_FOR_CHUNK, chunk_id=chunk_id)
+    return _rows(driver, FACTS_FOR_CHUNK, chunk_id=chunk_id, split=split)
 
 
 def counts(driver):
