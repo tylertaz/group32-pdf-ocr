@@ -1,0 +1,10 @@
+neo4j==6.4.1
+rank-bm25
+sentence-transformers
+numpy
+scipy
+fastapi
+uvicorn[standard]
+pydantic
+python-multipart
+httpx
