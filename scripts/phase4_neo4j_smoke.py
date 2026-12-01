@@ -1,12 +1,7 @@
 
-'''
-Phase 4 Neo4j smoke test for CSE 575 Group 32.
-Checks connection, counts, and retrieval queries for the loaded knowledge graph.
-'''
 import os
 import sys
 import pathlib
-# Add repo root to sys.path (same as scripts/kg_cli.py)
 repo_root = pathlib.Path(__file__).resolve().parent.parent
 if str(repo_root) not in sys.path:
     sys.path.insert(0, str(repo_root))
@@ -29,7 +24,6 @@ def main():
         print(f'FAIL: could not connect to Neo4j: {e}')
         sys.exit(1)
     all_pass = True
-    # Check 1: counts
     try:
         counts = queries.counts(driver)
         nodes = counts.get('nodes')
@@ -44,7 +38,6 @@ def main():
     except Exception as e:
         print(f'FAIL: error in counts: {e}')
         all_pass = False
-    # Check 2: facts_for_chunk
     try:
         facts = queries.facts_for_chunk(driver, 'DOC-C-1047-ADJ:p1:c1')
         if len(facts) == 10:
@@ -60,7 +53,6 @@ def main():
     except Exception as e:
         print(f'FAIL: error in facts_for_chunk: {e}')
         all_pass = False
-    # Check 3: facts_about
     try:
         facts = queries.facts_about(driver, 'C-1047')
         if len(facts) >= 1:
@@ -71,7 +63,6 @@ def main():
     except Exception as e:
         print(f'FAIL: error in facts_about: {e}')
         all_pass = False
-    # Check 4: missing chunk_id
     try:
         facts = queries.facts_for_chunk(driver, 'DOC-NOPE:p9:c9')
         if facts == []:

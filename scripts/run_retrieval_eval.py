@@ -1,8 +1,3 @@
-"""Run BM25, vector and hybrid retrieval on a question split and report metrics.
-
-The test split is locked: it needs --final, and should be run once after the
-configuration is frozen.
-"""
 import argparse
 import json
 import sys
@@ -56,7 +51,7 @@ def main():
             bm25, dense, graph=graph,
             weights={"bm25": args.bm25_weight, "vector": 1.0, "graph": args.graph_weight})
 
-    for r in systems.values():  # warm-up so the model load is not timed
+    for r in systems.values():
         r.search("warm up", k=1)
 
     questions = corpus.load_questions(args.split)

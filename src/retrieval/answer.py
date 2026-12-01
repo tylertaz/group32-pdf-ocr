@@ -1,13 +1,3 @@
-"""Grounded answer generation: an answer with verified citations, or a decline.
-
-The model must return JSON with can_answer, answer and citations (each a
-chunk_id plus an exact quote). We verify every quote ourselves: the quote
-must appear in the cited chunk (whitespace-insensitive, otherwise exact). A
-verified quote also yields start/end offsets into the chunk text for
-highlighting. Citations that fail are dropped; with none left, we decline.
-Verification proves the quoted text is real, not that the answer follows
-from it.
-"""
 import json
 import re
 
@@ -27,7 +17,9 @@ SYSTEM_PROMPT = (
     "use at most 2 citations; if the passages do not state the specific "
     'information asked for (for example the requested field is missing), set '
     'can_answer to false, answer to "" and citations to []; never use outside '
-    "knowledge; never guess."
+    "knowledge; never guess. Write the answer using numbers and names exactly "
+    "as they appear in your quote, and copy the full chunk_id exactly as shown, "
+    "including the :p1:c1 style suffix."
 )
 
 
@@ -54,13 +46,33 @@ def call_ollama(messages, model=MODEL, url=OLLAMA_URL, timeout=180):
 
 
 def find_quote(quote, text):
-    """(start, end) of the quote in text, ignoring whitespace differences, else None."""
+
     words = str(quote).split()
     if not words or len(" ".join(words)) < MIN_QUOTE_CHARS:
         return None
     pattern = r"\s+".join(re.escape(w) for w in words)
     match = re.search(pattern, text)
     return (match.start(), match.end()) if match else None
+
+
+NUM_RE = re.compile(r"\d[\d,./-]*\d|\d")
+
+
+def resolve_chunk(chunk_id, by_id):
+   
+    if chunk_id in by_id:
+        return by_id[chunk_id]
+    if isinstance(chunk_id, str) and chunk_id:
+        matches = [h for k, h in by_id.items() if k.startswith(chunk_id + ":")]
+        if len(matches) == 1:
+            return matches[0]
+    return None
+
+
+def numbers_supported(answer, citations):
+   
+    text = " ".join(c["quote"] for c in citations)
+    return all(token in text for token in NUM_RE.findall(answer))
 
 
 def validate_citations(citations, hits):
@@ -71,7 +83,7 @@ def validate_citations(citations, hits):
     for c in citations:
         if not isinstance(c, dict):
             continue
-        hit = by_id.get(c.get("chunk_id"))
+        hit = resolve_chunk(c.get("chunk_id"), by_id)
         if hit is None:
             continue
         span = find_quote(c.get("quote", ""), hit["text"])
@@ -100,7 +112,7 @@ def answer_question(question, hits, llm=call_ollama, min_score=None, max_chunks=
         return _decline("weak_retrieval", ids)
     try:
         raw = llm(build_messages(question, hits))
-    except Exception as exc:  # LLM unreachable or failed
+    except Exception as exc:
         return _decline("llm_error", ids, str(exc))
     try:
         data = json.loads(raw)
@@ -116,5 +128,7 @@ def answer_question(question, hits, llm=call_ollama, min_score=None, max_chunks=
     valid = validate_citations(data.get("citations"), hits)
     if not valid:
         return _decline("no_valid_citation", ids, raw)
+    if not numbers_supported(answer, valid):
+        return _decline("answer_not_supported", ids, raw)
     return {"answer": answer, "declined": False, "reason": None, "citations": valid,
             "context_chunk_ids": ids, "raw_model_output": raw}

@@ -1,19 +1,4 @@
-"""Retrieval metrics: Recall@K, MRR, nDCG@K (binary relevance) and latency.
-
-Gold chunk ids in the Phase 1 answer keys start with 'REF-' (reference
-chunks); the real chunk id is the same string without that prefix.
-
-Two scoring modes:
-  strict      a retrieved chunk is relevant only if its id equals a gold id.
-  twin_aware  the '-SCAN' twin of a gold chunk (same document, scanned and
-              OCR'd) also counts, via twin_key().
-Each gold chunk is credited at most once, so an original and its scan twin
-both appearing in the results never count twice (nDCG stays <= 1).
-Questions with no gold chunks (unanswerable) must be excluded by the caller;
-every metric raises ValueError on an empty gold set.
-"""
 import math
-
 import numpy as np
 
 
@@ -22,7 +7,6 @@ def strip_ref(chunk_id):
 
 
 def twin_key(chunk_id):
-    """DOC-X-FNOL-SCAN:p1:c1 and DOC-X-FNOL:p1:c1 share one key."""
     doc, sep, rest = chunk_id.partition(":")
     if doc.endswith("-SCAN"):
         doc = doc[: -len("-SCAN")]
@@ -30,7 +14,6 @@ def twin_key(chunk_id):
 
 
 def relevance_flags(ranked_ids, gold_ids, twin_aware=False):
-    """Return (0/1 flag per ranked id, number of distinct gold chunks)."""
     key = twin_key if twin_aware else (lambda x: x)
     gold_keys = {key(strip_ref(g)) for g in gold_ids}
     if not gold_keys:
@@ -68,7 +51,6 @@ def ndcg_at_k(ranked_ids, gold_ids, k=10, twin_aware=False):
 
 
 def summarize_latency(ms_values):
-    """mean / p50 / p95 / max of per-query latencies in milliseconds."""
     if not ms_values:
         raise ValueError("no latency values")
     arr = np.asarray(ms_values, dtype=float)

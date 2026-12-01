@@ -10,7 +10,6 @@ DIM = 256
 
 
 def fake_encoder(texts):
-    """Deterministic hashed bag-of-words vectors (no model needed)."""
     out = []
     for t in texts:
         v = np.zeros(DIM, dtype=np.float32)

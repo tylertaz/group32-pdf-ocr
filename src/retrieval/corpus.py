@@ -1,7 +1,3 @@
-'''
-Corpus loader for Phase 4 retrieval: loads Phase 1 chunks and inference-only questions.
-Never loads answer keys or extraction_* files.
-'''
 from pathlib import Path
 import os
 import json
@@ -15,7 +11,6 @@ REQUIRED_CHUNK_KEYS = {'chunk_id','document_id','group_id','dataset','page','met
 
 
 def load_chunks(path=CHUNKS_PATH, split=None, dataset=None):
-    """Load and validate Phase 1 chunks. Filters by split and dataset if given. Raises ValueError on missing key or duplicate chunk_id."""
     seen = set()
     chunks = []
     with open(path, 'r', encoding='utf-8') as f:
@@ -37,18 +32,15 @@ def load_chunks(path=CHUNKS_PATH, split=None, dataset=None):
 
 
 def chunk_index(chunks):
-    """Return a dict mapping chunk_id to chunk dict."""
     return {c['chunk_id']: c for c in chunks}
 
 
 def chunks_sha256(path=CHUNKS_PATH):
-    """Return SHA-256 hex digest of the file bytes."""
     with open(path, 'rb') as f:
         return hashlib.sha256(f.read()).hexdigest()
 
 
 def load_questions(split):
-    """Load inference-only questions for the given split ('development' or 'test'). Raises FileNotFoundError if missing."""
     if split not in {'development','test'}:
         raise ValueError(f'Invalid split: {split}')
     path = QUESTIONS_DIR / f'{split}.jsonl'

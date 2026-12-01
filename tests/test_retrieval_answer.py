@@ -27,9 +27,9 @@ class AnswerTests(unittest.TestCase):
         self.assertEqual(c["chunk_id"], "A:p1:c1")
 
     def test_quote_with_different_whitespace_is_valid(self):
-        r = A.answer_question("q", HITS, llm=fake(good(quote="Claim   C-1047 Paid to date")))
+        r = A.answer_question("q", HITS, llm=fake(good(quote="Claim   C-1047 Paid to date EUR 44,700.00")))
         self.assertFalse(r["declined"])
-        self.assertIn("\n", r["citations"][0]["quote"])  # original whitespace kept
+        self.assertIn("\n", r["citations"][0]["quote"])
 
     def test_hallucinated_quote_declines(self):
         r = A.answer_question("q", HITS, llm=fake(good(quote="Paid to date EUR 99,999.00")))
@@ -95,3 +95,27 @@ class AnswerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ResolveAndGuardTests(unittest.TestCase):
+    def test_truncated_chunk_id_resolves_when_unique(self):
+        r = A.answer_question("q", HITS, llm=fake(good(chunk_id="A")))
+        self.assertFalse(r["declined"])
+        self.assertEqual(r["citations"][0]["chunk_id"], "A:p1:c1")
+
+    def test_ambiguous_prefix_is_not_resolved(self):
+        hits = [dict(HITS[0]), dict(HITS[0], chunk_id="A:p2:c1")]
+        r = A.answer_question("q", hits, llm=fake(good(chunk_id="A")))
+        self.assertEqual(r["reason"], "no_valid_citation")
+
+    def test_answer_number_missing_from_quote_declines(self):
+        payload = good()
+        payload["answer"] = "EUR 47,200.00"
+        r = A.answer_question("q", HITS, llm=fake(payload))
+        self.assertEqual(r["reason"], "answer_not_supported")
+
+    def test_numbers_supported_helper(self):
+        cites = [{"quote": "Paid to date EUR 44,700.00"}]
+        self.assertTrue(A.numbers_supported("EUR 44,700.00", cites))
+        self.assertTrue(A.numbers_supported("slip-and-fall", cites))
+        self.assertFalse(A.numbers_supported("EUR 44,800.00", cites))

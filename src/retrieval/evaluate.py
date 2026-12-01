@@ -1,9 +1,3 @@
-"""Score retrievers against the Phase 1 answer key.
-
-The answer key is read ONLY here, for scoring. It is never indexed and never
-passed to a retriever. Unanswerable questions (no gold chunks) are excluded
-from Recall/MRR/nDCG but still timed.
-"""
 import json
 import time
 from pathlib import Path
@@ -14,8 +8,8 @@ from src.retrieval import metrics as M
 KS = (1, 5, 10)
 GROUPS = {
     "all_answerable": None,
-    "single_page": "single_page",        # single-hop
-    "multi_document": "multi_document",  # multi-hop
+    "single_page": "single_page",
+    "multi_document": "multi_document",
 }
 
 
@@ -32,7 +26,6 @@ def load_answer_key(split, data_dir=None):
 
 
 def run_system(search_fn, questions, answer_key, k=10):
-    """search_fn(query, k, split) -> list of Hit dicts. Returns per-question rows."""
     rows = []
     for q in questions:
         qid = q["question_id"]

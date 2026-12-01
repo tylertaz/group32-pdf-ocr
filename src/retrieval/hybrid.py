@@ -1,27 +1,14 @@
-"""Hybrid retrieval: BM25 + dense vectors fused with reciprocal rank fusion.
-
-RRF ignores raw scores (BM25 scores and cosine similarities are on different
-scales) and uses only ranks: score(chunk) = sum over methods of
-weight[method] / (rrf_k + rank in that method). A chunk missing from a
-method's list gets no contribution from it. Default weights are all 1.0
-(plain RRF); a higher BM25 weight favours exact identifier matches.
-"""
 from src.retrieval.hits import make_hit, sort_hits
 
 DEFAULT_WEIGHTS = {"bm25": 1.0, "vector": 1.0}
 
 
 def rrf(rankings, rrf_k=60, top_k=10, weights=None):
-    """Fuse {method_name: ranked Hit list} into 'hybrid' hits.
-
-    Each fused hit has an extra key 'components' = {method_name: rank}.
-    Ties are broken by chunk_id. top_k=None returns every fused chunk.
-    """
     weights = weights or {}
     scores = {}
     first_seen = {}
     components = {}
-    for method in sorted(rankings):  # fixed order keeps float sums deterministic
+    for method in sorted(rankings):
         w = weights.get(method, 1.0)
         for hit in rankings[method]:
             cid = hit["chunk_id"]

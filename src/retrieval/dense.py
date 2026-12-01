@@ -1,16 +1,3 @@
-"""Sentence-BERT (dense) retriever over Phase 1 chunks.
-
-Long chunks exceed the model's short input limit, so each chunk is split
-into overlapping word windows. A chunk's score is the MAX cosine similarity
-over its windows: one window that matches the question well is enough, and a
-long chunk is not penalised for its unrelated parts (averaging would dilute
-the match).
-
-Embeddings are cached in cache_dir (embeddings.npy + embeddings_meta.json)
-and reused only if model, window settings, chunk file hash and the window
-list all match. The model is loaded lazily, so importing this module or
-passing a fake `encoder` never downloads anything.
-"""
 import json
 import os
 from pathlib import Path
@@ -23,7 +10,6 @@ DEFAULT_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 
 def split_windows(text, window_words, stride_words):
-    """Overlapping word windows; a short text is a single window."""
     words = text.split()
     if len(words) <= window_words:
         return [" ".join(words)]
@@ -56,7 +42,7 @@ class DenseRetriever:
         self.chunks_sha = chunks_sha
         self._encoder = encoder
         self._model = None
-        # (chunk position, window index, window text)
+        
         self.windows = []
         for ci, chunk in enumerate(self.chunks):
             for wi, text in enumerate(split_windows(chunk["text"], window_words, stride_words)):
@@ -93,7 +79,7 @@ class DenseRetriever:
                         if cached.shape[0] == len(self.windows):
                             return cached
                 except (ValueError, OSError):
-                    pass  # unreadable cache: just rebuild it
+                    pass
         if not self.windows:
             return np.zeros((0, 1), dtype=np.float32)
         embeddings = _normalize(self._encode([t for _, _, t in self.windows]))
@@ -109,7 +95,6 @@ class DenseRetriever:
         return embeddings
 
     def search_all(self, query, split=None, dataset=None):
-        """Every eligible chunk ranked by best-window cosine similarity."""
         if not query or not query.strip() or not self.windows:
             return []
         q = _normalize(self._encode([query]))[0]

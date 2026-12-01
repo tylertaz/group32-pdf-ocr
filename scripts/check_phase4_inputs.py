@@ -1,7 +1,3 @@
-'''
-Phase 4 input data checker for CSE 575 Group 32 project.
-Checks existence, format, and integrity of all required input files for retrieval and QA.
-'''
 import argparse
 import os
 import sys
@@ -122,7 +118,6 @@ def check_answers_jsonl(path, expected_lines):
 
 
 def check_gold_chunk_ids(dev_answer_lines, test_answer_lines, chunk_ids):
-    # Only check if chunk_ids is not None
     if chunk_ids is None:
         print('SKIP: gold chunk_id check (chunks.jsonl not valid)')
         return True
@@ -140,7 +135,6 @@ def check_gold_chunk_ids(dev_answer_lines, test_answer_lines, chunk_ids):
         return gold
     gold_ids = extract_gold_ids(dev_answer_lines) | extract_gold_ids(test_answer_lines)
     missing = [cid for cid in gold_ids if cid not in chunk_ids]
-    # -SCAN twin: insert '-SCAN' before first ':'
     def has_scan_twin(cid):
         idx = cid.find(':')
         if idx == -1:
@@ -172,23 +166,19 @@ def main():
     args = parser.parse_args()
     base = args.data_dir
     ok = True
-    # a. triplets_validated.jsonl
     triplets_path = os.path.join(base, 'phase2', 'triplets_validated.jsonl')
     if not check_triplets_validated(triplets_path):
         ok = False
-    # b. chunks.jsonl
     chunks_path = os.path.join(base, 'phase1', 'ingestion', 'chunks.jsonl')
     chunks_ok, chunks_summary = check_chunks_jsonl(chunks_path)
     if not chunks_ok:
         ok = False
-    # c. questions_for_inference
     dev_questions_path = os.path.join(base, 'phase1', 'evaluation', 'questions_for_inference', 'development.jsonl')
     test_questions_path = os.path.join(base, 'phase1', 'evaluation', 'questions_for_inference', 'test.jsonl')
     if not check_questions_jsonl(dev_questions_path, 28):
         ok = False
     if not check_questions_jsonl(test_questions_path, 40):
         ok = False
-    # d. qa_development.jsonl and qa_test.jsonl
     dev_answers_path = os.path.join(base, 'phase1', 'evaluation', 'qa_development.jsonl')
     test_answers_path = os.path.join(base, 'phase1', 'evaluation', 'qa_test.jsonl')
     dev_answers_ok, dev_answer_lines = check_answers_jsonl(dev_answers_path, 28)
@@ -197,11 +187,9 @@ def main():
     test_answers_ok, test_answer_lines = check_answers_jsonl(test_answers_path, 40)
     if not test_answers_ok:
         ok = False
-    # e. gold chunk_id references in answer_parts (dev and test)
     if dev_answers_ok and test_answers_ok:
         if not check_gold_chunk_ids(dev_answer_lines, test_answer_lines, chunks_summary['chunk_ids'] if chunks_ok else None):
             ok = False
-    # summary
     if chunks_ok:
         print_chunks_summary(chunks_summary)
     if ok:
