@@ -111,3 +111,21 @@ class WeightTests(unittest.TestCase):
     def test_default_weights_unchanged(self):
         rankings = {"bm25": [hit("Y:p1:c1", 2, "bm25")], "vector": [hit("Y:p1:c1", 3, "vector")]}
         self.assertAlmostEqual(rrf(rankings)[0]["score"], 1 / 62 + 1 / 63)
+
+
+class GraphFusionTests(unittest.TestCase):
+    def test_graph_list_boosts_its_chunks(self):
+        bm25 = Stub([hit("X:p1:c1", 1, "bm25"), hit("Y:p1:c1", 2, "bm25")])
+        dense = Stub([hit("X:p1:c1", 1, "vector"), hit("Y:p1:c1", 2, "vector")])
+        graph = Stub([hit("Y:p1:c1", 1, "graph")])
+        r = HybridRetriever(bm25, dense, weights={"bm25": 1.0, "vector": 1.0, "graph": 5.0}, graph=graph)
+        top = r.search("q")[0]
+        self.assertEqual(top["chunk_id"], "Y:p1:c1")
+        self.assertEqual(top["components"]["graph"], 1)
+
+    def test_empty_graph_list_changes_nothing(self):
+        bm25 = Stub([hit("X:p1:c1", 1, "bm25"), hit("Y:p1:c1", 2, "bm25")])
+        dense = Stub([hit("Y:p1:c1", 1, "vector"), hit("X:p1:c1", 2, "vector")])
+        plain = HybridRetriever(bm25, dense).search("q")
+        with_graph = HybridRetriever(bm25, dense, graph=Stub([])).search("q")
+        self.assertEqual([h["chunk_id"] for h in plain], [h["chunk_id"] for h in with_graph])

@@ -37,11 +37,12 @@ def rrf(rankings, rrf_k=60, top_k=10, weights=None):
 
 
 class HybridRetriever:
-    def __init__(self, bm25, dense, rrf_k=60, pool=50, weights=None):
+    def __init__(self, bm25, dense, rrf_k=60, pool=50, weights=None, graph=None):
         self.bm25 = bm25
         self.dense = dense
         self.rrf_k = rrf_k
         self.pool = pool
+        self.graph = graph
         self.weights = dict(DEFAULT_WEIGHTS if weights is None else weights)
 
     def search_all(self, query, split=None, dataset=None):
@@ -49,6 +50,8 @@ class HybridRetriever:
             "bm25": self.bm25.search_all(query, split=split, dataset=dataset)[: self.pool],
             "vector": self.dense.search_all(query, split=split, dataset=dataset)[: self.pool],
         }
+        if self.graph is not None:
+            rankings["graph"] = self.graph.search_all(query, split=split, dataset=dataset)[: self.pool]
         return rrf(rankings, rrf_k=self.rrf_k, top_k=None, weights=self.weights)
 
     def search(self, query, k=10, split=None, dataset=None):
