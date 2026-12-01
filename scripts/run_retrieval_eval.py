@@ -32,6 +32,7 @@ def main():
     ap.add_argument("--split", default="development", choices=["development", "test"])
     ap.add_argument("--final", action="store_true", help="required to run the locked test split")
     ap.add_argument("--k", type=int, default=10)
+    ap.add_argument("--bm25-weight", type=float, default=3.0)
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
     if args.split == "test" and not args.final:
@@ -41,7 +42,7 @@ def main():
     sha = corpus.chunks_sha256()
     bm25 = BM25Retriever(chunks)
     dense = DenseRetriever(chunks, cache_dir="data/processed/phase4", chunks_sha=sha)
-    hybrid = HybridRetriever(bm25, dense)
+    hybrid = HybridRetriever(bm25, dense, weights={"bm25": args.bm25_weight, "vector": 1.0})
     systems = {"bm25": bm25, "vector": dense, "hybrid": hybrid}
 
     for r in systems.values():  # warm-up so the model load is not timed
@@ -55,7 +56,7 @@ def main():
         "chunks_sha256": sha,
         "config": {"bm25": {"k1": 1.5, "b": 0.75}, "dense_model": dense.model_name,
                    "window_words": dense.window_words, "stride_words": dense.stride_words,
-                   "rrf_k": hybrid.rrf_k, "pool": hybrid.pool, "k": args.k},
+                   "rrf_k": hybrid.rrf_k, "pool": hybrid.pool, "weights": hybrid.weights, "k": args.k},
         "systems": {},
     }
     for name, r in systems.items():

@@ -96,3 +96,18 @@ class HybridRetrieverTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WeightTests(unittest.TestCase):
+    def test_bm25_weight_breaks_symmetry(self):
+        rankings = {
+            "bm25": [hit("X:p1:c1", 1, "bm25")],
+            "vector": [hit("Z:p1:c1", 1, "vector")],
+        }
+        fused = rrf(rankings, weights={"bm25": 3.0, "vector": 1.0})
+        self.assertEqual(fused[0]["chunk_id"], "X:p1:c1")
+        self.assertAlmostEqual(fused[0]["score"], 3.0 / 61)
+
+    def test_default_weights_unchanged(self):
+        rankings = {"bm25": [hit("Y:p1:c1", 2, "bm25")], "vector": [hit("Y:p1:c1", 3, "vector")]}
+        self.assertAlmostEqual(rrf(rankings)[0]["score"], 1 / 62 + 1 / 63)
