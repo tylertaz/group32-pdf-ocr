@@ -1,0 +1,1093 @@
+{
+ "insurance": {
+  "name": "group32-insurance",
+  "version": 1,
+  "datasets": [
+   "strata",
+   "massmutual"
+  ],
+  "types": {
+   "Document": "Anchor for a page without a claim/policy identifier (proposal page, heading).",
+   "Policy": "Insurance policy identified by a printed policy number.",
+   "Claim": "Claim identified by a printed claim number.",
+   "Person": "Named natural person (insured, adjuster, agent, driver, recipient).",
+   "Insurer": "Insurance carrier named on the document.",
+   "Organization": "Other named organisation (agency, employer).",
+   "Product": "Named insurance product.",
+   "Coverage": "A coverage row / benefit named on a schedule or proposal.",
+   "Money": "Amount with or without printed currency.",
+   "Date": "Date exactly as printed (day/month order is not resolved).",
+   "Vehicle": "Vehicle description.",
+   "Identifier": "Other printed identifier (phone, email, registration, endorsement code).",
+   "TextValue": "Short stated value (status, cause, address, term).",
+   "Number": "Bare count or quantity."
+  },
+  "predicates": {
+   "has_field": {
+    "domain": [
+     "Claim",
+     "Policy",
+     "Document"
+    ],
+    "range": "*",
+    "description": "The stated field value belongs to the subject record; `field` names the role."
+   },
+   "under_policy": {
+    "domain": [
+     "Claim"
+    ],
+    "range": [
+     "Policy"
+    ],
+    "field": "policy_number",
+    "description": "A claim explicitly identifies its policy number."
+   },
+   "provides_coverage": {
+    "domain": [
+     "Policy"
+    ],
+    "range": [
+     "Coverage"
+    ],
+    "field_family": "coverage:<row>",
+    "description": "A schedule/declarations page lists this coverage row."
+   },
+   "limit": {
+    "domain": [
+     "Coverage"
+    ],
+    "range": [
+     "Money"
+    ],
+    "field_family": "limit:<row>",
+    "description": "The limit printed on this coverage row."
+   },
+   "deductible": {
+    "domain": [
+     "Coverage"
+    ],
+    "range": [
+     "Money"
+    ],
+    "field_family": "coverage_deductible:<row>",
+    "description": "The deductible printed on this coverage row."
+   }
+  },
+  "fields": {
+   "accelerated_benefit": {
+    "range": [
+     "Coverage"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "accident_cause": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 4
+   },
+   "accident_date": {
+    "range": [
+     "Date"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 4
+   },
+   "accident_location": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 4
+   },
+   "accident_policy": {
+    "range": [
+     "Policy"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 4
+   },
+   "adjuster": {
+    "range": [
+     "Person"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 9
+   },
+   "agency": {
+    "range": [
+     "Organization"
+    ],
+    "domain": [
+     "Policy"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "agent": {
+    "range": [
+     "Person"
+    ],
+    "domain": [
+     "Policy"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "annual_premium": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Policy"
+    ],
+    "predicate": "has_field",
+    "dev_count": 2
+   },
+   "child_grandchild_maximum": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "claim_status": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 8
+   },
+   "coverage:<row>": {
+    "range": [
+     "Coverage"
+    ],
+    "domain": [
+     "Policy"
+    ],
+    "predicate": "provides_coverage",
+    "dev_count": 6
+   },
+   "coverage_deductible:<row>": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Coverage"
+    ],
+    "predicate": "deductible",
+    "dev_count": 3
+   },
+   "deductible": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Policy"
+    ],
+    "predicate": "has_field",
+    "dev_count": 2
+   },
+   "denial_reason": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 4
+   },
+   "dependent_employment_requirement": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "disposition": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "dividend_guarantee": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "dividend_paid_<year>_for_purchase_<year>": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 6
+   },
+   "dividend_start": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 2
+   },
+   "driver": {
+    "range": [
+     "Person"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 4
+   },
+   "effective_date": {
+    "range": [
+     "Date"
+    ],
+    "domain": [
+     "Policy"
+    ],
+    "predicate": "has_field",
+    "dev_count": 2
+   },
+   "email": {
+    "range": [
+     "Identifier"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 8
+   },
+   "employee_issue_ages": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "employer_elected_riders": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "endorsement_code": {
+    "range": [
+     "Identifier"
+    ],
+    "domain": [
+     "Policy"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "endorsement_description": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Policy"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "equipment_fixtures": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "estimate_deductible": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "expiry_date": {
+    "range": [
+     "Date"
+    ],
+    "domain": [
+     "Policy"
+    ],
+    "predicate": "has_field",
+    "dev_count": 2
+   },
+   "express_issue_maximum": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "face_amount_increment": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "gross_estimate": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "guaranteed_death_benefit": {
+    "range": [
+     "Coverage"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "guaranteed_issue_maximum": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "guaranteed_premiums": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "health_lookback": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "illustrated_annual_premium": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "illustrated_face_amount": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "insured_person": {
+    "range": [
+     "Person"
+    ],
+    "domain": [
+     "Claim",
+     "Policy"
+    ],
+    "predicate": "has_field",
+    "dev_count": 12
+   },
+   "insurer": {
+    "range": [
+     "Insurer"
+    ],
+    "domain": [
+     "Claim",
+     "Document",
+     "Policy"
+    ],
+    "predicate": "has_field",
+    "dev_count": 30
+   },
+   "interim_maximum": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "late_enrollee_underwriting": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "legal_insurer": {
+    "range": [
+     "Insurer"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "letter_date": {
+    "range": [
+     "Date"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 12
+   },
+   "limit:<row>": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Coverage"
+    ],
+    "predicate": "limit",
+    "dev_count": 6
+   },
+   "line_of_business": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Claim",
+     "Policy"
+    ],
+    "predicate": "has_field",
+    "dev_count": 11
+   },
+   "loss_cause": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 10
+   },
+   "loss_cause_letter": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 12
+   },
+   "loss_date": {
+    "range": [
+     "Date"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 22
+   },
+   "mailing_address": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Policy"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "minimum_face_amount": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "named_insured_endorsement": {
+    "range": [
+     "Person"
+    ],
+    "domain": [
+     "Policy"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "net_payable": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "paid_to_date": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "phone": {
+    "range": [
+     "Identifier"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 8
+   },
+   "policy_number": {
+    "range": [
+     "Policy"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "under_policy",
+    "dev_count": 26
+   },
+   "presenter": {
+    "range": [
+     "Person"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "product": {
+    "range": [
+     "Product"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 2
+   },
+   "property_repair": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "proposed_effective_date": {
+    "range": [
+     "Date"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "proposed_employer": {
+    "range": [
+     "Organization"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "rating:<agency>": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 4
+   },
+   "ratings_date": {
+    "range": [
+     "Date"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "recipient": {
+    "range": [
+     "Person"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 12
+   },
+   "registration": {
+    "range": [
+     "Identifier"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 4
+   },
+   "reported_date": {
+    "range": [
+     "Date"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 8
+   },
+   "reserve_amount": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 9
+   },
+   "restoration_labor": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "settlement_amount": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 8
+   },
+   "settlement_deductible": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 8
+   },
+   "settlement_status": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 8
+   },
+   "signing_adjuster": {
+    "range": [
+     "Person"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 12
+   },
+   "situs_state": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "spouse_health_questions": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "spouse_maximum": {
+    "range": [
+     "Money"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "subsequent_enrollment_frequency": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "terminal_illness_window": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "third_party": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 4
+   },
+   "vehicle": {
+    "range": [
+     "Vehicle"
+    ],
+    "domain": [
+     "Claim"
+    ],
+    "predicate": "has_field",
+    "dev_count": 4
+   }
+  },
+  "field_vocabulary": "closed",
+  "families": [
+   "coverage:<row>",
+   "coverage_deductible:<row>",
+   "dividend_paid_<year>_for_purchase_<year>",
+   "limit:<row>",
+   "rating:<agency>"
+  ],
+  "source": "development references only (extraction_development.jsonl)"
+ },
+ "form": {
+  "name": "group32-form",
+  "version": 1,
+  "datasets": [
+   "funsd"
+  ],
+  "types": {
+   "Document": "The form, anchored by its printed title.",
+   "Person": "Named natural person (insured, adjuster, agent, driver, recipient).",
+   "Organization": "Named organisation on the form.",
+   "Product": "Named insurance product.",
+   "Money": "Amount with or without printed currency.",
+   "Date": "Date exactly as printed (day/month order is not resolved).",
+   "Identifier": "Other printed identifier (phone, email, registration, endorsement code).",
+   "TextValue": "Short stated value (status, cause, address, term).",
+   "Number": "Bare count or quantity."
+  },
+  "predicates": {
+   "has_field": {
+    "domain": [
+     "Document"
+    ],
+    "range": "*",
+    "description": "A filled form field; `field` is the snake_case printed label."
+   }
+  },
+  "fields": {
+   "brand": {
+    "range": [
+     "Product"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "company": {
+    "range": [
+     "Organization"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "country": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "date": {
+    "range": [
+     "Date"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 2
+   },
+   "field_date": {
+    "range": [
+     "Date"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "pcbs_substitutions": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "pcfs_substitutions": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "pdc_number": {
+    "range": [
+     "Identifier"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "place_of_manufacture": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "prepared_by": {
+    "range": [
+     "Person"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "project_number": {
+    "range": [
+     "Identifier"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "research_group": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "revision_date": {
+    "range": [
+     "Date"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "style": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "subject": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "submitted_names": {
+    "range": [
+     "TextValue"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   },
+   "supervisor": {
+    "range": [
+     "Person"
+    ],
+    "domain": [
+     "Document"
+    ],
+    "predicate": "has_field",
+    "dev_count": 1
+   }
+  },
+  "field_vocabulary": "open_snake_case_label",
+  "source": "development references only; open vocabulary = snake_case of the printed label"
+ }
+}

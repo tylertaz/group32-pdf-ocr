@@ -1,0 +1,1 @@
+Your previous answer was not valid JSON in the required shape. Return the same triplets again as valid JSON only, exactly in this shape and with nothing else: {"triplets": [{"subject": "...", "subject_type": "...", "predicate": "...", "field": "...", "object": "...", "object_type": "...", "evidence": "...", "confidence": 0.0}]}

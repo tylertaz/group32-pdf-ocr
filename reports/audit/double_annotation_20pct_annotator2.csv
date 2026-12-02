@@ -1,0 +1,686 @@
+item_id,dataset,split,synthetic,document_id,page,chunk_id,chunk_excerpt,subject,subject_type,predicate,field,object,object_type,evidence,confidence,label,notes
+1,strata,development,True,DOC-C-1001-FNOL-SCAN,1,DOC-C-1001-FNOL-SCAN:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL
+[[Meridian Mutual Insurance SE]]
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1001
+Policy number HH-0000030
+Line of business Household
+Date of loss 24/04/2024
+Date reported 24/04/2…",C-1001,Claim,has_field,insurer,Meridian Mutual Insurance SE,Insurer,Meridian Mutual Insurance SE,0.9,,
+2,strata,development,True,DOC-C-1001-FNOL-SCAN,1,DOC-C-1001-FNOL-SCAN:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL
+Meridian Mutual Insurance SE
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1001
+[[Policy number HH-0000030]]
+Line of business Household
+Date of loss 24/04/2024
+Date reported 24/04/2024
+Cause of loss kitchen fire
+Claim status OPEN
+Current reserve €53,550.00
+Reporting P…",C-1001,Claim,under_policy,policy_number,HH-0000030,Policy,Policy number HH-0000030,0.95,,
+3,strata,development,True,DOC-C-1001-FNOL-SCAN,1,DOC-C-1001-FNOL-SCAN:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL
+Meridian Mutual Insurance SE
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1001
+Policy number HH-0000030
+[[Line of business Household]]
+Date of loss 24/04/2024
+Date reported 24/04/2024
+Cause of loss kitchen fire
+Claim status OPEN
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualand…",C-1001,Claim,has_field,line_of_business,Household,TextValue,Line of business Household,0.95,,
+4,strata,development,True,DOC-C-1001-FNOL-SCAN,1,DOC-C-1001-FNOL-SCAN:p1:c1,"…UTUAL (FICTIONAL
+Meridian Mutual Insurance SE
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1001
+Policy number HH-0000030
+Line of business Household
+[[Date of loss 24/04/2024]]
+Date reported 24/04/2024
+Cause of loss kitchen fire
+Claim status OPEN
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 058…",C-1001,Claim,has_field,loss_date,24/04/2024,Date,Date of loss 24/04/2024,0.95,,
+5,strata,development,True,DOC-C-1001-FNOL-SCAN,1,DOC-C-1001-FNOL-SCAN:p1:c1,"…n Mutual Insurance SE
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1001
+Policy number HH-0000030
+Line of business Household
+Date of loss 24/04/2024
+[[Date reported 24/04/2024]]
+Cause of loss kitchen fire
+Claim status OPEN
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Email habbagnaleG…",C-1001,Claim,has_field,reported_date,24/04/2024,Date,Date reported 24/04/2024,0.95,,
+6,strata,development,True,DOC-C-1001-FNOL-SCAN,1,DOC-C-1001-FNOL-SCAN:p1:c1,"…st Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1001
+Policy number HH-0000030
+Line of business Household
+Date of loss 24/04/2024
+Date reported 24/04/2024
+[[Cause of loss kitchen fire]]
+Claim status OPEN
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Email habbagnaleG@example.net
+Assigned adjus…",C-1001,Claim,has_field,loss_cause,kitchen fire,TextValue,Cause of loss kitchen fire,0.95,,
+7,strata,development,True,DOC-C-1001-FNOL-SCAN,1,DOC-C-1001-FNOL-SCAN:p1:c1,"…aim Summary
+Claim number C-1001
+Policy number HH-0000030
+Line of business Household
+Date of loss 24/04/2024
+Date reported 24/04/2024
+Cause of loss kitchen fire
+[[Claim status OPEN]]
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Email habbagnaleG@example.net
+Assigned adjuster Camilla Asmund…",C-1001,Claim,has_field,claim_status,OPEN,TextValue,Claim status OPEN,0.95,,
+8,strata,development,True,DOC-C-1001-FNOL-SCAN,1,DOC-C-1001-FNOL-SCAN:p1:c1,"…number C-1001
+Policy number HH-0000030
+Line of business Household
+Date of loss 24/04/2024
+Date reported 24/04/2024
+Cause of loss kitchen fire
+Claim status OPEN
+[[Current reserve €53,550.00]]
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Email habbagnaleG@example.net
+Assigned adjuster Camilla Asmundo-Leone (motor physical dam…",C-1001,Claim,has_field,reserve_amount,"€53,550.00",Money,"Current reserve €53,550.00",0.95,,
+9,strata,development,True,DOC-C-1001-FNOL-SCAN,1,DOC-C-1001-FNOL-SCAN:p1:c1,"… of business Household
+Date of loss 24/04/2024
+Date reported 24/04/2024
+Cause of loss kitchen fire
+Claim status OPEN
+Current reserve €53,550.00
+Reporting Party
+[[Insured Franco Gualandi-Battisti]]
+Phone +39 0587615958
+Email habbagnaleG@example.net
+Assigned adjuster Camilla Asmundo-Leone (motor physical damage)
+Description of Loss
+On 24/04/2024, the insur…",C-1001,Claim,has_field,insured_person,Franco Gualandi-Battisti,Person,Insured Franco Gualandi-Battisti,0.95,,
+10,strata,development,True,DOC-C-1001-FNOL-SCAN,1,DOC-C-1001-FNOL-SCAN:p1:c1,"…ss 24/04/2024
+Date reported 24/04/2024
+Cause of loss kitchen fire
+Claim status OPEN
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+[[Phone +39 0587615958]]
+Email habbagnaleG@example.net
+Assigned adjuster Camilla Asmundo-Leone (motor physical damage)
+Description of Loss
+On 24/04/2024, the insured reported a loss in…",C-1001,Claim,has_field,phone,+39 0587615958,Identifier,Phone +39 0587615958,0.95,,
+11,strata,development,True,DOC-C-1001-FNOL-SCAN,1,DOC-C-1001-FNOL-SCAN:p1:c1,"…ported 24/04/2024
+Cause of loss kitchen fire
+Claim status OPEN
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+[[Email habbagnaleG@example.net]]
+Assigned adjuster Camilla Asmundo-Leone (motor physical damage)
+Description of Loss
+On 24/04/2024, the insured reported a loss involving kitchen fire under Hou…",C-1001,Claim,has_field,email,habbagnaleG@example.net,Identifier,Email habbagnaleG@example.net,0.95,,
+12,strata,development,True,DOC-C-1001-FNOL-SCAN,1,DOC-C-1001-FNOL-SCAN:p1:c1,"…s kitchen fire
+Claim status OPEN
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Email habbagnaleG@example.net
+[[Assigned adjuster Camilla Asmundo-Leone (motor physical damage)]]
+Description of Loss
+On 24/04/2024, the insured reported a loss involving kitchen fire under Household policy
+HH-0000030. The insured reports damage to the resi…",C-1001,Claim,has_field,adjuster,Camilla Asmundo-Leone,Person,Assigned adjuster Camilla Asmundo-Leone (motor physical damage),0.95,,
+13,strata,development,True,DOC-C-1001-FNOL,1,DOC-C-1001-FNOL:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+[[Meridian Mutual Insurance SE]]
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1001
+Policy number HH-0000030
+Line of business Household
+Date of loss 24/04/2024
+Date reported 24/04/2…",C-1001,Claim,has_field,insurer,Meridian Mutual Insurance SE,Insurer,Meridian Mutual Insurance SE,0.9,,
+14,strata,development,True,DOC-C-1001-FNOL,1,DOC-C-1001-FNOL:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1001
+[[Policy number HH-0000030]]
+Line of business Household
+Date of loss 24/04/2024
+Date reported 24/04/2024
+Cause of loss kitchen fire
+Claim status OPEN
+Current reserve €53,550.00
+Reporting P…",C-1001,Claim,under_policy,policy_number,HH-0000030,Policy,Policy number HH-0000030,0.95,,
+15,strata,development,True,DOC-C-1001-FNOL,1,DOC-C-1001-FNOL:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1001
+Policy number HH-0000030
+[[Line of business Household]]
+Date of loss 24/04/2024
+Date reported 24/04/2024
+Cause of loss kitchen fire
+Claim status OPEN
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualand…",C-1001,Claim,has_field,line_of_business,Household,TextValue,Line of business Household,0.95,,
+16,strata,development,True,DOC-C-1001-FNOL,1,DOC-C-1001-FNOL:p1:c1,"…TUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1001
+Policy number HH-0000030
+Line of business Household
+[[Date of loss 24/04/2024]]
+Date reported 24/04/2024
+Cause of loss kitchen fire
+Claim status OPEN
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 058…",C-1001,Claim,has_field,loss_date,24/04/2024,Date,Date of loss 24/04/2024,0.95,,
+17,strata,development,True,DOC-C-1001-FNOL,1,DOC-C-1001-FNOL:p1:c1,"…n Mutual Insurance SE
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1001
+Policy number HH-0000030
+Line of business Household
+Date of loss 24/04/2024
+[[Date reported 24/04/2024]]
+Cause of loss kitchen fire
+Claim status OPEN
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Email habbagnale@…",C-1001,Claim,has_field,reported_date,24/04/2024,Date,Date reported 24/04/2024,0.95,,
+18,strata,development,True,DOC-C-1001-FNOL,1,DOC-C-1001-FNOL:p1:c1,"…st Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1001
+Policy number HH-0000030
+Line of business Household
+Date of loss 24/04/2024
+Date reported 24/04/2024
+[[Cause of loss kitchen fire]]
+Claim status OPEN
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Email habbagnale@example.net
+Assigned adjust…",C-1001,Claim,has_field,loss_cause,kitchen fire,TextValue,Cause of loss kitchen fire,0.95,,
+19,strata,development,True,DOC-C-1001-FNOL,1,DOC-C-1001-FNOL:p1:c1,"…aim Summary
+Claim number C-1001
+Policy number HH-0000030
+Line of business Household
+Date of loss 24/04/2024
+Date reported 24/04/2024
+Cause of loss kitchen fire
+[[Claim status OPEN]]
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Email habbagnale@example.net
+Assigned adjuster Camilla Asmundo…",C-1001,Claim,has_field,claim_status,OPEN,TextValue,Claim status OPEN,0.95,,
+20,strata,development,True,DOC-C-1001-FNOL,1,DOC-C-1001-FNOL:p1:c1,"…number C-1001
+Policy number HH-0000030
+Line of business Household
+Date of loss 24/04/2024
+Date reported 24/04/2024
+Cause of loss kitchen fire
+Claim status OPEN
+[[Current reserve €53,550.00]]
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Email habbagnale@example.net
+Assigned adjuster Camilla Asmundo-Leone (motor physical dama…",C-1001,Claim,has_field,reserve_amount,"€53,550.00",Money,"Current reserve €53,550.00",0.95,,
+21,strata,development,True,DOC-C-1001-FNOL,1,DOC-C-1001-FNOL:p1:c1,"… of business Household
+Date of loss 24/04/2024
+Date reported 24/04/2024
+Cause of loss kitchen fire
+Claim status OPEN
+Current reserve €53,550.00
+Reporting Party
+[[Insured Franco Gualandi-Battisti]]
+Phone +39 0587615958
+Email habbagnale@example.net
+Assigned adjuster Camilla Asmundo-Leone (motor physical damage)
+Description of Loss
+On 24/04/2024, the insure…",C-1001,Claim,has_field,insured_person,Franco Gualandi-Battisti,Person,Insured Franco Gualandi-Battisti,0.95,,
+22,strata,development,True,DOC-C-1001-FNOL,1,DOC-C-1001-FNOL:p1:c1,"…ss 24/04/2024
+Date reported 24/04/2024
+Cause of loss kitchen fire
+Claim status OPEN
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+[[Phone +39 0587615958]]
+Email habbagnale@example.net
+Assigned adjuster Camilla Asmundo-Leone (motor physical damage)
+Description of Loss
+On 24/04/2024, the insured reported a loss inv…",C-1001,Claim,has_field,phone,+39 0587615958,Identifier,Phone +39 0587615958,0.95,,
+23,strata,development,True,DOC-C-1001-FNOL,1,DOC-C-1001-FNOL:p1:c1,"…ported 24/04/2024
+Cause of loss kitchen fire
+Claim status OPEN
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+[[Email habbagnale@example.net]]
+Assigned adjuster Camilla Asmundo-Leone (motor physical damage)
+Description of Loss
+On 24/04/2024, the insured reported a loss involving kitchen fire under Hou…",C-1001,Claim,has_field,email,habbagnale@example.net,Identifier,Email habbagnale@example.net,0.95,,
+24,strata,development,True,DOC-C-1001-FNOL,1,DOC-C-1001-FNOL:p1:c1,"…ss kitchen fire
+Claim status OPEN
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Email habbagnale@example.net
+[[Assigned adjuster Camilla Asmundo-Leone (motor physical damage)]]
+Description of Loss
+On 24/04/2024, the insured reported a loss involving kitchen fire under Household policy
+HH-0000030. The insured reports damage to the resi…",C-1001,Claim,has_field,adjuster,Camilla Asmundo-Leone,Person,Assigned adjuster Camilla Asmundo-Leone (motor physical damage),0.95,,
+25,strata,development,True,DOC-C-1002-FNOL,1,DOC-C-1002-FNOL:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+[[Meridian Mutual Insurance SE]]
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1002
+Policy number HH-0000030
+Line of business Household
+Date of loss 15/06/2024
+Date reported 24/06/2…",C-1002,Claim,has_field,insurer,Meridian Mutual Insurance SE,Insurer,Meridian Mutual Insurance SE,0.9,,
+26,strata,development,True,DOC-C-1002-FNOL,1,DOC-C-1002-FNOL:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1002
+[[Policy number HH-0000030]]
+Line of business Household
+Date of loss 15/06/2024
+Date reported 24/06/2024
+Cause of loss theft
+Claim status DENIED
+Current reserve €0.00
+Reporting Party
+Insur…",C-1002,Claim,under_policy,policy_number,HH-0000030,Policy,Policy number HH-0000030,0.95,,
+27,strata,development,True,DOC-C-1002-FNOL,1,DOC-C-1002-FNOL:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1002
+Policy number HH-0000030
+[[Line of business Household]]
+Date of loss 15/06/2024
+Date reported 24/06/2024
+Cause of loss theft
+Claim status DENIED
+Current reserve €0.00
+Reporting Party
+Insured Franco Gualandi-Battisti…",C-1002,Claim,has_field,line_of_business,Household,TextValue,Line of business Household,0.95,,
+28,strata,development,True,DOC-C-1002-FNOL,1,DOC-C-1002-FNOL:p1:c1,"…TUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1002
+Policy number HH-0000030
+Line of business Household
+[[Date of loss 15/06/2024]]
+Date reported 24/06/2024
+Cause of loss theft
+Claim status DENIED
+Current reserve €0.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Em…",C-1002,Claim,has_field,loss_date,15/06/2024,Date,Date of loss 15/06/2024,0.95,,
+29,strata,development,True,DOC-C-1002-FNOL,1,DOC-C-1002-FNOL:p1:c1,"…n Mutual Insurance SE
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1002
+Policy number HH-0000030
+Line of business Household
+Date of loss 15/06/2024
+[[Date reported 24/06/2024]]
+Cause of loss theft
+Claim status DENIED
+Current reserve €0.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Email habbagnale@example.ne…",C-1002,Claim,has_field,reported_date,24/06/2024,Date,Date reported 24/06/2024,0.95,,
+30,strata,development,True,DOC-C-1002-FNOL,1,DOC-C-1002-FNOL:p1:c1,"…st Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1002
+Policy number HH-0000030
+Line of business Household
+Date of loss 15/06/2024
+Date reported 24/06/2024
+[[Cause of loss theft]]
+Claim status DENIED
+Current reserve €0.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Email habbagnale@example.net
+Assigned adjuster …",C-1002,Claim,has_field,loss_cause,theft,TextValue,Cause of loss theft,0.95,,
+31,strata,development,True,DOC-C-1002-FNOL,1,DOC-C-1002-FNOL:p1:c1,"…NOL)
+Claim Summary
+Claim number C-1002
+Policy number HH-0000030
+Line of business Household
+Date of loss 15/06/2024
+Date reported 24/06/2024
+Cause of loss theft
+[[Claim status DENIED]]
+Current reserve €0.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Email habbagnale@example.net
+Assigned adjuster Raf van der Spaendon…",C-1002,Claim,has_field,claim_status,DENIED,TextValue,Claim status DENIED,0.95,,
+32,strata,development,True,DOC-C-1002-FNOL,1,DOC-C-1002-FNOL:p1:c1,"…laim number C-1002
+Policy number HH-0000030
+Line of business Household
+Date of loss 15/06/2024
+Date reported 24/06/2024
+Cause of loss theft
+Claim status DENIED
+[[Current reserve €0.00]]
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Email habbagnale@example.net
+Assigned adjuster Raf van der Spaendonc-van Bernicia (liabil…",C-1002,Claim,has_field,reserve_amount,€0.00,Money,Current reserve €0.00,0.95,,
+33,strata,development,True,DOC-C-1002-FNOL,1,DOC-C-1002-FNOL:p1:c1,"…00030
+Line of business Household
+Date of loss 15/06/2024
+Date reported 24/06/2024
+Cause of loss theft
+Claim status DENIED
+Current reserve €0.00
+Reporting Party
+[[Insured Franco Gualandi-Battisti]]
+Phone +39 0587615958
+Email habbagnale@example.net
+Assigned adjuster Raf van der Spaendonc-van Bernicia (liability)
+Description of Loss
+The insured contacted us…",C-1002,Claim,has_field,insured_person,Franco Gualandi-Battisti,Person,Insured Franco Gualandi-Battisti,0.95,,
+34,strata,development,True,DOC-C-1002-FNOL,1,DOC-C-1002-FNOL:p1:c1,"…Date of loss 15/06/2024
+Date reported 24/06/2024
+Cause of loss theft
+Claim status DENIED
+Current reserve €0.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+[[Phone +39 0587615958]]
+Email habbagnale@example.net
+Assigned adjuster Raf van der Spaendonc-van Bernicia (liability)
+Description of Loss
+The insured contacted us regarding theft that…",C-1002,Claim,has_field,phone,+39 0587615958,Identifier,Phone +39 0587615958,0.95,,
+35,strata,development,True,DOC-C-1002-FNOL,1,DOC-C-1002-FNOL:p1:c1,"…24
+Date reported 24/06/2024
+Cause of loss theft
+Claim status DENIED
+Current reserve €0.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+[[Email habbagnale@example.net]]
+Assigned adjuster Raf van der Spaendonc-van Bernicia (liability)
+Description of Loss
+The insured contacted us regarding theft that occurred on 15/06/2024, asso…",C-1002,Claim,has_field,email,habbagnale@example.net,Identifier,Email habbagnale@example.net,0.95,,
+36,strata,development,True,DOC-C-1002-FNOL,1,DOC-C-1002-FNOL:p1:c1,"…ause of loss theft
+Claim status DENIED
+Current reserve €0.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Email habbagnale@example.net
+[[Assigned adjuster Raf van der Spaendonc-van Bernicia (liability)]]
+Description of Loss
+The insured contacted us regarding theft that occurred on 15/06/2024, associated with Household
+policy HH-0000030. The insured reports dama…",C-1002,Claim,has_field,adjuster,Raf van der Spaendonc-van Bernicia,Person,Assigned adjuster Raf van der Spaendonc-van Bernicia (liability),0.95,,
+37,strata,development,True,DOC-C-1004-DENIAL,1,DOC-C-1004-DENIAL:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+[[Meridian Mutual Insurance SE]]
+Claims Department
+29/03/2023
+Niels Oda
+Jaydensingel 4, 1503ZU Winschoten, Netherlands
+Re: Determination on claim C-1004 under policy COM-0000039
+Dear Niels Oda…",C-1004,Claim,has_field,insurer,Meridian Mutual Insurance SE,Insurer,Meridian Mutual Insurance SE,0.9,,
+38,strata,development,True,DOC-C-1004-DENIAL,1,DOC-C-1004-DENIAL:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+Claims Department
+[[29/03/2023]]
+Niels Oda
+Jaydensingel 4, 1503ZU Winschoten, Netherlands
+Re: Determination on claim C-1004 under policy COM-0000039
+Dear Niels Oda,
+We have completed our revie…",C-1004,Claim,has_field,letter_date,29/03/2023,Date,29/03/2023,0.85,,
+39,strata,development,True,DOC-C-1004-DENIAL,1,DOC-C-1004-DENIAL:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+Claims Department
+29/03/2023
+[[Niels Oda]]
+Jaydensingel 4, 1503ZU Winschoten, Netherlands
+Re: Determination on claim C-1004 under policy COM-0000039
+Dear Niels Oda,
+We have completed our review of your …",C-1004,Claim,has_field,recipient,Niels Oda,Person,Niels Oda,0.8,,
+40,strata,development,True,DOC-C-1004-DENIAL,1,DOC-C-1004-DENIAL:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+Claims Department
+29/03/2023
+Niels Oda
+Jaydensingel 4, 1503ZU Winschoten, Netherlands
+[[Re: Determination on claim C-1004 under policy COM-0000039]]
+Dear Niels Oda,
+We have completed our review of your Commercial claim for the equipment breakdown loss reported to
+have occurred on 28/02/2023. After careful c…",C-1004,Claim,under_policy,policy_number,COM-0000039,Policy,Re: Determination on claim C-1004 under policy COM-0000039,0.95,,
+41,strata,development,True,DOC-C-1004-DENIAL,1,DOC-C-1004-DENIAL:p1:c1,"…s Oda
+Jaydensingel 4, 1503ZU Winschoten, Netherlands
+Re: Determination on claim C-1004 under policy COM-0000039
+Dear Niels Oda,
+We have completed our review of [[your Commercial claim for the equipment breakdown loss]] reported to
+have occurred on 28/02/2023. After careful consideration of the facts and the terms of your policy, we
+regret to inform you that this claim has bee…",C-1004,Claim,has_field,loss_cause_letter,equipment breakdown,TextValue,your Commercial claim for the equipment breakdown loss,0.85,,
+42,strata,development,True,DOC-C-1004-DENIAL,1,DOC-C-1004-DENIAL:p1:c1,"…n claim C-1004 under policy COM-0000039
+Dear Niels Oda,
+We have completed our review of your Commercial claim for the equipment breakdown loss reported to
+have [[occurred on 28/02/2023]]. After careful consideration of the facts and the terms of your policy, we
+regret to inform you that this claim has been denied.
+The basis for this determinati…",C-1004,Claim,has_field,loss_date,28/02/2023,Date,occurred on 28/02/2023,0.85,,
+43,strata,development,True,DOC-C-1004-DENIAL,1,DOC-C-1004-DENIAL:p1:c1,"…to
+have occurred on 28/02/2023. After careful consideration of the facts and the terms of your policy, we
+regret to inform you that this claim has been denied.
+[[The basis for this determination is that the loss occurred outside the effective period of coverage.]] This
+decision is made in accordance with the applicable provisions of your policy.
+If you believe this determination is in error or wish to provide additional …",C-1004,Claim,has_field,denial_reason,the loss occurred outside the effective period of coverage,TextValue,The basis for this determination is that the loss occurred outside the effective period of coverage.,0.85,,
+44,strata,development,True,DOC-C-1004-DENIAL,1,DOC-C-1004-DENIAL:p1:c1,"…ons of your policy.
+If you believe this determination is in error or wish to provide additional information, you may contact
+your adjuster to request a review.
+[[Sincerely,
+Dr. Ingrid Schacht]]
+Claims Adjuster, Meridian Mutual Insurance SE
+This document is synthetic and generated for retrieval/benchmark testing. No real person, business, or policy is …",C-1004,Claim,has_field,signing_adjuster,Dr. Ingrid Schacht,Person,"Sincerely,
+Dr. Ingrid Schacht",0.85,,
+45,strata,development,True,DOC-C-1009-SETTLEMENT-SCAN,1,DOC-C-1009-SETTLEMENT-SCAN:p1:c1,"[[Meridian Mutual Insurance SE]]
+Claims Department
+02/01/2024
+Darcy Corley
+74 Weaver Street, E09 8TCC Kane Ville, Ireland
+Re: Settlement of claim C-1009 under policy MOT-0000068
+Dear Darcy Cor…",C-1009,Claim,has_field,insurer,Meridian Mutual Insurance SE,Insurer,Meridian Mutual Insurance SE,0.9,,
+46,strata,development,True,DOC-C-1009-SETTLEMENT-SCAN,1,DOC-C-1009-SETTLEMENT-SCAN:p1:c1,"Meridian Mutual Insurance SE
+Claims Department
+[[02/01/2024]]
+Darcy Corley
+74 Weaver Street, E09 8TCC Kane Ville, Ireland
+Re: Settlement of claim C-1009 under policy MOT-0000068
+Dear Darcy Corley,
+WWe have completed our r…",C-1009,Claim,has_field,letter_date,02/01/2024,Date,02/01/2024,0.85,,
+47,strata,development,True,DOC-C-1009-SETTLEMENT-SCAN,1,DOC-C-1009-SETTLEMENT-SCAN:p1:c1,"Meridian Mutual Insurance SE
+Claims Department
+02/01/2024
+[[Darcy Corley]]
+74 Weaver Street, E09 8TCC Kane Ville, Ireland
+Re: Settlement of claim C-1009 under policy MOT-0000068
+Dear Darcy Corley,
+WWe have completed our review of your…",C-1009,Claim,has_field,recipient,Darcy Corley,Person,Darcy Corley,0.8,,
+48,strata,development,True,DOC-C-1009-SETTLEMENT-SCAN,1,DOC-C-1009-SETTLEMENT-SCAN:p1:c1,"Meridian Mutual Insurance SE
+Claims Department
+02/01/2024
+Darcy Corley
+74 Weaver Street, E09 8TCC Kane Ville, Ireland
+[[Re: Settlement of claim C-1009 under policy MOT-0000068]]
+Dear Darcy Corley,
+WWe have completed our review of your Motor claim for the theft loss that occurred on 30/11/2003 We
+are pleased to advise that your claim ha…",C-1009,Claim,under_policy,policy_number,MOT-0000068,Policy,Re: Settlement of claim C-1009 under policy MOT-0000068,0.95,,
+49,strata,development,True,DOC-C-1009-SETTLEMENT-SCAN,1,DOC-C-1009-SETTLEMENT-SCAN:p1:c1,"…rley
+74 Weaver Street, E09 8TCC Kane Ville, Ireland
+Re: Settlement of claim C-1009 under policy MOT-0000068
+Dear Darcy Corley,
+WWe have completed our review of [[your Motor claim for the theft loss]] that occurred on 30/11/2003 We
+are pleased to advise that your claim has been approved and resolved
+A cmtiement payment of €33,600.00 has been issued to you, n…",C-1009,Claim,has_field,loss_cause_letter,theft,TextValue,your Motor claim for the theft loss,0.85,,
+50,strata,development,True,DOC-C-1009-SETTLEMENT-SCAN,1,DOC-C-1009-SETTLEMENT-SCAN:p1:c1,"…e, Ireland
+Re: Settlement of claim C-1009 under policy MOT-0000068
+Dear Darcy Corley,
+WWe have completed our review of your Motor claim for the theft loss that [[occurred on 30/11/2003]] We
+are pleased to advise that your claim has been approved and resolved
+A cmtiement payment of €33,600.00 has been issued to you, net of your €1,000.00 policy …",C-1009,Claim,has_field,loss_date,30/11/2003,Date,occurred on 30/11/2003,0.85,,
+51,strata,development,True,DOC-C-1009-SETTLEMENT-SCAN,1,DOC-C-1009-SETTLEMENT-SCAN:p1:c1,"…68
+Dear Darcy Corley,
+WWe have completed our review of your Motor claim for the theft loss that occurred on 30/11/2003 We
+are pleased to advise that your claim [[has been approved and resolved]]
+A cmtiement payment of €33,600.00 has been issued to you, net of your €1,000.00 policy deductible
+Please allow several business days for processing
+IT you have…",C-1009,Claim,has_field,settlement_status,approved and resolved,TextValue,has been approved and resolved,0.85,,
+52,strata,development,True,DOC-C-1009-SETTLEMENT-SCAN,1,DOC-C-1009-SETTLEMENT-SCAN:p1:c1,"…r review of your Motor claim for the theft loss that occurred on 30/11/2003 We
+are pleased to advise that your claim has been approved and resolved
+A cmtiement [[payment of €33,600.00]] has been issued to you, net of your €1,000.00 policy deductible
+Please allow several business days for processing
+IT you have questions regarding this settleme…",C-1009,Claim,has_field,settlement_amount,"€33,600.00",Money,"payment of €33,600.00",0.9,,
+53,strata,development,True,DOC-C-1009-SETTLEMENT-SCAN,1,DOC-C-1009-SETTLEMENT-SCAN:p1:c1,"…s that occurred on 30/11/2003 We
+are pleased to advise that your claim has been approved and resolved
+A cmtiement payment of €33,600.00 has been issued to you, [[net of your €1,000.00 policy deductible]]
+Please allow several business days for processing
+IT you have questions regarding this settlement, please contact your adjuster
+Sincerely,
+Buenaventura de Bone…",C-1009,Claim,has_field,settlement_deductible,"€1,000.00",Money,"net of your €1,000.00 policy deductible",0.9,,
+54,strata,development,True,DOC-C-1009-SETTLEMENT-SCAN,1,DOC-C-1009-SETTLEMENT-SCAN:p1:c1,"…our €1,000.00 policy deductible
+Please allow several business days for processing
+IT you have questions regarding this settlement, please contact your adjuster
+[[Sincerely,
+Buenaventura de Bonet]]
+Claims Adjuster, Meridian Mutual Insurance SE",C-1009,Claim,has_field,signing_adjuster,Buenaventura de Bonet,Person,"Sincerely,
+Buenaventura de Bonet",0.85,,
+55,strata,development,True,DOC-C-1047-SETTLEMENT,1,DOC-C-1047-SETTLEMENT:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+[[Meridian Mutual Insurance SE]]
+Claims Department
+24/08/2024
+Tonino Impastato
+Strada Canevascini, 444, 39054 Loreo, Italy
+Re: Settlement of claim C-1047 under policy COM-0000012
+Dear Tonino I…",C-1047,Claim,has_field,insurer,Meridian Mutual Insurance SE,Insurer,Meridian Mutual Insurance SE,0.9,,
+56,strata,development,True,DOC-C-1047-SETTLEMENT,1,DOC-C-1047-SETTLEMENT:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+Claims Department
+[[24/08/2024]]
+Tonino Impastato
+Strada Canevascini, 444, 39054 Loreo, Italy
+Re: Settlement of claim C-1047 under policy COM-0000012
+Dear Tonino Impastato,
+We have completed o…",C-1047,Claim,has_field,letter_date,24/08/2024,Date,24/08/2024,0.85,,
+57,strata,development,True,DOC-C-1047-SETTLEMENT,1,DOC-C-1047-SETTLEMENT:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+Claims Department
+24/08/2024
+[[Tonino Impastato]]
+Strada Canevascini, 444, 39054 Loreo, Italy
+Re: Settlement of claim C-1047 under policy COM-0000012
+Dear Tonino Impastato,
+We have completed our review of your…",C-1047,Claim,has_field,recipient,Tonino Impastato,Person,Tonino Impastato,0.8,,
+58,strata,development,True,DOC-C-1047-SETTLEMENT,1,DOC-C-1047-SETTLEMENT:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+Claims Department
+24/08/2024
+Tonino Impastato
+Strada Canevascini, 444, 39054 Loreo, Italy
+[[Re: Settlement of claim C-1047 under policy COM-0000012]]
+Dear Tonino Impastato,
+We have completed our review of your Commercial claim for the water damage loss that occurred on
+24/07/2024. We are pleased to advise th…",C-1047,Claim,under_policy,policy_number,COM-0000012,Policy,Re: Settlement of claim C-1047 under policy COM-0000012,0.95,,
+59,strata,development,True,DOC-C-1047-SETTLEMENT,1,DOC-C-1047-SETTLEMENT:p1:c1,"…tato
+Strada Canevascini, 444, 39054 Loreo, Italy
+Re: Settlement of claim C-1047 under policy COM-0000012
+Dear Tonino Impastato,
+We have completed our review of [[your Commercial claim for the water damage loss]] that occurred on
+24/07/2024. We are pleased to advise that your claim has been approved and resolved.
+A settlement payment of €44,700.00 has been issued to you…",C-1047,Claim,has_field,loss_cause_letter,water damage,TextValue,your Commercial claim for the water damage loss,0.85,,
+60,strata,development,True,DOC-C-1047-SETTLEMENT,1,DOC-C-1047-SETTLEMENT:p1:c1,"…Settlement of claim C-1047 under policy COM-0000012
+Dear Tonino Impastato,
+We have completed our review of your Commercial claim for the water damage loss that [[occurred on
+24/07/2024]]. We are pleased to advise that your claim has been approved and resolved.
+A settlement payment of €44,700.00 has been issued to you, net of your €2,500.00 poli…",C-1047,Claim,has_field,loss_date,24/07/2024,Date,"occurred on
+24/07/2024",0.85,,
+61,strata,development,True,DOC-C-1047-SETTLEMENT,1,DOC-C-1047-SETTLEMENT:p1:c1,"…mpastato,
+We have completed our review of your Commercial claim for the water damage loss that occurred on
+24/07/2024. We are pleased to advise that your claim [[has been approved and resolved]].
+A settlement payment of €44,700.00 has been issued to you, net of your €2,500.00 policy deductible.
+Please allow several business days for processing.
+If you …",C-1047,Claim,has_field,settlement_status,approved and resolved,TextValue,has been approved and resolved,0.85,,
+62,strata,development,True,DOC-C-1047-SETTLEMENT,1,DOC-C-1047-SETTLEMENT:p1:c1,"…r Commercial claim for the water damage loss that occurred on
+24/07/2024. We are pleased to advise that your claim has been approved and resolved.
+A settlement [[payment of €44,700.00]] has been issued to you, net of your €2,500.00 policy deductible.
+Please allow several business days for processing.
+If you have questions regarding this settle…",C-1047,Claim,has_field,settlement_amount,"€44,700.00",Money,"payment of €44,700.00",0.9,,
+63,strata,development,True,DOC-C-1047-SETTLEMENT,1,DOC-C-1047-SETTLEMENT:p1:c1,"…hat occurred on
+24/07/2024. We are pleased to advise that your claim has been approved and resolved.
+A settlement payment of €44,700.00 has been issued to you, [[net of your €2,500.00 policy deductible]].
+Please allow several business days for processing.
+If you have questions regarding this settlement, please contact your adjuster.
+Sincerely,
+Ileana Antón-Andr…",C-1047,Claim,has_field,settlement_deductible,"€2,500.00",Money,"net of your €2,500.00 policy deductible",0.9,,
+64,strata,development,True,DOC-C-1047-SETTLEMENT,1,DOC-C-1047-SETTLEMENT:p1:c1,"… €2,500.00 policy deductible.
+Please allow several business days for processing.
+If you have questions regarding this settlement, please contact your adjuster.
+[[Sincerely,
+Ileana Antón-Andrés]]
+Claims Adjuster, Meridian Mutual Insurance SE
+This document is synthetic and generated for retrieval/benchmark testing. No real person, business, or policy is …",C-1047,Claim,has_field,signing_adjuster,Ileana Antón-Andrés,Person,"Sincerely,
+Ileana Antón-Andrés",0.85,,
+65,massmutual,development,False,massmutual-proposal,1,massmutual-proposal:p1:c1,"% MassMutual
+- MassMutual@WORK
+Group Insurance Proposal for
+Optima Payroll Services
+Group Whole Life Insurance Presented By: Brandon DiCesare
+[[Situs State: New York]]",MassMutual,Document,has_field,situs_state,New York,TextValue,Situs State: New York,0.95,,

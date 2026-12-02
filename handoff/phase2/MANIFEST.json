@@ -1,0 +1,24 @@
+{
+ "contract_version": "0.1-proposed",
+ "created": "2026-11-26T13:55:43-0700",
+ "files": {
+  "rejected_triplets.jsonl": {
+   "records": 25,
+   "sha256": "62e627efdf347ef8f579a4dc9b387887d2806461153a132bc7243d5922a6fc9e"
+  },
+  "triplets_baseline_v0.jsonl": {
+   "records": 457,
+   "sha256": "83057825ea345d5200377af78f3e9dc76886810b0bfd794cd081fa97a6c89fe6"
+  },
+  "triplets_baseline_v0_rejected.jsonl": {
+   "records": 25,
+   "sha256": "62e627efdf347ef8f579a4dc9b387887d2806461153a132bc7243d5922a6fc9e"
+  },
+  "triplets_validated.jsonl": {
+   "records": 457,
+   "sha256": "83057825ea345d5200377af78f3e9dc76886810b0bfd794cd081fa97a6c89fe6"
+  }
+ },
+ "freeze_sha256": "362a1e87fe9f59efad1c25472161e3eee6762c63c5ddc38d5359cce15cdf1cf0",
+ "phase1_zip_sha256": "205706b415c057070a4edf75cf1662d615acf0b05ea61b8872839b9b0bc0e6b7"
+}

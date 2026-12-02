@@ -1,0 +1,405 @@
+{
+ "version": 1,
+ "source": "development chunks only",
+ "fewshot_chunks": [
+  "DOC-C-1047-FNOL:p1:c1",
+  "DOC-COM-0000012-SCHEDULE:p1:c1",
+  "DOC-C-1005-SETTLEMENT:p1:c1"
+ ],
+ "examples": [
+  {
+   "chunk_id": "DOC-C-1047-FNOL:p1:c1",
+   "dataset": "strata",
+   "split": "development",
+   "text": "SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)\nMeridian Mutual Insurance SE\nFirst Notice of Loss (FNOL)\nClaim Summary\nClaim number C-1047\nPolicy number COM-0000012\nLine of business Commercial\nDate of loss 24/07/2024\nDate reported 25/07/2024\nCause of loss water damage\nClaim status CLOSED\nCurrent reserve €0.00\nReporting Party\nInsured Tonino Impastato\nPhone 0541278491\nEmail mauriliobombieri@example.org\nAssigned adjuster Ileana Antón-Andrés (liability)\nDescription of Loss\nOn 24/07/2024, the insured reported a loss involving water damage under Commercial policy\nCOM-0000012. The insured reports damage at the business premises and possible interruption of\noperations. A claim has been established for review by the assigned adjuster.\nThis document is synthetic and generated for retrieval/benchmark testing. No real person, business, or policy is described.\nSYNTHETIC — Meridian Mutual (fictional) · not a real insurance document Page 1 of 1",
+   "triplets": [
+    {
+     "subject": "C-1047",
+     "subject_type": "Claim",
+     "predicate": "has_field",
+     "field": "insurer",
+     "object": "Meridian Mutual Insurance SE",
+     "object_type": "Insurer",
+     "evidence": "Meridian Mutual Insurance SE",
+     "confidence": 0.95
+    },
+    {
+     "subject": "C-1047",
+     "subject_type": "Claim",
+     "predicate": "under_policy",
+     "field": "policy_number",
+     "object": "COM-0000012",
+     "object_type": "Policy",
+     "evidence": "Policy number COM-0000012",
+     "confidence": 0.95
+    },
+    {
+     "subject": "C-1047",
+     "subject_type": "Claim",
+     "predicate": "has_field",
+     "field": "line_of_business",
+     "object": "Commercial",
+     "object_type": "TextValue",
+     "evidence": "Line of business Commercial",
+     "confidence": 0.95
+    },
+    {
+     "subject": "C-1047",
+     "subject_type": "Claim",
+     "predicate": "has_field",
+     "field": "insured_person",
+     "object": "Tonino Impastato",
+     "object_type": "Person",
+     "evidence": "Insured Tonino Impastato",
+     "confidence": 0.95
+    },
+    {
+     "subject": "C-1047",
+     "subject_type": "Claim",
+     "predicate": "has_field",
+     "field": "loss_date",
+     "object": "24/07/2024",
+     "object_type": "Date",
+     "evidence": "Date of loss 24/07/2024",
+     "confidence": 0.95
+    },
+    {
+     "subject": "C-1047",
+     "subject_type": "Claim",
+     "predicate": "has_field",
+     "field": "reported_date",
+     "object": "25/07/2024",
+     "object_type": "Date",
+     "evidence": "Date reported 25/07/2024",
+     "confidence": 0.95
+    },
+    {
+     "subject": "C-1047",
+     "subject_type": "Claim",
+     "predicate": "has_field",
+     "field": "loss_cause",
+     "object": "water damage",
+     "object_type": "TextValue",
+     "evidence": "Cause of loss water damage",
+     "confidence": 0.95
+    },
+    {
+     "subject": "C-1047",
+     "subject_type": "Claim",
+     "predicate": "has_field",
+     "field": "claim_status",
+     "object": "CLOSED",
+     "object_type": "TextValue",
+     "evidence": "Claim status CLOSED",
+     "confidence": 0.95
+    },
+    {
+     "subject": "C-1047",
+     "subject_type": "Claim",
+     "predicate": "has_field",
+     "field": "reserve_amount",
+     "object": "€0.00",
+     "object_type": "Money",
+     "evidence": "Current reserve €0.00",
+     "confidence": 0.95
+    },
+    {
+     "subject": "C-1047",
+     "subject_type": "Claim",
+     "predicate": "has_field",
+     "field": "adjuster",
+     "object": "Ileana Antón-Andrés",
+     "object_type": "Person",
+     "evidence": "Assigned adjuster Ileana Antón-Andrés (liability)",
+     "confidence": 0.95
+    },
+    {
+     "subject": "C-1047",
+     "subject_type": "Claim",
+     "predicate": "has_field",
+     "field": "phone",
+     "object": "0541278491",
+     "object_type": "Identifier",
+     "evidence": "Phone 0541278491",
+     "confidence": 0.95
+    },
+    {
+     "subject": "C-1047",
+     "subject_type": "Claim",
+     "predicate": "has_field",
+     "field": "email",
+     "object": "mauriliobombieri@example.org",
+     "object_type": "Identifier",
+     "evidence": "Email mauriliobombieri@example.org",
+     "confidence": 0.95
+    }
+   ]
+  },
+  {
+   "chunk_id": "DOC-COM-0000012-SCHEDULE:p1:c1",
+   "dataset": "strata",
+   "split": "development",
+   "text": "SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)\nMeridian Mutual Insurance SE\nCommercial Policy — Coverage Schedule\nCoverage Schedule — Policy COM-0000012\nNamed insured Tonino Impastato\nPolicy period 14/10/2023 to 13/10/2024\nAnnual premium €2,815.00\nDeductible (per occurrence) €2,500.00\nSchedule of Coverages\nCoverage Limit of insurance Deductible\nBuilding €2,000,000.00 €2,500.00\nBusiness personal property €250,000.00 €2,500.00\nGeneral liability aggregate €2,000,000.00 €2,500.00\nThis document is synthetic and generated for retrieval/benchmark testing. No real person, business, or policy is described.\nSYNTHETIC — Meridian Mutual (fictional) · not a real insurance document Page 1 of 1",
+   "triplets": [
+    {
+     "subject": "COM-0000012",
+     "subject_type": "Policy",
+     "predicate": "has_field",
+     "field": "insurer",
+     "object": "Meridian Mutual Insurance SE",
+     "object_type": "Insurer",
+     "evidence": "Meridian Mutual Insurance SE",
+     "confidence": 0.95
+    },
+    {
+     "subject": "COM-0000012",
+     "subject_type": "Policy",
+     "predicate": "has_field",
+     "field": "insured_person",
+     "object": "Tonino Impastato",
+     "object_type": "Person",
+     "evidence": "Named insured Tonino Impastato",
+     "confidence": 0.95
+    },
+    {
+     "subject": "COM-0000012",
+     "subject_type": "Policy",
+     "predicate": "has_field",
+     "field": "annual_premium",
+     "object": "€2,815.00",
+     "object_type": "Money",
+     "evidence": "Annual premium €2,815.00",
+     "confidence": 0.95
+    },
+    {
+     "subject": "COM-0000012",
+     "subject_type": "Policy",
+     "predicate": "has_field",
+     "field": "deductible",
+     "object": "€2,500.00",
+     "object_type": "Money",
+     "evidence": "Deductible (per occurrence) €2,500.00",
+     "confidence": 0.95
+    },
+    {
+     "subject": "COM-0000012",
+     "subject_type": "Policy",
+     "predicate": "has_field",
+     "field": "effective_date",
+     "object": "14/10/2023",
+     "object_type": "Date",
+     "evidence": "Policy period 14/10/2023 to 13/10/2024",
+     "confidence": 0.95
+    },
+    {
+     "subject": "COM-0000012",
+     "subject_type": "Policy",
+     "predicate": "has_field",
+     "field": "expiry_date",
+     "object": "13/10/2024",
+     "object_type": "Date",
+     "evidence": "Policy period 14/10/2023 to 13/10/2024",
+     "confidence": 0.95
+    },
+    {
+     "subject": "COM-0000012",
+     "subject_type": "Policy",
+     "predicate": "provides_coverage",
+     "field": "coverage:Building",
+     "object": "Building",
+     "object_type": "Coverage",
+     "evidence": "Building €2,000,000.00 €2,500.00",
+     "confidence": 0.95
+    },
+    {
+     "subject": "Building",
+     "subject_type": "Coverage",
+     "predicate": "limit",
+     "field": "limit:Building",
+     "object": "€2,000,000.00",
+     "object_type": "Money",
+     "evidence": "Building €2,000,000.00 €2,500.00",
+     "confidence": 0.95
+    },
+    {
+     "subject": "Building",
+     "subject_type": "Coverage",
+     "predicate": "deductible",
+     "field": "coverage_deductible:Building",
+     "object": "€2,500.00",
+     "object_type": "Money",
+     "evidence": "Deductible (per occurrence) €2,500.00",
+     "confidence": 0.95
+    },
+    {
+     "subject": "COM-0000012",
+     "subject_type": "Policy",
+     "predicate": "provides_coverage",
+     "field": "coverage:Business personal property",
+     "object": "Business personal property",
+     "object_type": "Coverage",
+     "evidence": "Business personal property €250,000.00 €2,500.00",
+     "confidence": 0.95
+    },
+    {
+     "subject": "Business personal property",
+     "subject_type": "Coverage",
+     "predicate": "limit",
+     "field": "limit:Business personal property",
+     "object": "€250,000.00",
+     "object_type": "Money",
+     "evidence": "Business personal property €250,000.00 €2,500.00",
+     "confidence": 0.95
+    },
+    {
+     "subject": "Business personal property",
+     "subject_type": "Coverage",
+     "predicate": "deductible",
+     "field": "coverage_deductible:Business personal property",
+     "object": "€2,500.00",
+     "object_type": "Money",
+     "evidence": "Deductible (per occurrence) €2,500.00",
+     "confidence": 0.95
+    },
+    {
+     "subject": "COM-0000012",
+     "subject_type": "Policy",
+     "predicate": "provides_coverage",
+     "field": "coverage:General liability aggregate",
+     "object": "General liability aggregate",
+     "object_type": "Coverage",
+     "evidence": "General liability aggregate €2,000,000.00 €2,500.00",
+     "confidence": 0.95
+    },
+    {
+     "subject": "General liability aggregate",
+     "subject_type": "Coverage",
+     "predicate": "limit",
+     "field": "limit:General liability aggregate",
+     "object": "€2,000,000.00",
+     "object_type": "Money",
+     "evidence": "Building €2,000,000.00 €2,500.00",
+     "confidence": 0.95
+    },
+    {
+     "subject": "General liability aggregate",
+     "subject_type": "Coverage",
+     "predicate": "deductible",
+     "field": "coverage_deductible:General liability aggregate",
+     "object": "€2,500.00",
+     "object_type": "Money",
+     "evidence": "Deductible (per occurrence) €2,500.00",
+     "confidence": 0.95
+    }
+   ]
+  },
+  {
+   "chunk_id": "DOC-C-1005-SETTLEMENT:p1:c1",
+   "dataset": "strata",
+   "split": "development",
+   "text": "SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)\nMeridian Mutual Insurance SE\nClaims Department\n14/03/2024\nDanny Mahedy\n41 McCaul Street, Y42CE4X Bernard Ville, Ireland\nRe: Settlement of claim C-1005 under policy MOT-0000117\nDear Danny Mahedy,\nWe have completed our review of your Motor claim for the hail damage loss that occurred on\n03/02/2024. We are pleased to advise that your claim has been approved and resolved.\nA settlement payment of €2,900.00 has been issued to you, net of your €500.00 policy deductible.\nPlease allow several business days for processing.\nIf you have questions regarding this settlement, please contact your adjuster.\nSincerely,\nBuenaventura de Bonet\nClaims Adjuster, Meridian Mutual Insurance SE\nThis document is synthetic and generated for retrieval/benchmark testing. No real person, business, or policy is described.\nSYNTHETIC — Meridian Mutual (fictional) · not a real insurance document Page 1 of 1",
+   "triplets": [
+    {
+     "subject": "C-1005",
+     "subject_type": "Claim",
+     "predicate": "has_field",
+     "field": "insurer",
+     "object": "Meridian Mutual Insurance SE",
+     "object_type": "Insurer",
+     "evidence": "Meridian Mutual Insurance SE",
+     "confidence": 0.95
+    },
+    {
+     "subject": "C-1005",
+     "subject_type": "Claim",
+     "predicate": "under_policy",
+     "field": "policy_number",
+     "object": "MOT-0000117",
+     "object_type": "Policy",
+     "evidence": "Re: Settlement of claim C-1005 under policy MOT-0000117",
+     "confidence": 0.95
+    },
+    {
+     "subject": "C-1005",
+     "subject_type": "Claim",
+     "predicate": "has_field",
+     "field": "loss_date",
+     "object": "03/02/2024",
+     "object_type": "Date",
+     "evidence": "03/02/2024. We are pleased to advise that your claim has been approved and resolved.",
+     "confidence": 0.95
+    },
+    {
+     "subject": "C-1005",
+     "subject_type": "Claim",
+     "predicate": "has_field",
+     "field": "letter_date",
+     "object": "14/03/2024",
+     "object_type": "Date",
+     "evidence": "14/03/2024",
+     "confidence": 0.95
+    },
+    {
+     "subject": "C-1005",
+     "subject_type": "Claim",
+     "predicate": "has_field",
+     "field": "recipient",
+     "object": "Danny Mahedy",
+     "object_type": "Person",
+     "evidence": "Danny Mahedy",
+     "confidence": 0.95
+    },
+    {
+     "subject": "C-1005",
+     "subject_type": "Claim",
+     "predicate": "has_field",
+     "field": "signing_adjuster",
+     "object": "Buenaventura de Bonet",
+     "object_type": "Person",
+     "evidence": "Buenaventura de Bonet",
+     "confidence": 0.95
+    },
+    {
+     "subject": "C-1005",
+     "subject_type": "Claim",
+     "predicate": "has_field",
+     "field": "loss_cause_letter",
+     "object": "hail damage",
+     "object_type": "TextValue",
+     "evidence": "We have completed our review of your Motor claim for the hail damage loss that occurred on",
+     "confidence": 0.95
+    },
+    {
+     "subject": "C-1005",
+     "subject_type": "Claim",
+     "predicate": "has_field",
+     "field": "settlement_amount",
+     "object": "€2,900.00",
+     "object_type": "Money",
+     "evidence": "A settlement payment of €2,900.00 has been issued to you, net of your €500.00 policy deductible.",
+     "confidence": 0.95
+    },
+    {
+     "subject": "C-1005",
+     "subject_type": "Claim",
+     "predicate": "has_field",
+     "field": "settlement_deductible",
+     "object": "€500.00",
+     "object_type": "Money",
+     "evidence": "A settlement payment of €2,900.00 has been issued to you, net of your €500.00 policy deductible.",
+     "confidence": 0.95
+    },
+    {
+     "subject": "C-1005",
+     "subject_type": "Claim",
+     "predicate": "has_field",
+     "field": "settlement_status",
+     "object": "approved and resolved",
+     "object_type": "TextValue",
+     "evidence": "03/02/2024. We are pleased to advise that your claim has been approved and resolved.",
+     "confidence": 0.95
+    }
+   ]
+  }
+ ]
+}

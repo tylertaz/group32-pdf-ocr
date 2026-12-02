@@ -1,0 +1,22 @@
+{
+ "accepted_sample_by_dataset": {
+  "massmutual": 5,
+  "strata": 95
+ },
+ "double_annotation_chunks": [
+  "DOC-C-1004-DENIAL:p1:c1",
+  "DOC-C-1009-SETTLEMENT-SCAN:p1:c1",
+  "DOC-C-1047-SETTLEMENT:p1:c1",
+  "DOC-C-1001-FNOL-SCAN:p1:c1",
+  "DOC-C-1001-FNOL:p1:c1",
+  "DOC-C-1002-FNOL:p1:c1",
+  "massmutual-proposal:p1:c1",
+  "funsd-0000971160:p1:c1"
+ ],
+ "double_annotation_items": 65,
+ "instructions": "Label each row independently from the chunk excerpt only. supported = stated in the evidence; inferable = follows from the page but not stated in the span; unsupported = not supported by the page. Do not look at the other annotator's file.",
+ "labels": "supported / inferable / unsupported",
+ "method": "baseline",
+ "seed": 32,
+ "status": "labels pending (to be filled by team members)"
+}

@@ -1,0 +1,1038 @@
+item_id,dataset,split,synthetic,document_id,page,chunk_id,chunk_excerpt,subject,subject_type,predicate,field,object,object_type,evidence,confidence,label,notes
+1,strata,development,True,DOC-C-1000-FNOL,1,DOC-C-1000-FNOL:p1:c1,"…e of business Commercial
+Date of loss 05/12/2023
+Date reported 05/12/2023
+Cause of loss slip-and-fall
+Claim status CLOSED
+Current reserve €0.00
+Reporting Party
+[[Insured Graciano Solé]]
+Phone +34987 451 462
+Email carolina01@example.net
+Assigned adjuster Albano Llopis Hierro (liability)
+Description of Loss
+The insured contacted us regarding sli…",C-1000,Claim,has_field,insured_person,Graciano Solé,Person,Insured Graciano Solé,0.95,,
+2,strata,development,True,DOC-C-1001-FNOL-SCAN,1,DOC-C-1001-FNOL-SCAN:p1:c1,"…st Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1001
+Policy number HH-0000030
+Line of business Household
+Date of loss 24/04/2024
+Date reported 24/04/2024
+[[Cause of loss kitchen fire]]
+Claim status OPEN
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Email habbagnaleG@example.net
+Assigned adjus…",C-1001,Claim,has_field,loss_cause,kitchen fire,TextValue,Cause of loss kitchen fire,0.95,,
+3,strata,development,True,DOC-C-1009-SETTLEMENT,1,DOC-C-1009-SETTLEMENT:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+[[Meridian Mutual Insurance SE]]
+Claims Department
+02/01/2024
+Darcy Corley
+74 Weaver Street, E09 8TCC Kane Ville, Ireland
+Re: Settlement of claim C-1009 under policy MOT-0000068
+Dear Darcy Cor…",C-1009,Claim,has_field,insurer,Meridian Mutual Insurance SE,Insurer,Meridian Mutual Insurance SE,0.9,,
+4,strata,development,True,DOC-C-1009-SETTLEMENT-SCAN,1,DOC-C-1009-SETTLEMENT-SCAN:p1:c1,"…our €1,000.00 policy deductible
+Please allow several business days for processing
+IT you have questions regarding this settlement, please contact your adjuster
+[[Sincerely,
+Buenaventura de Bonet]]
+Claims Adjuster, Meridian Mutual Insurance SE",C-1009,Claim,has_field,signing_adjuster,Buenaventura de Bonet,Person,"Sincerely,
+Buenaventura de Bonet",0.85,,
+5,strata,development,True,DOC-C-1001-FNOL-SCAN,1,DOC-C-1001-FNOL-SCAN:p1:c1,"…aim Summary
+Claim number C-1001
+Policy number HH-0000030
+Line of business Household
+Date of loss 24/04/2024
+Date reported 24/04/2024
+Cause of loss kitchen fire
+[[Claim status OPEN]]
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Email habbagnaleG@example.net
+Assigned adjuster Camilla Asmund…",C-1001,Claim,has_field,claim_status,OPEN,TextValue,Claim status OPEN,0.95,,
+6,strata,development,True,DOC-C-1004-DENIAL-SCAN,1,DOC-C-1004-DENIAL-SCAN:p1:c1,"…ons of your policy.
+If you believe this determination is in error or wish to provide additional information, you may contact
+your adjuster to request a review.
+[[Sincerely,
+Dr. Ingrid Schacht]]
+Claims Adjuster, Meridian Mutual Insurance SE",C-1004,Claim,has_field,signing_adjuster,Dr. Ingrid Schacht,Person,"Sincerely,
+Dr. Ingrid Schacht",0.85,,
+7,strata,development,True,DOC-C-1047-FNOL-SCAN,1,DOC-C-1047-FNOL-SCAN:p1:c1,"…ONAL) ]
+Meridian Mutual Insurance SE
+First Notice of Loss (FNOL)
+—_— ss
+Claim Summary
+Claim number C-1047
+Policy number COM-0000012
+Line of business Commercial
+[[Date of loss 24/07/2024]]
+Date reported 25/07/2024
+Cause of loss water damage
+Claim status CLOSED
+Current reserve €0.00
+Reporting Party
+Insured Tonino Impastato
+Phone 0541278491
+Email m…",C-1047,Claim,has_field,loss_date,24/07/2024,Date,Date of loss 24/07/2024,0.95,,
+8,strata,test,True,DOC-HH-0000005-DEC,1,DOC-HH-0000005-DEC:p1:c1,"…d 10/01/2024 to 09/01/2025
+Producing agent Colm Davis — Tormey Insurance Group
+Annual premium €2,000.00
+Deductible €5,000.00
+Limits of Insurance
+Coverage Limit
+[[Dwelling (Coverage A) €350,000.00]]
+Personal property (Coverage C) €175,000.00
+Personal liability €100,000.00
+Endorsements
+SCHEDULED_PROP, SERVICE_LINE
+The full policy contract, endorsement sched…",HH-0000005,Policy,provides_coverage,coverage:Dwelling (Coverage A),Dwelling (Coverage A),Coverage,"Dwelling (Coverage A) €350,000.00",0.9,,
+9,strata,test,True,DOC-HH-0000005-DEC,1,DOC-HH-0000005-DEC:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+[[Meridian Mutual Insurance SE]]
+Household Policy — Declarations
+Policy Declarations
+Policy number HH-0000005
+Line of business Household
+Named insured Christof Hentschel-Weinhage
+Mailing addre…",HH-0000005,Policy,has_field,insurer,Meridian Mutual Insurance SE,Insurer,Meridian Mutual Insurance SE,0.9,,
+10,massmutual,development,False,massmutual-proposal,2,massmutual-proposal:p2:c1,"…ter financial protection choices.
+Strength and stability
+A.M. Best A++
+Fitch Ratings AA+
+Moody's Investors Service Aa3
+Standard & Poor's AA+
+Financial strength [[ratings are as of 6/21/2021]]. Ratings are for Massachusetts Mutual Life Insurance
+Company (MassMutual) (Springfield, MA 01111-0001) and its subsidiaries, C.M. Life Insurance Co.
+and MML Ba…",MassMutual@Work,Document,has_field,ratings_date,6/21/2021,Date,ratings are as of 6/21/2021,0.85,,
+11,strata,development,True,DOC-C-1005-SETTLEMENT-SCAN,1,DOC-C-1005-SETTLEMENT-SCAN:p1:c1,"…r Danny Mahedy,
+We have completed our review of your Motor claim for the hail damage loss that occurred on
+03/02/2024. We are pleased to advise that your claim [[has been approved and resolved]].
+A settlement payment of €2,900.00 has been issued to you, net of your €500.00 policy deductible.
+Please allow several business days for processing.
+If you hav…",C- 1005,Claim,has_field,settlement_status,approved and resolved,TextValue,has been approved and resolved,0.85,,
+12,strata,development,True,DOC-C-1047-FNOL,1,DOC-C-1047-FNOL:p1:c1,"…Mutual Insurance SE
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1047
+Policy number COM-0000012
+Line of business Commercial
+Date of loss 24/07/2024
+[[Date reported 25/07/2024]]
+Cause of loss water damage
+Claim status CLOSED
+Current reserve €0.00
+Reporting Party
+Insured Tonino Impastato
+Phone 0541278491
+Email mauriliobombieri@example.o…",C-1047,Claim,has_field,reported_date,25/07/2024,Date,Date reported 25/07/2024,0.95,,
+13,strata,development,True,DOC-C-1009-SETTLEMENT-SCAN,1,DOC-C-1009-SETTLEMENT-SCAN:p1:c1,"…rley
+74 Weaver Street, E09 8TCC Kane Ville, Ireland
+Re: Settlement of claim C-1009 under policy MOT-0000068
+Dear Darcy Corley,
+WWe have completed our review of [[your Motor claim for the theft loss]] that occurred on 30/11/2003 We
+are pleased to advise that your claim has been approved and resolved
+A cmtiement payment of €33,600.00 has been issued to you, n…",C-1009,Claim,has_field,loss_cause_letter,theft,TextValue,your Motor claim for the theft loss,0.85,,
+14,strata,development,True,DOC-C-1001-FNOL-SCAN,1,DOC-C-1001-FNOL-SCAN:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL
+Meridian Mutual Insurance SE
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1001
+[[Policy number HH-0000030]]
+Line of business Household
+Date of loss 24/04/2024
+Date reported 24/04/2024
+Cause of loss kitchen fire
+Claim status OPEN
+Current reserve €53,550.00
+Reporting P…",C-1001,Claim,under_policy,policy_number,HH-0000030,Policy,Policy number HH-0000030,0.95,,
+15,massmutual,development,False,massmutual-proposal,2,massmutual-proposal:p2:c1,"…mployees. We pride ourselves
+on educating American workers to make smarter financial protection choices.
+Strength and stability
+A.M. Best A++
+Fitch Ratings AA+
+[[Moody's Investors Service Aa3]]
+Standard & Poor's AA+
+Financial strength ratings are as of 6/21/2021. Ratings are for Massachusetts Mutual Life Insurance
+Company (MassMutual) (Springfield, MA…",MassMutual@Work,Document,has_field,rating:Moody's Investors Service,Aa3,TextValue,Moody's Investors Service Aa3,0.85,,
+16,strata,test,True,DOC-C-1040-SETTLEMENT,1,DOC-C-1040-SETTLEMENT:p1:c1,"…w of your Household claim for the theft loss that occurred on 24/12/2023.
+We are pleased to advise that your claim has been approved and resolved.
+A settlement [[payment of €49,350.00]] has been issued to you, net of your €2,500.00 policy deductible.
+Please allow several business days for processing.
+If you have questions regarding this settle…",C-1040,Claim,has_field,settlement_amount,"€49,350.00",Money,"payment of €49,350.00",0.9,,
+17,strata,development,True,DOC-C-1007-ACCIDENT-SCAN,1,DOC-C-1007-ACCIDENT-SCAN:p1:c1,"…ft Goanderen (Netherlands) HOT-0000024
+Vehicle A — insured Vehicle B — other party
+Ayden van der Plas No third party involved
+MOT-0000024
+me
+PH-3984-VD
+VEPOCLE
+[[BHW 3 Series (2008, white)]]
+A | B Circumstance
+was mopped of parked
+was moving In the same direction
+was changing lanes
+struck the rear of the other vehicle
+was turing or manoeuvring
+; no…",C-1007,Claim,has_field,vehicle,"BHW 3 Series (2008, white)",Vehicle,"BHW 3 Series (2008, white)",0.8,,
+18,strata,development,True,DOC-C-1047-FNOL-SCAN,1,DOC-C-1047-FNOL-SCAN:p1:c1,"MERIDIAN MUTUAL (FICTIONAL) ]
+Meridian Mutual Insurance SE
+First Notice of Loss (FNOL)
+—_— ss
+Claim Summary
+Claim number C-1047
+Policy number COM-0000012
+[[Line of business Commercial]]
+Date of loss 24/07/2024
+Date reported 25/07/2024
+Cause of loss water damage
+Claim status CLOSED
+Current reserve €0.00
+Reporting Party
+Insured Tonino Impastato
+…",C-1047,Claim,has_field,line_of_business,Commercial,TextValue,Line of business Commercial,0.95,,
+19,strata,development,True,DOC-COM-0000012-DEC,1,DOC-COM-0000012-DEC:p1:c1,"…4/10/2023 to 13/10/2024
+Producing agent Calvin Hastings — Hession Versicherung
+Annual premium €2,815.00
+Deductible €2,500.00
+Limits of Insurance
+Coverage Limit
+[[Building €2,000,000.00]]
+Business personal property €250,000.00
+General liability aggregate €2,000,000.00
+Endorsements
+EQUIP_BREAKDOWN
+The full policy contract, endorsement schedule, a…",Building,Coverage,limit,limit:Building,"€2,000,000.00",Money,"Building €2,000,000.00",0.9,,
+20,strata,test,True,DOC-C-1025-SETTLEMENT-SCAN,1,DOC-C-1025-SETTLEMENT-SCAN:p1:c1,"…tier
+86, chemin Joly, 71651 Vailet, France
+Re: Settlement of claim C-1025 under policy MOT-0000002
+Dear Laetitia de la Pottier,
+We have completed our review of [[your Motor claim for the vandalism loss]] that occurred on 25/07/2025.
+We are pleased to advise that your claim has been approved and resolved
+A settlement payment of €33,150.00 has been issued to you.…",C-1025,Claim,has_field,loss_cause_letter,vandalism,TextValue,your Motor claim for the vandalism loss,0.85,,
+21,strata,development,True,DOC-C-1047-FNOL-SCAN,1,DOC-C-1047-FNOL-SCAN:p1:c1,"…use of loss water damage
+Claim status CLOSED
+Current reserve €0.00
+Reporting Party
+Insured Tonino Impastato
+Phone 0541278491
+Email mauriliobombieri@example.org
+[[Assigned adjuster Heana Antén-Andrés (liability)]]
+Description of Loss
+COM-0000012. The insured reports damage at the business premises and possible interruption of
+Operations. A ciaim has been established for …",C-1047,Claim,has_field,adjuster,Heana Antén-Andrés,Person,Assigned adjuster Heana Antén-Andrés (liability),0.95,,
+22,strata,development,True,DOC-C-1007-ACCIDENT-SCAN,1,DOC-C-1007-ACCIDENT-SCAN:p1:c1,"[[Meridian Mutual Insurance SE]]
+Motor Accident Statement
+MOTOR ACCIDENT STATEMENT — C' C-1007
+DATE OF AC 10M POL
+21/04/2024 theft Goanderen (Netherlands) HOT-0000024
+Vehicle A — insured Vehic…",C-1007,Claim,has_field,insurer,Meridian Mutual Insurance SE,Insurer,Meridian Mutual Insurance SE,0.9,,
+23,massmutual,development,False,massmutual-proposal,1,massmutual-proposal:p1:c1,"% MassMutual
+- MassMutual@WORK
+Group Insurance Proposal for
+Optima Payroll Services
+Group Whole Life Insurance Presented By: Brandon DiCesare
+[[Situs State: New York]]",MassMutual,Document,has_field,situs_state,New York,TextValue,Situs State: New York,0.95,,
+24,strata,development,True,DOC-C-1005-SETTLEMENT,1,DOC-C-1005-SETTLEMENT:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+[[Meridian Mutual Insurance SE]]
+Claims Department
+14/03/2024
+Danny Mahedy
+41 McCaul Street, Y42CE4X Bernard Ville, Ireland
+Re: Settlement of claim C-1005 under policy MOT-0000117
+Dear Danny M…",C-1005,Claim,has_field,insurer,Meridian Mutual Insurance SE,Insurer,Meridian Mutual Insurance SE,0.9,,
+25,strata,development,True,DOC-C-1000-FNOL,1,DOC-C-1000-FNOL:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1000
+[[Policy number COM-0000077]]
+Line of business Commercial
+Date of loss 05/12/2023
+Date reported 05/12/2023
+Cause of loss slip-and-fall
+Claim status CLOSED
+Current reserve €0.00
+Reporting Pa…",C-1000,Claim,under_policy,policy_number,COM-0000077,Policy,Policy number COM-0000077,0.95,,
+26,strata,development,True,DOC-COM-0000012-DEC,1,DOC-COM-0000012-DEC:p1:c1,"…ada Canevascini, 444, 39054 Loreo, Italy
+Policy period 14/10/2023 to 13/10/2024
+Producing agent Calvin Hastings — Hession Versicherung
+Annual premium €2,815.00
+[[Deductible €2,500.00]]
+Limits of Insurance
+Coverage Limit
+Building €2,000,000.00
+Business personal property €250,000.00
+General liability aggregate €2,000,000.00
+Endorsements
+EQUIP_B…",COM-0000012,Policy,has_field,deductible,"€2,500.00",Money,"Deductible €2,500.00",0.95,,
+27,strata,test,True,DOC-C-1025-SETTLEMENT,1,DOC-C-1025-SETTLEMENT:p1:c1,"…: Settlement of claim C-1025 under policy MOT-0000002
+Dear Laetitia de la Pottier,
+We have completed our review of your Motor claim for the vandalism loss that [[occurred on 25/07/2025]].
+We are pleased to advise that your claim has been approved and resolved.
+A settlement payment of €33,150.00 has been issued to you, net of your €500.00 policy…",C-1025,Claim,has_field,loss_date,25/07/2025,Date,occurred on 25/07/2025,0.85,,
+28,strata,development,True,DOC-C-1047-ESTIMATE,1,DOC-C-1047-ESTIMATE:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+[[Meridian Mutual Insurance SE]]
+Damage / Repair Estimate
+Estimate — Claim C-1047
+Policy number COM-0000012
+Line of business Commercial
+Insured Tonino Impastato
+Date of loss 24/07/2024
+Cause o…",C-1047,Claim,has_field,insurer,Meridian Mutual Insurance SE,Insurer,Meridian Mutual Insurance SE,0.9,,
+29,strata,development,True,DOC-C-1007-ACCIDENT,1,DOC-C-1007-ACCIDENT:p1:c1,"…nderen (Netherlands) MOT-0000024
+Vehicle A — insured Vehicle B — other party
+DRIVER
+No third party involved.
+Ayden van der Plas
+POLICY
+MOT-0000024
+REGISTRATION
+[[PM-7984-VD]]
+VEHICLE
+BMW 3 Series (2008, white)
+A B Circumstance
+✓ was stopped or parked
+was moving in the same direction
+was changing lanes
+struck the rear of the other ve…",C-1007,Claim,has_field,registration,PM-7984-VD,Identifier,PM-7984-VD,0.85,,
+30,strata,development,True,DOC-C-1001-FNOL,1,DOC-C-1001-FNOL:p1:c1,"…aim Summary
+Claim number C-1001
+Policy number HH-0000030
+Line of business Household
+Date of loss 24/04/2024
+Date reported 24/04/2024
+Cause of loss kitchen fire
+[[Claim status OPEN]]
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Email habbagnale@example.net
+Assigned adjuster Camilla Asmundo…",C-1001,Claim,has_field,claim_status,OPEN,TextValue,Claim status OPEN,0.95,,
+31,strata,development,True,DOC-C-1010-SETTLEMENT-SCAN,1,DOC-C-1010-SETTLEMENT-SCAN:p1:c1,"… that occurred on
+14/05/2024, We are pleased to advise that your claim has been approved and resolved
+A settlement payment of €3,100.00 has been issued to you, [[net of your €1,000.00 policy deductible]]
+Please allow several business days for processing.
+if you have questions regarding this settlement, please contact your adjuster,
+Sincerety,
+Floris van de Elza…",C-1010,Claim,has_field,settlement_deductible,"€1,000.00",Money,"net of your €1,000.00 policy deductible",0.9,,
+32,strata,test,True,DOC-MOT-0000105-DEC,1,DOC-MOT-0000105-DEC:p1:c1,"…ONAL)
+Meridian Mutual Insurance SE
+Motor Policy — Declarations
+Policy Declarations
+Policy number MOT-0000105
+Line of business Motor
+Named insured Marina Nibali
+[[Mailing address Via Impastato, 671, 70024 Torchiaro, Italy]]
+Policy period 08/07/2024 to 08/07/2025
+Insured vehicle Nissan Qashqai (2009, green) — reg MZ-9116-FX
+Producing agent Frédéric Joly-Gallet — Henry Insurance Gro…",MOT-0000105,Policy,has_field,mailing_address,"Via Impastato, 671, 70024 Torchiaro, Italy",TextValue,"Mailing address Via Impastato, 671, 70024 Torchiaro, Italy",0.95,,
+33,strata,development,True,DOC-C-1005-SETTLEMENT-SCAN,1,DOC-C-1005-SETTLEMENT-SCAN:p1:c1,"…of your Motor claim for the hail damage loss that occurred on
+03/02/2024. We are pleased to advise that your claim has been approved and resolved.
+A settlement [[payment of €2,900.00]] has been issued to you, net of your €500.00 policy deductible.
+Please allow several business days for processing.
+If you have questions regarding this settleme…",C- 1005,Claim,has_field,settlement_amount,"€2,900.00",Money,"payment of €2,900.00",0.9,,
+34,strata,development,True,DOC-C-1047-SETTLEMENT-SCAN,1,DOC-C-1047-SETTLEMENT-SCAN:p1:c1,"MERIOIAN MUTUAL
+Meridian Mutual Insurance SE
+Claims Department
+———— 1
+[[24/08/2024]]
+Tonino Impastato
+Strada Canevascini, 444, 39054 Loreo, Italy
+Re: Settlement of claim C-1047 under policy COM-0000012
+Dear Tonino impastato,
+We have completed o…",C-1047,Claim,has_field,letter_date,24/08/2024,Date,24/08/2024,0.85,,
+35,strata,test,True,DOC-MOT-0000087-SCHEDULE,1,DOC-MOT-0000087-SCHEDULE:p1:c1,"…Mutual Insurance SE
+Motor Policy — Coverage Schedule
+Coverage Schedule — Policy MOT-0000087
+Named insured Antoin Mageean
+Policy period 18/09/2023 to 17/09/2024
+[[Annual premium €1,045.00]]
+Deductible (per occurrence) €500.00
+Schedule of Coverages
+Coverage Limit of insurance Deductible
+Bodily injury — per person €50,000.00 €500.00
+Bodily injury — …",MOT-0000087,Policy,has_field,annual_premium,"€1,045.00",Money,"Annual premium €1,045.00",0.95,,
+36,strata,development,True,DOC-C-1047-ESTIMATE,1,DOC-C-1047-ESTIMATE:p1:c1,"…C-1047
+Policy number COM-0000012
+Line of business Commercial
+Insured Tonino Impastato
+Date of loss 24/07/2024
+Cause of loss water damage
+Line Items
+Item Amount
+[[Property repair €23,600.00]]
+Equipment & fixtures €16,520.00
+Restoration labor €7,080.00
+Gross repair estimate €47,200.00
+Less policy deductible (€2,500.00)
+Net claim payable €44,700.00
+Th…",C-1047,Claim,has_field,property_repair,"€23,600.00",Money,"Property repair €23,600.00",0.95,,
+37,strata,development,True,DOC-C-1001-FNOL,1,DOC-C-1001-FNOL:p1:c1,"…st Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1001
+Policy number HH-0000030
+Line of business Household
+Date of loss 24/04/2024
+Date reported 24/04/2024
+[[Cause of loss kitchen fire]]
+Claim status OPEN
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Email habbagnale@example.net
+Assigned adjust…",C-1001,Claim,has_field,loss_cause,kitchen fire,TextValue,Cause of loss kitchen fire,0.95,,
+38,strata,test,True,DOC-MOT-0000087-SCHEDULE,1,DOC-MOT-0000087-SCHEDULE:p1:c1,"…— MERIDIAN MUTUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+Motor Policy — Coverage Schedule
+Coverage Schedule — Policy MOT-0000087
+Named insured Antoin Mageean
+[[Policy period 18/09/2023 to 17/09/2024]]
+Annual premium €1,045.00
+Deductible (per occurrence) €500.00
+Schedule of Coverages
+Coverage Limit of insurance Deductible
+Bodily injury — per person €50,000.00…",MOT-0000087,Policy,has_field,expiry_date,17/09/2024,Date,Policy period 18/09/2023 to 17/09/2024,0.95,,
+39,strata,development,True,DOC-C-1010-SETTLEMENT-SCAN,1,DOC-C-1010-SETTLEMENT-SCAN:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+Claims Department
+— SSS
+14/06/2024
+[[Roxana Aroca Segovia]]
+Avenida de Rita Guerrero 7, 42660 Lleida, Spain
+Re: Settlement of claim C-1010 under policy HH-0000011
+Dear Roxana Aroca Segovia,
+We have completed our review …",C-1010,Claim,has_field,recipient,Roxana Aroca Segovia,Person,Roxana Aroca Segovia,0.8,,
+40,strata,development,True,DOC-C-1000-FNOL,1,DOC-C-1000-FNOL:p1:c1,"…r C-1000
+Policy number COM-0000077
+Line of business Commercial
+Date of loss 05/12/2023
+Date reported 05/12/2023
+Cause of loss slip-and-fall
+Claim status CLOSED
+[[Current reserve €0.00]]
+Reporting Party
+Insured Graciano Solé
+Phone +34987 451 462
+Email carolina01@example.net
+Assigned adjuster Albano Llopis Hierro (liability)
+Description of Loss
+…",C-1000,Claim,has_field,reserve_amount,€0.00,Money,Current reserve €0.00,0.95,,
+41,strata,development,True,DOC-C-1004-DENIAL,1,DOC-C-1004-DENIAL:p1:c1,"…to
+have occurred on 28/02/2023. After careful consideration of the facts and the terms of your policy, we
+regret to inform you that this claim has been denied.
+[[The basis for this determination is that the loss occurred outside the effective period of coverage.]] This
+decision is made in accordance with the applicable provisions of your policy.
+If you believe this determination is in error or wish to provide additional …",C-1004,Claim,has_field,denial_reason,the loss occurred outside the effective period of coverage,TextValue,The basis for this determination is that the loss occurred outside the effective period of coverage.,0.85,,
+42,strata,development,True,DOC-C-1047-ADJ,1,DOC-C-1047-ADJ:p1:c1,"…iness Commercial
+Insured Tonino Impastato
+Adjuster Ileana Antón-Andrés (liability)
+Date of loss 24/07/2024
+Cause of loss water damage
+Disposition CLOSED — PAID
+[[Reserve €0.00]]
+Paid to date €44,700.00
+Findings
+Inspection of the business premises confirms a loss consistent with the reported water damage. The
+impact on operations has be…",C-1047,Claim,has_field,reserve_amount,€0.00,Money,Reserve €0.00,0.95,,
+43,strata,development,True,DOC-C-1005-SETTLEMENT,1,DOC-C-1005-SETTLEMENT:p1:c1,"…that occurred on
+03/02/2024. We are pleased to advise that your claim has been approved and resolved.
+A settlement payment of €2,900.00 has been issued to you, [[net of your €500.00 policy deductible]].
+Please allow several business days for processing.
+If you have questions regarding this settlement, please contact your adjuster.
+Sincerely,
+Buenaventura de B…",C-1005,Claim,has_field,settlement_deductible,€500.00,Money,net of your €500.00 policy deductible,0.9,,
+44,strata,development,True,DOC-C-1047-FNOL-SCAN,1,DOC-C-1047-FNOL-SCAN:p1:c1,"…er C-1047
+Policy number COM-0000012
+Line of business Commercial
+Date of loss 24/07/2024
+Date reported 25/07/2024
+Cause of loss water damage
+Claim status CLOSED
+[[Current reserve €0.00]]
+Reporting Party
+Insured Tonino Impastato
+Phone 0541278491
+Email mauriliobombieri@example.org
+Assigned adjuster Heana Antén-Andrés (liability)
+Description of Lo…",C-1047,Claim,has_field,reserve_amount,€0.00,Money,Current reserve €0.00,0.95,,
+45,strata,test,True,DOC-C-1025-SETTLEMENT,1,DOC-C-1025-SETTLEMENT:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+Claims Department
+[[31/08/2025]]
+Laetitia de la Pottier
+86, chemin Joly, 71651 Vallet, France
+Re: Settlement of claim C-1025 under policy MOT-0000002
+Dear Laetitia de la Pottier,
+We have compl…",C-1025,Claim,has_field,letter_date,31/08/2025,Date,31/08/2025,0.85,,
+46,strata,test,True,DOC-COM-0000079-SCHEDULE,1,DOC-COM-0000079-SCHEDULE:p1:c1,"…urrence) €5,000.00
+Schedule of Coverages
+Coverage Limit of insurance Deductible
+Building €500,000.00 €5,000.00
+Business personal property €150,000.00 €5,000.00
+[[General liability aggregate €1,000,000.00 €5,000.00]]
+This document is synthetic and generated for retrieval/benchmark testing. No real person, business, or policy is described.
+SYNTHETIC — Meridian Mutual (fictio…",General liability aggregate,Coverage,limit,limit:General liability aggregate,"€1,000,000.00",Money,"General liability aggregate €1,000,000.00 €5,000.00",0.9,,
+47,strata,development,True,DOC-C-1047-ADJ,1,DOC-C-1047-ADJ:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+[[Meridian Mutual Insurance SE]]
+Adjuster Report
+Claim & Assignment
+Claim number C-1047
+Policy number COM-0000012
+Line of business Commercial
+Insured Tonino Impastato
+Adjuster Ileana Antón-And…",C-1047,Claim,has_field,insurer,Meridian Mutual Insurance SE,Insurer,Meridian Mutual Insurance SE,0.9,,
+48,strata,development,True,DOC-C-1004-DENIAL-SCAN,1,DOC-C-1004-DENIAL-SCAN:p1:c1,"{ SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+Claims Department
+—_- x
+[[29/03/2023]]
+Niels Oda
+vaydensingel 4, 1503ZU Winschoten, Netherlands
+Re: Determination on claim C-1004 under policy COM-0000039
+Dear Niels Oda,
+We have completed our revie…",C-1004,Claim,has_field,letter_date,29/03/2023,Date,29/03/2023,0.85,,
+49,strata,development,True,DOC-COM-0000012-DEC,1,DOC-COM-0000012-DEC:p1:c1,"…stato
+Mailing address Strada Canevascini, 444, 39054 Loreo, Italy
+Policy period 14/10/2023 to 13/10/2024
+Producing agent Calvin Hastings — Hession Versicherung
+[[Annual premium €2,815.00]]
+Deductible €2,500.00
+Limits of Insurance
+Coverage Limit
+Building €2,000,000.00
+Business personal property €250,000.00
+General liability aggregate €2,000,000.00…",COM-0000012,Policy,has_field,annual_premium,"€2,815.00",Money,"Annual premium €2,815.00",0.95,,
+50,strata,test,True,DOC-C-1040-SETTLEMENT,1,DOC-C-1040-SETTLEMENT:p1:c1,"…: Settlement of claim C-1040 under policy HH-0000013
+Dear Concha Guerrero Vazquez,
+We have completed our review of your Household claim for the theft loss that [[occurred on 24/12/2023]].
+We are pleased to advise that your claim has been approved and resolved.
+A settlement payment of €49,350.00 has been issued to you, net of your €2,500.00 poli…",C-1040,Claim,has_field,loss_date,24/12/2023,Date,occurred on 24/12/2023,0.85,,
+51,strata,development,True,DOC-COM-0000012-SCHEDULE,1,DOC-COM-0000012-SCHEDULE:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+Commercial Policy — Coverage Schedule
+Coverage Schedule — Policy COM-0000012
+[[Named insured Tonino Impastato]]
+Policy period 14/10/2023 to 13/10/2024
+Annual premium €2,815.00
+Deductible (per occurrence) €2,500.00
+Schedule of Coverages
+Coverage Limit of insurance Deducti…",COM-0000012,Policy,has_field,insured_person,Tonino Impastato,Person,Named insured Tonino Impastato,0.95,,
+52,strata,development,True,DOC-C-1010-SETTLEMENT-SCAN,1,DOC-C-1010-SETTLEMENT-SCAN:p1:c1,"…enida de Rita Guerrero 7, 42660 Lleida, Spain
+Re: Settlement of claim C-1010 under policy HH-0000011
+Dear Roxana Aroca Segovia,
+We have completed our review of [[your Household claim for the kitchen fire loss]] that occurred on
+14/05/2024, We are pleased to advise that your claim has been approved and resolved
+A settlement payment of €3,100.00 has been issued to you, …",C-1010,Claim,has_field,loss_cause_letter,kitchen fire,TextValue,your Household claim for the kitchen fire loss,0.85,,
+53,strata,development,True,DOC-C-1001-FNOL,1,DOC-C-1001-FNOL:p1:c1,"…ss kitchen fire
+Claim status OPEN
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Email habbagnale@example.net
+[[Assigned adjuster Camilla Asmundo-Leone (motor physical damage)]]
+Description of Loss
+On 24/04/2024, the insured reported a loss involving kitchen fire under Household policy
+HH-0000030. The insured reports damage to the resi…",C-1001,Claim,has_field,adjuster,Camilla Asmundo-Leone,Person,Assigned adjuster Camilla Asmundo-Leone (motor physical damage),0.95,,
+54,strata,development,True,DOC-C-1009-SETTLEMENT-SCAN,1,DOC-C-1009-SETTLEMENT-SCAN:p1:c1,"Meridian Mutual Insurance SE
+Claims Department
+02/01/2024
+Darcy Corley
+74 Weaver Street, E09 8TCC Kane Ville, Ireland
+[[Re: Settlement of claim C-1009 under policy MOT-0000068]]
+Dear Darcy Corley,
+WWe have completed our review of your Motor claim for the theft loss that occurred on 30/11/2003 We
+are pleased to advise that your claim ha…",C-1009,Claim,under_policy,policy_number,MOT-0000068,Policy,Re: Settlement of claim C-1009 under policy MOT-0000068,0.95,,
+55,strata,test,True,DOC-C-1025-SETTLEMENT-SCAN,1,DOC-C-1025-SETTLEMENT-SCAN:p1:c1,"…ew of your Motor claim for the vandalism loss that occurred on 25/07/2025.
+We are pleased to advise that your claim has been approved and resolved
+A settlement [[payment of €33,150.00]] has been issued to you. net of your €500.00 policy decuctbie
+Piease allow several business days for processing
+it you have questions regarding this settlement,…",C-1025,Claim,has_field,settlement_amount,"€33,150.00",Money,"payment of €33,150.00",0.9,,
+56,strata,test,True,DOC-C-1020-FNOL,1,DOC-C-1020-FNOL:p1:c1,"…MW 3 Series (2022, silver) — reg LO-2259-SE
+Current reserve €36,550.00
+Reporting Party
+Insured Sandra Dooey
+Phone (848)796-3834
+Email niamhosharkey@example.net
+[[Assigned adjuster Karl-Jürgen Gumprich (commercial)]]
+Description of Loss
+The insured contacted us regarding animal strike that occurred on 12/07/2025, associated with
+Motor policy MOT-0000073. Initial reports des…",C-1020,Claim,has_field,adjuster,Karl-Jürgen Gumprich,Person,Assigned adjuster Karl-Jürgen Gumprich (commercial),0.95,,
+57,strata,test,True,DOC-C-1020-FNOL,1,DOC-C-1020-FNOL:p1:c1,"…First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1020
+Policy number MOT-0000073
+Line of business Motor
+Date of loss 12/07/2025
+Date reported 20/07/2025
+[[Cause of loss animal strike]]
+Claim status OPEN
+Insured vehicle BMW 3 Series (2022, silver) — reg LO-2259-SE
+Current reserve €36,550.00
+Reporting Party
+Insured Sandra Dooey
+Phone (848)796-3…",C-1020,Claim,has_field,loss_cause,animal strike,TextValue,Cause of loss animal strike,0.95,,
+58,strata,test,True,DOC-COM-0000079-SCHEDULE,1,DOC-COM-0000079-SCHEDULE:p1:c1,"…Insurance SE
+Commercial Policy — Coverage Schedule
+Coverage Schedule — Policy COM-0000079
+Named insured Hasso Stadelmann
+Policy period 03/03/2024 to 03/03/2025
+[[Annual premium €5,715.00]]
+Deductible (per occurrence) €5,000.00
+Schedule of Coverages
+Coverage Limit of insurance Deductible
+Building €500,000.00 €5,000.00
+Business personal property €1…",COM-0000079,Policy,has_field,annual_premium,"€5,715.00",Money,"Annual premium €5,715.00",0.95,,
+59,strata,development,True,DOC-C-1002-FNOL,1,DOC-C-1002-FNOL:p1:c1,"…TUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1002
+Policy number HH-0000030
+Line of business Household
+[[Date of loss 15/06/2024]]
+Date reported 24/06/2024
+Cause of loss theft
+Claim status DENIED
+Current reserve €0.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Em…",C-1002,Claim,has_field,loss_date,15/06/2024,Date,Date of loss 15/06/2024,0.95,,
+60,strata,development,True,DOC-C-1000-FNOL-SCAN,1,DOC-C-1000-FNOL-SCAN:p1:c1,"…t Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1000
+Policy number COM-0000077
+Une of business Commercial
+Date of loss 05/12/2023
+Date reported 05/12/2023
+[[Cause of loss ‘slip-and-tall]]
+Claim status CLOSED
+Current reserve €0.00
+Reporting Party
+Insured Graciano Solé
+Phone +34987 451 462
+Email carolina01@exampie.net
+Assigned adjuster Albano Liop…",C-1000,Claim,has_field,loss_cause,‘slip-and-tall,TextValue,Cause of loss ‘slip-and-tall,0.95,,
+61,strata,development,True,DOC-C-1047-SETTLEMENT,1,DOC-C-1047-SETTLEMENT:p1:c1,"…hat occurred on
+24/07/2024. We are pleased to advise that your claim has been approved and resolved.
+A settlement payment of €44,700.00 has been issued to you, [[net of your €2,500.00 policy deductible]].
+Please allow several business days for processing.
+If you have questions regarding this settlement, please contact your adjuster.
+Sincerely,
+Ileana Antón-Andr…",C-1047,Claim,has_field,settlement_deductible,"€2,500.00",Money,"net of your €2,500.00 policy deductible",0.9,,
+62,strata,development,True,DOC-C-1007-ACCIDENT,1,DOC-C-1007-ACCIDENT:p1:c1,"…ERIDIAN MUTUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+Motor Accident Statement
+MOTOR ACCIDENT STATEMENT — Claim C-1007
+DATE OF ACCIDENT CAUSE LOCATION POLICY
+[[21/04/2024 theft Gaanderen (Netherlands) MOT-0000024]]
+Vehicle A — insured Vehicle B — other party
+DRIVER
+No third party involved.
+Ayden van der Plas
+POLICY
+MOT-0000024
+REGISTRATION
+PM-7984-VD
+VEHICLE
+BMW 3 Series …",C-1007,Claim,has_field,accident_location,Gaanderen (Netherlands),TextValue,21/04/2024 theft Gaanderen (Netherlands) MOT-0000024,0.8,,
+63,strata,development,True,DOC-C-1004-DENIAL-SCAN,1,DOC-C-1004-DENIAL-SCAN:p1:c1,"…s Oda
+vaydensingel 4, 1503ZU Winschoten, Netherlands
+Re: Determination on claim C-1004 under policy COM-0000039
+Dear Niels Oda,
+We have completed our review of [[your Commercial claim for the equipment breakdown loss]] reported to
+have occurred on 28/02/2023. After careful consideration of the facts and the terms of your policy, we
+regret to inform you that this claim has bee…",C-1004,Claim,has_field,loss_cause_letter,equipment breakdown,TextValue,your Commercial claim for the equipment breakdown loss,0.85,,
+64,strata,development,True,DOC-COM-0000012-SCHEDULE,1,DOC-COM-0000012-SCHEDULE:p1:c1,"…24
+Annual premium €2,815.00
+Deductible (per occurrence) €2,500.00
+Schedule of Coverages
+Coverage Limit of insurance Deductible
+Building €2,000,000.00 €2,500.00
+[[Business personal property €250,000.00 €2,500.00]]
+General liability aggregate €2,000,000.00 €2,500.00
+This document is synthetic and generated for retrieval/benchmark testing. No real person, business, or poli…",Business personal property,Coverage,deductible,coverage_deductible:Business personal property,"€2,500.00",Money,"Business personal property €250,000.00 €2,500.00",0.9,,
+65,strata,development,True,DOC-C-1001-FNOL-SCAN,1,DOC-C-1001-FNOL-SCAN:p1:c1,"… of business Household
+Date of loss 24/04/2024
+Date reported 24/04/2024
+Cause of loss kitchen fire
+Claim status OPEN
+Current reserve €53,550.00
+Reporting Party
+[[Insured Franco Gualandi-Battisti]]
+Phone +39 0587615958
+Email habbagnaleG@example.net
+Assigned adjuster Camilla Asmundo-Leone (motor physical damage)
+Description of Loss
+On 24/04/2024, the insur…",C-1001,Claim,has_field,insured_person,Franco Gualandi-Battisti,Person,Insured Franco Gualandi-Battisti,0.95,,
+66,strata,development,True,DOC-C-1009-SETTLEMENT,1,DOC-C-1009-SETTLEMENT:p1:c1,"…orley
+74 Weaver Street, E09 8TCC Kane Ville, Ireland
+Re: Settlement of claim C-1009 under policy MOT-0000068
+Dear Darcy Corley,
+We have completed our review of [[your Motor claim for the theft loss]] that occurred on 30/11/2023. We
+are pleased to advise that your claim has been approved and resolved.
+A settlement payment of €33,600.00 has been issued to you…",C-1009,Claim,has_field,loss_cause_letter,theft,TextValue,your Motor claim for the theft loss,0.85,,
+67,strata,development,True,DOC-C-1002-FNOL,1,DOC-C-1002-FNOL:p1:c1,"…Date of loss 15/06/2024
+Date reported 24/06/2024
+Cause of loss theft
+Claim status DENIED
+Current reserve €0.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+[[Phone +39 0587615958]]
+Email habbagnale@example.net
+Assigned adjuster Raf van der Spaendonc-van Bernicia (liability)
+Description of Loss
+The insured contacted us regarding theft that…",C-1002,Claim,has_field,phone,+39 0587615958,Identifier,Phone +39 0587615958,0.95,,
+68,strata,development,True,DOC-C-1000-FNOL-SCAN,1,DOC-C-1000-FNOL-SCAN:p1:c1,"[[Meridian Mutual Insurance SE]]
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1000
+Policy number COM-0000077
+Une of business Commercial
+Date of loss 05/12/2023
+Date reported 05/12/…",C-1000,Claim,has_field,insurer,Meridian Mutual Insurance SE,Insurer,Meridian Mutual Insurance SE,0.9,,
+69,strata,test,True,DOC-C-1056-DENIAL-SCAN,1,DOC-C-1056-DENIAL-SCAN:p1:c1,"…ions of your policy.
+It you believe this determination is n error or wish to provide additional information, you may contact
+your adjuster to request a review.
+[[Sincerely,
+Neana Antén-Andrés]]
+Claims Adjuster, Meridian Mutual Insurance SE",C-1056,Claim,has_field,signing_adjuster,Neana Antén-Andrés,Person,"Sincerely,
+Neana Antén-Andrés",0.85,,
+70,strata,development,True,DOC-C-1010-SETTLEMENT-SCAN,1,DOC-C-1010-SETTLEMENT-SCAN:p1:c1,"…ttlement of claim C-1010 under policy HH-0000011
+Dear Roxana Aroca Segovia,
+We have completed our review of your Household claim for the kitchen fire loss that [[occurred on
+14/05/2024]], We are pleased to advise that your claim has been approved and resolved
+A settlement payment of €3,100.00 has been issued to you, net of your €1,000.00 policy…",C-1010,Claim,has_field,loss_date,14/05/2024,Date,"occurred on
+14/05/2024",0.85,,
+71,strata,development,True,DOC-C-1009-SETTLEMENT,1,DOC-C-1009-SETTLEMENT:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+Claims Department
+[[02/01/2024]]
+Darcy Corley
+74 Weaver Street, E09 8TCC Kane Ville, Ireland
+Re: Settlement of claim C-1009 under policy MOT-0000068
+Dear Darcy Corley,
+We have completed our re…",C-1009,Claim,has_field,letter_date,02/01/2024,Date,02/01/2024,0.85,,
+72,strata,development,True,DOC-C-1001-FNOL,1,DOC-C-1001-FNOL:p1:c1,"…number C-1001
+Policy number HH-0000030
+Line of business Household
+Date of loss 24/04/2024
+Date reported 24/04/2024
+Cause of loss kitchen fire
+Claim status OPEN
+[[Current reserve €53,550.00]]
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Email habbagnale@example.net
+Assigned adjuster Camilla Asmundo-Leone (motor physical dama…",C-1001,Claim,has_field,reserve_amount,"€53,550.00",Money,"Current reserve €53,550.00",0.95,,
+73,strata,development,True,DOC-C-1001-FNOL,1,DOC-C-1001-FNOL:p1:c1,"…n Mutual Insurance SE
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1001
+Policy number HH-0000030
+Line of business Household
+Date of loss 24/04/2024
+[[Date reported 24/04/2024]]
+Cause of loss kitchen fire
+Claim status OPEN
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualandi-Battisti
+Phone +39 0587615958
+Email habbagnale@…",C-1001,Claim,has_field,reported_date,24/04/2024,Date,Date reported 24/04/2024,0.95,,
+74,strata,test,True,DOC-PH-00009-IDCARD,1,DOC-PH-00009-IDCARD:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+[[Meridian Mutual Insurance SE]]
+Identity Verification — On-File Document Copy
+Policyholder identity document — PH-00009
+FRANCE — IDENTITY CARD SPECIMEN
+SURNAME
+Maurice
+GIVEN NAMES
+William-Tho…",SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL),Document,has_field,insurer,Meridian Mutual Insurance SE,Insurer,Meridian Mutual Insurance SE,0.9,,
+75,strata,development,True,DOC-COM-0000012-DEC,1,DOC-COM-0000012-DEC:p1:c1,"…y Declarations
+Policy number COM-0000012
+Line of business Commercial
+Named insured Tonino Impastato
+Mailing address Strada Canevascini, 444, 39054 Loreo, Italy
+[[Policy period 14/10/2023 to 13/10/2024]]
+Producing agent Calvin Hastings — Hession Versicherung
+Annual premium €2,815.00
+Deductible €2,500.00
+Limits of Insurance
+Coverage Limit
+Building €2,000,000.00
+…",COM-0000012,Policy,has_field,expiry_date,13/10/2024,Date,Policy period 14/10/2023 to 13/10/2024,0.95,,
+76,strata,test,True,DOC-MOT-0000087-SCHEDULE,1,DOC-MOT-0000087-SCHEDULE:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+Motor Policy — Coverage Schedule
+Coverage Schedule — Policy MOT-0000087
+[[Named insured Antoin Mageean]]
+Policy period 18/09/2023 to 17/09/2024
+Annual premium €1,045.00
+Deductible (per occurrence) €500.00
+Schedule of Coverages
+Coverage Limit of insurance Deductibl…",MOT-0000087,Policy,has_field,insured_person,Antoin Mageean,Person,Named insured Antoin Mageean,0.95,,
+77,strata,development,True,DOC-C-1000-FNOL-SCAN,1,DOC-C-1000-FNOL-SCAN:p1:c1,"…
+Cause of loss ‘slip-and-tall
+Claim status CLOSED
+Current reserve €0.00
+Reporting Party
+Insured Graciano Solé
+Phone +34987 451 462
+Email carolina01@exampie.net
+[[Assigned adjuster Albano Liopis Hierro (liability)]]
+Description of Loss
+The insured contacted us regarding slip-and-fall that occurred on 05/12/2023, associated with
+Commercial policy COM-0000077. The insured re…",C-1000,Claim,has_field,adjuster,Albano Liopis Hierro,Person,Assigned adjuster Albano Liopis Hierro (liability),0.95,,
+78,strata,development,True,DOC-C-1001-FNOL,1,DOC-C-1001-FNOL:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+[[Meridian Mutual Insurance SE]]
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1001
+Policy number HH-0000030
+Line of business Household
+Date of loss 24/04/2024
+Date reported 24/04/2…",C-1001,Claim,has_field,insurer,Meridian Mutual Insurance SE,Insurer,Meridian Mutual Insurance SE,0.9,,
+79,strata,development,True,DOC-C-1047-FNOL-SCAN,1,DOC-C-1047-FNOL-SCAN:p1:c1,"MERIDIAN MUTUAL (FICTIONAL) ]
+Meridian Mutual Insurance SE
+First Notice of Loss (FNOL)
+—_— ss
+Claim Summary
+Claim number C-1047
+[[Policy number COM-0000012]]
+Line of business Commercial
+Date of loss 24/07/2024
+Date reported 25/07/2024
+Cause of loss water damage
+Claim status CLOSED
+Current reserve €0.00
+Reporting Par…",C-1047,Claim,under_policy,policy_number,COM-0000012,Policy,Policy number COM-0000012,0.95,,
+80,strata,test,True,DOC-C-1056-DENIAL-SCAN,1,DOC-C-1056-DENIAL-SCAN:p1:c1,"…to have occurred on
+22/01/2025. After careful consideration of the facts and the terms of your policy, we regret to inform you
+that this claim has been denied.
+[[The basis for this determination is that the cause of loss falls within an exclusion stated in your policy.]]
+This decision is made in accordance with the applicable provisions of your policy.
+It you believe this determination is n error or wish to provide additional i…",C-1056,Claim,has_field,denial_reason,the cause of loss falls within an exclusion stated in your policy,TextValue,The basis for this determination is that the cause of loss falls within an exclusion stated in your policy.,0.85,,
+81,strata,test,True,DOC-HH-0000005-DEC,1,DOC-HH-0000005-DEC:p1:c1,"… Insurance SE
+Household Policy — Declarations
+Policy Declarations
+Policy number HH-0000005
+Line of business Household
+Named insured Christof Hentschel-Weinhage
+[[Mailing address Schenkgasse 7-8, 18451 Rastatt, Germany]]
+Policy period 10/01/2024 to 09/01/2025
+Producing agent Colm Davis — Tormey Insurance Group
+Annual premium €2,000.00
+Deductible €5,000.00
+Limits of Insurance
+Co…",HH-0000005,Policy,has_field,mailing_address,"Schenkgasse 7-8, 18451 Rastatt, Germany",TextValue,"Mailing address Schenkgasse 7-8, 18451 Rastatt, Germany",0.95,,
+82,strata,test,True,DOC-MOT-0000105-DEC,1,DOC-MOT-0000105-DEC:p1:c1,"…n) — reg MZ-9116-FX
+Producing agent Frédéric Joly-Gallet — Henry Insurance Group
+Annual premium €1,245.00
+Deductible €250.00
+Limits of Insurance
+Coverage Limit
+[[Bodily injury — per person €100,000.00]]
+Bodily injury — per accident €300,000.00
+Property damage €100,000.00
+Endorsements
+None
+The full policy contract, endorsement schedule, and coverage schedule ar…",MOT-0000105,Policy,provides_coverage,coverage:Bodily injury — per person,Bodily injury — per person,Coverage,"Bodily injury — per person €100,000.00",0.9,,
+83,strata,test,True,DOC-COM-0000079-SCHEDULE,1,DOC-COM-0000079-SCHEDULE:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+[[Meridian Mutual Insurance SE]]
+Commercial Policy — Coverage Schedule
+Coverage Schedule — Policy COM-0000079
+Named insured Hasso Stadelmann
+Policy period 03/03/2024 to 03/03/2025
+Annual premi…",COM-0000079,Policy,has_field,insurer,Meridian Mutual Insurance SE,Insurer,Meridian Mutual Insurance SE,0.9,,
+84,strata,development,True,DOC-C-1047-FNOL,1,DOC-C-1047-FNOL:p1:c1,"…m Summary
+Claim number C-1047
+Policy number COM-0000012
+Line of business Commercial
+Date of loss 24/07/2024
+Date reported 25/07/2024
+Cause of loss water damage
+[[Claim status CLOSED]]
+Current reserve €0.00
+Reporting Party
+Insured Tonino Impastato
+Phone 0541278491
+Email mauriliobombieri@example.org
+Assigned adjuster Ileana Antón-Andrés (liabi…",C-1047,Claim,has_field,claim_status,CLOSED,TextValue,Claim status CLOSED,0.95,,
+85,strata,development,True,DOC-C-1010-SETTLEMENT,1,DOC-C-1010-SETTLEMENT:p1:c1,"…that occurred on
+14/05/2024. We are pleased to advise that your claim has been approved and resolved.
+A settlement payment of €3,100.00 has been issued to you, [[net of your €1,000.00 policy deductible]].
+Please allow several business days for processing.
+If you have questions regarding this settlement, please contact your adjuster.
+Sincerely,
+Floris van de Elz…",C-1010,Claim,has_field,settlement_deductible,"€1,000.00",Money,"net of your €1,000.00 policy deductible",0.9,,
+86,strata,development,True,DOC-C-1047-ADJ,1,DOC-C-1047-ADJ:p1:c1,"…idian Mutual Insurance SE
+Adjuster Report
+Claim & Assignment
+Claim number C-1047
+Policy number COM-0000012
+Line of business Commercial
+Insured Tonino Impastato
+[[Adjuster Ileana Antón-Andrés (liability)]]
+Date of loss 24/07/2024
+Cause of loss water damage
+Disposition CLOSED — PAID
+Reserve €0.00
+Paid to date €44,700.00
+Findings
+Inspection of the business premises…",C-1047,Claim,has_field,adjuster,Ileana Antón-Andrés,Person,Adjuster Ileana Antón-Andrés (liability),0.95,,
+87,strata,development,True,DOC-COM-0000012-SCHEDULE,1,DOC-COM-0000012-SCHEDULE:p1:c1,"…icy period 14/10/2023 to 13/10/2024
+Annual premium €2,815.00
+Deductible (per occurrence) €2,500.00
+Schedule of Coverages
+Coverage Limit of insurance Deductible
+[[Building €2,000,000.00 €2,500.00]]
+Business personal property €250,000.00 €2,500.00
+General liability aggregate €2,000,000.00 €2,500.00
+This document is synthetic and generated for retrieval/ben…",Building,Coverage,limit,limit:Building,"€2,000,000.00",Money,"Building €2,000,000.00 €2,500.00",0.9,,
+88,strata,development,True,DOC-C-1047-SETTLEMENT,1,DOC-C-1047-SETTLEMENT:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+[[Meridian Mutual Insurance SE]]
+Claims Department
+24/08/2024
+Tonino Impastato
+Strada Canevascini, 444, 39054 Loreo, Italy
+Re: Settlement of claim C-1047 under policy COM-0000012
+Dear Tonino I…",C-1047,Claim,has_field,insurer,Meridian Mutual Insurance SE,Insurer,Meridian Mutual Insurance SE,0.9,,
+89,strata,test,True,DOC-C-1025-ACCIDENT,1,DOC-C-1025-ACCIDENT:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL)
+[[Meridian Mutual Insurance SE]]
+Motor Accident Statement
+MOTOR ACCIDENT STATEMENT — Claim C-1025
+DATE OF ACCIDENT CAUSE LOCATION POLICY
+25/07/2025 vandalism Vallet (France) MOT-0000002
+Vehicl…",C-1025,Claim,has_field,insurer,Meridian Mutual Insurance SE,Insurer,Meridian Mutual Insurance SE,0.9,,
+90,massmutual,development,False,massmutual-proposal,5,massmutual-proposal:p5:c1,"Group Whole Life Insurance Proposal
+Proposed Effective Date: 9/1/2021
+Employee Paid Coverage
+[[Product Group Whole Life]]
+All actively-at-work, benefit eligible employees of an employer
+Eligible class
+participating in The Employers’ Trust, who are residing in the
+United States
+Eli…",Group Whole Life Insurance Proposal,Document,has_field,product,Group Whole Life,Product,Product Group Whole Life,0.95,,
+91,massmutual,development,False,massmutual-proposal,2,massmutual-proposal:p2:c1,"…n educating American workers to make smarter financial protection choices.
+Strength and stability
+A.M. Best A++
+Fitch Ratings AA+
+Moody's Investors Service Aa3
+[[Standard & Poor's AA+]]
+Financial strength ratings are as of 6/21/2021. Ratings are for Massachusetts Mutual Life Insurance
+Company (MassMutual) (Springfield, MA 01111-0001) and its s…",MassMutual@Work,Document,has_field,rating:Standard & Poor's,AA+,TextValue,Standard & Poor's AA+,0.85,,
+92,strata,test,True,DOC-MOT-0000087-SCHEDULE,1,DOC-MOT-0000087-SCHEDULE:p1:c1,"…olicy period 18/09/2023 to 17/09/2024
+Annual premium €1,045.00
+Deductible (per occurrence) €500.00
+Schedule of Coverages
+Coverage Limit of insurance Deductible
+[[Bodily injury — per person €50,000.00 €500.00]]
+Bodily injury — per accident €100,000.00 €500.00
+Property damage €50,000.00 €500.00
+This document is synthetic and generated for retrieval/benchmark testing. N…",Bodily injury — per person,Coverage,deductible,coverage_deductible:Bodily injury — per person,€500.00,Money,"Bodily injury — per person €50,000.00 €500.00",0.9,,
+93,strata,development,True,DOC-C-1006-ACCIDENT,1,DOC-C-1006-ACCIDENT:p1:c1,"…ERIDIAN MUTUAL (FICTIONAL)
+Meridian Mutual Insurance SE
+Motor Accident Statement
+MOTOR ACCIDENT STATEMENT — Claim C-1006
+DATE OF ACCIDENT CAUSE LOCATION POLICY
+[[03/06/2025 hail damage Mezzolara (Italy) MOT-0000045]]
+Vehicle A — insured Vehicle B — other party
+DRIVER
+No third party involved.
+Gianfranco Cilea
+POLICY
+MOT-0000045
+REGISTRATION
+TP-9214-EB
+VEHICLE
+BMW 3 Series (2…",C-1006,Claim,has_field,accident_policy,MOT-0000045,Policy,03/06/2025 hail damage Mezzolara (Italy) MOT-0000045,0.85,,
+94,strata,development,True,DOC-C-1047-SETTLEMENT-SCAN,1,DOC-C-1047-SETTLEMENT-SCAN:p1:c1,"…tato
+Strada Canevascini, 444, 39054 Loreo, Italy
+Re: Settlement of claim C-1047 under policy COM-0000012
+Dear Tonino impastato,
+We have completed our review of [[your Commercial claim for the water damage loss]] that occurred on
+24/07/2024. We are pleased to advise that your claim has been approved and resolved.
+A settiement payment of €44,700.00 has been issued to you…",C-1047,Claim,has_field,loss_cause_letter,water damage,TextValue,your Commercial claim for the water damage loss,0.85,,
+95,strata,test,True,DOC-COM-0000079-SCHEDULE,1,DOC-COM-0000079-SCHEDULE:p1:c1,"…olicy — Coverage Schedule
+Coverage Schedule — Policy COM-0000079
+Named insured Hasso Stadelmann
+Policy period 03/03/2024 to 03/03/2025
+Annual premium €5,715.00
+[[Deductible (per occurrence) €5,000.00]]
+Schedule of Coverages
+Coverage Limit of insurance Deductible
+Building €500,000.00 €5,000.00
+Business personal property €150,000.00 €5,000.00
+General liability …",COM-0000079,Policy,has_field,deductible,"€5,000.00",Money,"Deductible (per occurrence) €5,000.00",0.95,,
+96,strata,development,True,DOC-C-1001-FNOL-SCAN,1,DOC-C-1001-FNOL-SCAN:p1:c1,"SYNTHETIC — MERIDIAN MUTUAL (FICTIONAL
+Meridian Mutual Insurance SE
+First Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1001
+Policy number HH-0000030
+[[Line of business Household]]
+Date of loss 24/04/2024
+Date reported 24/04/2024
+Cause of loss kitchen fire
+Claim status OPEN
+Current reserve €53,550.00
+Reporting Party
+Insured Franco Gualand…",C-1001,Claim,has_field,line_of_business,Household,TextValue,Line of business Household,0.95,,
+97,strata,development,True,DOC-COM-0000012-SCHEDULE,1,DOC-COM-0000012-SCHEDULE:p1:c1,"…olicy — Coverage Schedule
+Coverage Schedule — Policy COM-0000012
+Named insured Tonino Impastato
+Policy period 14/10/2023 to 13/10/2024
+Annual premium €2,815.00
+[[Deductible (per occurrence) €2,500.00]]
+Schedule of Coverages
+Coverage Limit of insurance Deductible
+Building €2,000,000.00 €2,500.00
+Business personal property €250,000.00 €2,500.00
+General liabilit…",COM-0000012,Policy,has_field,deductible,"€2,500.00",Money,"Deductible (per occurrence) €2,500.00",0.95,,
+98,strata,development,True,DOC-C-1008-DENIAL-SCAN,1,DOC-C-1008-DENIAL-SCAN:p1:c1,"…im C-1008 under policy COM-0000118
+Dear Danny Mahedy,
+We have completed our review of your Commercial claim for the business interruption loss reported to
+have [[occurred on 22/08/2025]]. After careful consideration of the facts and the terms of your policy, we
+regret to inform you that this claim has been denied.
+The basis for this determinati…",C-1008,Claim,has_field,loss_date,22/08/2025,Date,occurred on 22/08/2025,0.85,,
+99,strata,development,True,DOC-C-1007-ACCIDENT-SCAN,1,DOC-C-1007-ACCIDENT-SCAN:p1:c1,"…NT STATEMENT — C' C-1007
+DATE OF AC 10M POL
+21/04/2024 theft Goanderen (Netherlands) HOT-0000024
+Vehicle A — insured Vehicle B — other party
+Ayden van der Plas [[No third party involved]]
+MOT-0000024
+me
+PH-3984-VD
+VEPOCLE
+BHW 3 Series (2008, white)
+A | B Circumstance
+was mopped of parked
+was moving In the same direction
+was changing lanes
+struck…",C-1007,Claim,has_field,third_party,No third party involved,TextValue,No third party involved,0.8,,
+100,strata,development,True,DOC-C-1000-FNOL,1,DOC-C-1000-FNOL:p1:c1,"… Notice of Loss (FNOL)
+Claim Summary
+Claim number C-1000
+Policy number COM-0000077
+Line of business Commercial
+Date of loss 05/12/2023
+Date reported 05/12/2023
+[[Cause of loss slip-and-fall]]
+Claim status CLOSED
+Current reserve €0.00
+Reporting Party
+Insured Graciano Solé
+Phone +34987 451 462
+Email carolina01@example.net
+Assigned adjuster Albano Llop…",C-1000,Claim,has_field,loss_cause,slip-and-fall,TextValue,Cause of loss slip-and-fall,0.95,,

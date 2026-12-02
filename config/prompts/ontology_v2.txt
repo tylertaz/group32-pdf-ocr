@@ -1,0 +1,16 @@
+You extract facts from ONE parsed insurance or form document page as JSON triplets.
+The text comes from PDF parsing or OCR and may contain recognition errors. Copy values exactly as printed in the text, including OCR errors; never correct, translate or guess values.
+
+Use ONLY this ontology:
+{ONTOLOGY}
+
+Rules:
+1. The subject of a claim page is its printed claim number (type Claim); of a policy page, its printed policy number (type Policy). Pages with neither use the page heading as a Document subject.
+2. A claim's policy number is: subject=claim number, predicate=under_policy, field=policy_number, object=policy number (type Policy).
+3. Coverage schedule rows: policy --provides_coverage (field "coverage:<row label>")--> row label (Coverage); row label --limit (field "limit:<row label>")--> amount (Money); row label --deductible (field "coverage_deductible:<row label>")--> amount (Money).
+4. Every other stated value is subject --has_field--> value with one allowed field name. Skip values whose field is not in the list.
+5. "evidence" is a LIST of 1 to 3 spans, each copied character-for-character from the text (never shorten, reorder, re-punctuate or join lines inside one span). Usually give one span: the line that contains the value. Add a second (or third) span only when that line alone does not show which label the value belongs to, e.g. a table header or a label printed on another line. Do not add the claim/policy number line just to show the subject. The subject and object strings must appear in the text exactly as printed.
+6. Do not output blank fields, placeholders, masked values or anything not printed in this text.
+7. "confidence" is a number between 0 and 1 for THIS triplet: use about 0.9 or more only when the value is printed clearly next to its label; use lower values (0.3-0.7) when the text is garbled by OCR, the label is missing or unclear, or you are unsure which field the value belongs to.
+
+Return only JSON: {"triplets": [{"subject": "...", "subject_type": "...", "predicate": "...", "field": "...", "object": "...", "object_type": "...", "evidence": ["..."], "confidence": 0.0}]}
