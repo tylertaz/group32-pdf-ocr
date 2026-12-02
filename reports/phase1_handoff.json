@@ -1,0 +1,131 @@
+{
+  "scope": "Aarav Phase 1 core implementation and evaluated sample handoff",
+  "page_count": 70,
+  "document_count": 65,
+  "chunk_count": 70,
+  "by_dataset": {
+    "strata": 49,
+    "massmutual": 6,
+    "funsd": 15
+  },
+  "by_split": {
+    "development": 40,
+    "test": 30
+  },
+  "by_extractor": {
+    "pdfplumber": 33,
+    "tesseract": 37
+  },
+  "max_chunk_tokens": 581,
+  "short_chunks": 65,
+  "standard_parsing_command": "scripts/parse_project.py",
+  "artifacts": {
+    "data/processed/handoff/pages.jsonl": "754f8ddde12576c160e484237ffeaa0804801bbbd35faf8a381a3994739629f8",
+    "data/processed/handoff/chunks.jsonl": "9c3a892ca4b2256fde4b13df088fc6b5ece42256f88d2ba1906837e122f9d55a"
+  },
+  "inputs_sha256": {
+    "data/processed/router_fit/auto/pages.jsonl": "93b2c0c5b4c81b92efb0c35eba78ae22684a336355f06a51fb436a837d5f85fe",
+    "data/processed/heldout_router/auto/pages.jsonl": "50cb470458f1ada3cf63ce1356a2b31e627adf51204136892f40a1d4767a970b",
+    "reports/reference_benchmarks.json": "1a4ba77e6242bbd439dfe785ccf02462bbd02a7de73f5b5696125ad3fcac82f0",
+    "reports/scan_degradation.json": "36d56a92a0412814902aa72f1288f3fde98c78c62df113d8e104e1e54447690c",
+    "reports/statistical_comparisons.json": "dd17153ddd62fc4c48a679eb96f7a384b8f6ea11ecc3b7b5927a360851a7ee32",
+    "reports/project_entrypoint.json": "db165d56a98cb57e56c9a1c41da95c374914f2165766ab875560de3283701b29",
+    "docs/annotation_guide.md": "b64a4821d5315e8e96b389af998e0e390d5f87c0bc2587d04741d9e0c66d1e2a",
+    "docs/phase1_report.md": "07db5eadf4c0b951d4d4e5cc33f65f2379427d899a5b947c513f79cc1bd99074",
+    "docs/proposal_updates.md": "3940618e29c7afd87f624bc710a63bffc2522590df1ff309037b49678934ed1d",
+    "data/selection/handoff_tags.json": "8133afefb46a87da9d8f91d324f26d62ac67fc8a257b6ad66c1ffcbbd31c4b9e",
+    "scripts/build_handoff.py": "3ef98a219467f77f77ca4c4615a03a5ca50c591ee59d21e4c55bc690d22d9712"
+  },
+  "reference_benchmarks": {
+    "extraction_chunks": 65,
+    "entity_mentions": 691,
+    "relations": 626,
+    "questions": 68,
+    "question_kinds": {
+      "single_page": 42,
+      "multi_document": 14,
+      "unanswerable": 12
+    },
+    "questions_by_split": {
+      "development": 28,
+      "test": 40
+    },
+    "reference_version": 2
+  },
+  "statistical_comparisons": {
+    "development_parser_comparison": {
+      "reference_pages": 39,
+      "source_groups": 14,
+      "pairs": 28
+    },
+    "development_image_preprocessing": {
+      "reference_pages": 16,
+      "source_groups": 13,
+      "pairs": 15
+    },
+    "reserved_test_parsers": {
+      "reference_pages": 26,
+      "source_groups": 16,
+      "pairs": 6
+    },
+    "development_controlled_scans": {
+      "reference_pages": 8,
+      "source_groups": 7,
+      "pairs": 45
+    }
+  },
+  "scan_robustness": {
+    "source_pages": 8,
+    "rendered_images": 40,
+    "ocr_runs": 80
+  },
+  "sample_tags": "data/selection/handoff_tags.json",
+  "router_model_sha256": "69fd4ee25b5dfdfb826aa85de1a2fe4bc87b328cde3c2d0d3c90ead98351775a",
+  "protocol_sha256": "ea4a626b0ccf409d193d95207e6565071708b992d0f463ac4b64815e406f9929",
+  "completed": [
+    "Frozen local inventory and source hashes for the selected datasets.",
+    "Native/OCR baselines, OCR preprocessing experiment and modern-parser development comparisons.",
+    "Group-separated development/test assignment and source-checked reference preparation.",
+    "Logistic regression router with grouped development cross-validation.",
+    "Fixed reserved-test evaluation with text, currency, table-value and reading-order checks.",
+    "Page-linked text blocks, coordinates, source hashes and token-bounded chunks.",
+    "Source-reviewed sample layout/type/length tags, annotation guide and Phase 1 report section.",
+    "65 source-checked extraction reference chunks and 68 evidence-linked QA questions, including 40 held-out questions.",
+    "Controlled development-only scan-degradation experiment with 80 OCR runs.",
+    "Grouped CER/WER confidence intervals and Holm-adjusted paired comparisons for every saved comparison family.",
+    "Standard learned-router entry point with a real-OCR native, scanned and mixed PDF regression check."
+  ],
+  "evaluation_reports": [
+    "reports/router_evaluation.json",
+    "reports/heldout_evaluation.json",
+    "reports/docling_comparison.json",
+    "reports/smoldocling_comparison.json",
+    "reports/pdf_extract_kit_comparison.json",
+    "reports/ocr_preprocessing.json",
+    "reports/reference_benchmarks.json",
+    "reports/scan_degradation.json",
+    "reports/statistical_comparisons.json",
+    "reports/project_entrypoint.json"
+  ],
+  "contract": {
+    "page_identity": [
+      "document_id",
+      "page",
+      "sha256"
+    ],
+    "coordinates": "top-left; PDF points or source-image pixels, recorded per page",
+    "block_and_chunk_offsets": "Exact character slices of the associated extracted page text",
+    "partitioning": "Keep split and group_id when creating extraction training or evaluation sets",
+    "ingest": "pages.jsonl/chunks.jsonl contain extracted source content; reference transcripts/answers are not included"
+  },
+  "limitations": [
+    "The packaged sample is 70 pages, not the entire 1,245-page parsing inventory.",
+    "Source-checked references retain their provenance; no independent human annotation is claimed.",
+    "Reference annotations cover declared fields; no exhaustive free-text ontology annotation or inter-rater agreement is claimed.",
+    "Four reserved-test forms remain excluded from scoring for unresolved source text; their predictions remain packaged.",
+    "Modern-parser comparisons are development results; reserved-test evaluation covers native/OCR/heuristic/learned routing.",
+    "PDF-Extract-Kit table recognition was unavailable on this hardware; only layout/OCR was benchmarked.",
+    "Shared template families remain across source groups.",
+    "Entity/relation extraction, ontology modeling, graph construction, retrieval and the web interface belong to later phases."
+  ]
+}

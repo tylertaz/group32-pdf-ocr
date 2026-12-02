@@ -1,0 +1,139 @@
+{
+  "purpose": "Fixed development-only OCR robustness experiment, independent of the sealed reserved test",
+  "seed": 32,
+  "pages": [
+    {
+      "case_id": "scan-01",
+      "document_id": "DOC-COM-0000012-DEC",
+      "page": 1,
+      "split": "development",
+      "dataset": "strata",
+      "group_id": "group-dc8899e3868ec4e5",
+      "source_path": "data/raw/strata/docs/policy/COM-0000012-declarations.pdf",
+      "source_sha256": "ad24ee3b8ae18d9716b9c98b37772312b27d19cd8ced961c487dd160d7b8c35f",
+      "reference_path": "data/reference/parsing/page-007.txt",
+      "reference_sha256": "b8b75763d46c09b44d4ebd0b64c5e3e692a38dc73e6ace364b71348978101387"
+    },
+    {
+      "case_id": "scan-02",
+      "document_id": "DOC-C-1047-ESTIMATE",
+      "page": 1,
+      "split": "development",
+      "dataset": "strata",
+      "group_id": "group-dc8899e3868ec4e5",
+      "source_path": "data/raw/strata/docs/claim/C-1047-estimate.pdf",
+      "source_sha256": "edea64b302beaa9fb3cb43d6946bbd6217f4181c86dde27174073503679d2139",
+      "reference_path": "data/reference/parsing/page-002.txt",
+      "reference_sha256": "2520f724e919baa7cebec51ae9fec3b4cafe5a3b5761a3d86289b03a1242d79c"
+    },
+    {
+      "case_id": "scan-03",
+      "document_id": "DOC-C-1000-FNOL",
+      "page": 1,
+      "split": "development",
+      "dataset": "strata",
+      "group_id": "group-7087a991e4eb8963",
+      "source_path": "data/raw/strata/docs/claim/C-1000-fnol.pdf",
+      "source_sha256": "b176becfbd4a45d04ccf22a48918c76e9bbd25d9295efd91023499584895c44f",
+      "reference_path": "data/reference/parsing/page-021.txt",
+      "reference_sha256": "7db2ae0a6d0c38ace7a3ae1d3c1f334a95bc488075f8324007c739df6e7172bf"
+    },
+    {
+      "case_id": "scan-04",
+      "document_id": "DOC-C-1001-FNOL",
+      "page": 1,
+      "split": "development",
+      "dataset": "strata",
+      "group_id": "group-3ae5ba91054ed924",
+      "source_path": "data/raw/strata/docs/claim/C-1001-fnol.pdf",
+      "source_sha256": "290e28ca5a3d4c2b5ee7aa2871fa1e03b9259f92fac795c5f68251cc2b7ce7a5",
+      "reference_path": "data/reference/parsing/page-023.txt",
+      "reference_sha256": "433a87dd6d0f1edde76d4910289165f6cc8b114a411fd2e0ead9c48674c3a759"
+    },
+    {
+      "case_id": "scan-05",
+      "document_id": "DOC-C-1005-SETTLEMENT",
+      "page": 1,
+      "split": "development",
+      "dataset": "strata",
+      "group_id": "group-2302dabb3adb0ac7",
+      "source_path": "data/raw/strata/docs/claim/C-1005-settlement-letter.pdf",
+      "source_sha256": "9500e6291678c7b6cae72c731277ee5f6eb89baea7b4d89b359c41d4f1c76e9e",
+      "reference_path": "data/reference/parsing/page-027.txt",
+      "reference_sha256": "56e99e7605ea289b464c21f49a4bd2f80443f7c73dff9a67bcdd78eaca4a5155"
+    },
+    {
+      "case_id": "scan-06",
+      "document_id": "DOC-C-1004-DENIAL",
+      "page": 1,
+      "split": "development",
+      "dataset": "strata",
+      "group_id": "group-f8050cf6b1701cee",
+      "source_path": "data/raw/strata/docs/claim/C-1004-denial-letter.pdf",
+      "source_sha256": "247de1b8e1fa6c39784d18dd342d0ac37d83e1a750268cbf2e211a04d9f69c7b",
+      "reference_path": "data/reference/parsing/page-033.txt",
+      "reference_sha256": "40cd3afa9253fb66656381b70f430ba998dbc085bb5178f2fa37517549068e6b"
+    },
+    {
+      "case_id": "scan-07",
+      "document_id": "DOC-C-1006-ACCIDENT",
+      "page": 1,
+      "split": "development",
+      "dataset": "strata",
+      "group_id": "group-b65fcf4df5f1748a",
+      "source_path": "data/raw/strata/docs/claim/C-1006-accident-statement.pdf",
+      "source_sha256": "5f8d3609bdd892e4f37f3531c343c585e3b4d059ff0aa681251b2ad4eebfa207",
+      "reference_path": "data/reference/parsing/page-037.txt",
+      "reference_sha256": "b033a48df0ae19c4858267319de0302027ce239354b9d435432b5edf474672c5"
+    },
+    {
+      "case_id": "scan-08",
+      "document_id": "massmutual-proposal",
+      "page": 5,
+      "split": "development",
+      "dataset": "massmutual",
+      "group_id": "group-c9186becff5ad6f4",
+      "source_path": "data/raw/massmutual/proposal.pdf",
+      "source_sha256": "be96b0db650ddd8e900d903debc03966c8596677a5c3cce34531b7ff330c5bb1",
+      "reference_path": "data/reference/parsing/page-014.txt",
+      "reference_sha256": "08a020a8fd08d477db6d0eddc0b2119962ce2e2a1d34a3ac944aeb951292d2ed"
+    }
+  ],
+  "conditions": [
+    "clean_300_dpi",
+    "skew_3_degrees",
+    "blur_low_contrast",
+    "low_resolution_jpeg",
+    "combined"
+  ],
+  "preprocessing": [
+    "baseline",
+    "deskew"
+  ],
+  "parameters": {
+    "render_dpi": 300,
+    "skew_degrees": 3,
+    "rotate_expand": true,
+    "contrast_factor": 0.55,
+    "blur_radius": 1.1,
+    "noise_standard_deviation": 3.5,
+    "downsample_scale": 0.5,
+    "jpeg_quality": 35,
+    "jpeg_subsampling": 0,
+    "restore_original_resolution": true,
+    "tesseract_psm": 3,
+    "language": "eng",
+    "variant_order": "seed32_shuffle",
+    "combined_order": [
+      "rotate",
+      "contrast_blur_noise",
+      "downsample_jpeg_upsample"
+    ]
+  },
+  "fixed_inputs_sha256": {
+    "src/parsing.py": "db314ce740e9c981ffa07a5826ec661358177b191ddb4f41e31936bde8e4a93a",
+    "src/preprocessing.py": "d10227b38cc06de8d8dd3a20bd2b4e8c39da197131b22ffb9aa1fb7bb2a08840",
+    "scripts/evaluate_parsing.py": "14031a1a0903cec00d8fa81bf404989994563b00ce103af1588157b4375c49ca",
+    "data/processed/reference_pool/native/pages.jsonl": "b59f63595c53c45db1135e40f483cba4bd340cfca9efeda9bd0ba1f20a574ef3"
+  }
+}

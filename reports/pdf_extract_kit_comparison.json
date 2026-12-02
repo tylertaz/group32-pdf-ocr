@@ -1,0 +1,1636 @@
+{
+  "scope": "Layout detection plus Latin-script OCR through ONNX Runtime, with a fixed custom ordering adapter",
+  "reference_statuses": {
+    "provisional_review": 39,
+    "human_verified": 0
+  },
+  "references_scored": 39,
+  "configuration": {
+    "source_repo": "https://github.com/opendatalab/PDF-Extract-Kit.git",
+    "source_revision": "fdb25fd4bd9058ba4e13ac16cb68d4f06b23df56",
+    "model_repo": "opendatalab/PDF-Extract-Kit-1.0",
+    "model_revision": "ed6b654c018d742e65a17671e379c5e6ecc87ec9",
+    "layout_model": "models/Layout/YOLO/doclayout_yolo_ft.pt",
+    "det_model_dir": "models/OCR/paddleocr/whl/det/en/en_PP-OCRv3_det_infer",
+    "rec_model_dir": "models/OCR/PaddleOCR/rec/latin_PP-OCRv3_rec_infer",
+    "rec_model_archive_url": "https://paddleocr.bj.bcebos.com/PP-OCRv3/multilingual/latin_PP-OCRv3_rec_infer.tar",
+    "rec_archive_sha256": "b44b2bc42e98b2d9eac4253e1c4619b88ca06618e04701984db7736ae0578876",
+    "rec_dictionary": "ppocr/utils/dict/latin_dict.txt",
+    "cls_model_dir": "models/OCR/paddleocr/whl/cls/ch_ppocr_mobile_v2.0_cls_infer",
+    "device": "cpu",
+    "torch_threads": 4,
+    "ocr_threads": "ONNX Runtime default",
+    "dpi": 300,
+    "layout_img_size": 1024,
+    "layout_conf": 0.25,
+    "layout_iou": 0.45,
+    "ocr_detection_lang": "en",
+    "ocr_recognition": "Latin PP-OCRv3",
+    "det_db_box_thresh": 0.3,
+    "use_angle_cls": false,
+    "ocr_backend": "onnxruntime",
+    "drop_score": 0.5,
+    "det_limit_side_len": 960,
+    "ocr_version": "PP-OCRv4",
+    "reading_order": "layout anchors top-to-bottom, left-to-right; spans within regions; unmatched spans kept",
+    "table_structure": "unavailable_cuda_required",
+    "formula_recognition": "disabled",
+    "rec_dictionary_sha256": "8e6d4e3629788c35c31f7e530287d6147b549bb7a265bd6708bb281134429e2c"
+  },
+  "versions": {
+    "torch": "2.5.1",
+    "torchvision": "0.20.1",
+    "paddlepaddle": "2.6.2",
+    "paddleocr": "2.7.3",
+    "paddle2onnx": "1.3.1",
+    "onnxruntime": "1.31.1",
+    "doclayout-yolo": "0.0.3",
+    "numpy": "1.26.4",
+    "pypdfium2": "5.14.0"
+  },
+  "model_files": [
+    {
+      "path": "models/Layout/YOLO/doclayout_yolo_ft.pt",
+      "sha256": "9a2ee0220fe3d9ad31b47e1d9f1282f46959a54e4618fce9cffcc9715b8286e2",
+      "bytes": 40709302
+    },
+    {
+      "path": "models/OCR/paddleocr/whl/det/en/en_PP-OCRv3_det_infer/inference.pdmodel",
+      "sha256": "c4bfb1b05d9d1d5a760801eaf6d20180ef7e47bcc675fb17d1f3a89da5fef427",
+      "bytes": 1590133
+    },
+    {
+      "path": "models/OCR/paddleocr/whl/det/en/en_PP-OCRv3_det_infer/inference.pdiparams",
+      "sha256": "83676ec730627ab4502f401410a4b6a3ce1c0bb98fa249b71db055b6bddae051",
+      "bytes": 2377917
+    },
+    {
+      "path": "models/OCR/paddleocr/whl/det/en/en_PP-OCRv3_det_infer/inference.pdiparams.info",
+      "sha256": "2fe414d9eadf914bf44e3f9ba212988a6f26f364e4f87c6d0af57438ffffc0c4",
+      "bytes": 26392
+    },
+    {
+      "path": "models/OCR/paddleocr/whl/cls/ch_ppocr_mobile_v2.0_cls_infer/inference.pdmodel",
+      "sha256": "3c4337ec61722a20b1dca2e5bfaffc313c0592bc89ad6e0d45168224186f6683",
+      "bytes": 1624487
+    },
+    {
+      "path": "models/OCR/paddleocr/whl/cls/ch_ppocr_mobile_v2.0_cls_infer/inference.pdiparams",
+      "sha256": "d1efda1b80e174b4fcb168a035ac96c1af4938892bd86a55f300a6027105d08c",
+      "bytes": 539978
+    },
+    {
+      "path": "models/OCR/paddleocr/whl/cls/ch_ppocr_mobile_v2.0_cls_infer/inference.pdiparams.info",
+      "sha256": "ee0c2eaa4c09814802bf520c01dfdbc1345dc2879dc9e67424d32c7b0ee88e59",
+      "bytes": 18545
+    },
+    {
+      "path": "models/OCR/PaddleOCR/rec/latin_PP-OCRv3_rec_infer/inference.pdmodel",
+      "sha256": "23e11a537d8cd7ebab669a9e48fb12f49c295ca9ecde398c6b5460830bd174b8",
+      "bytes": 1201877
+    },
+    {
+      "path": "models/OCR/PaddleOCR/rec/latin_PP-OCRv3_rec_infer/inference.pdiparams",
+      "sha256": "fa6f22a8b2a669c7d5b4dfd2607491abd4cd2467adf7077c9cc70ce8c47b61d9",
+      "bytes": 8940218
+    },
+    {
+      "path": "models/OCR/PaddleOCR/rec/latin_PP-OCRv3_rec_infer/inference.pdiparams.info",
+      "sha256": "cf79f0b9689b4d6b8094d8bfe2481dc4b4d1699adb622568384695b5f56dc600",
+      "bytes": 21964
+    }
+  ],
+  "onnx_conversion": {
+    "original": {
+      "config": {
+        "source_repo": "https://github.com/opendatalab/PDF-Extract-Kit.git",
+        "source_revision": "fdb25fd4bd9058ba4e13ac16cb68d4f06b23df56",
+        "model_repo": "opendatalab/PDF-Extract-Kit-1.0",
+        "model_revision": "ed6b654c018d742e65a17671e379c5e6ecc87ec9",
+        "layout_model": "models/Layout/YOLO/doclayout_yolo_ft.pt",
+        "det_model_dir": "models/OCR/paddleocr/whl/det/en/en_PP-OCRv3_det_infer",
+        "rec_model_dir": "models/OCR/PaddleOCR/rec/latin_PP-OCRv3_rec_infer",
+        "rec_model_archive_url": "https://paddleocr.bj.bcebos.com/PP-OCRv3/multilingual/latin_PP-OCRv3_rec_infer.tar",
+        "rec_archive_sha256": "b44b2bc42e98b2d9eac4253e1c4619b88ca06618e04701984db7736ae0578876",
+        "rec_dictionary": "ppocr/utils/dict/latin_dict.txt",
+        "cls_model_dir": "models/OCR/paddleocr/whl/cls/ch_ppocr_mobile_v2.0_cls_infer"
+      },
+      "files": [
+        {
+          "path": "models/Layout/YOLO/doclayout_yolo_ft.pt",
+          "sha256": "9a2ee0220fe3d9ad31b47e1d9f1282f46959a54e4618fce9cffcc9715b8286e2",
+          "bytes": 40709302
+        },
+        {
+          "path": "models/OCR/paddleocr/whl/det/en/en_PP-OCRv3_det_infer/inference.pdmodel",
+          "sha256": "c4bfb1b05d9d1d5a760801eaf6d20180ef7e47bcc675fb17d1f3a89da5fef427",
+          "bytes": 1590133
+        },
+        {
+          "path": "models/OCR/paddleocr/whl/det/en/en_PP-OCRv3_det_infer/inference.pdiparams",
+          "sha256": "83676ec730627ab4502f401410a4b6a3ce1c0bb98fa249b71db055b6bddae051",
+          "bytes": 2377917
+        },
+        {
+          "path": "models/OCR/paddleocr/whl/det/en/en_PP-OCRv3_det_infer/inference.pdiparams.info",
+          "sha256": "2fe414d9eadf914bf44e3f9ba212988a6f26f364e4f87c6d0af57438ffffc0c4",
+          "bytes": 26392
+        },
+        {
+          "path": "models/OCR/paddleocr/whl/cls/ch_ppocr_mobile_v2.0_cls_infer/inference.pdmodel",
+          "sha256": "3c4337ec61722a20b1dca2e5bfaffc313c0592bc89ad6e0d45168224186f6683",
+          "bytes": 1624487
+        },
+        {
+          "path": "models/OCR/paddleocr/whl/cls/ch_ppocr_mobile_v2.0_cls_infer/inference.pdiparams",
+          "sha256": "d1efda1b80e174b4fcb168a035ac96c1af4938892bd86a55f300a6027105d08c",
+          "bytes": 539978
+        },
+        {
+          "path": "models/OCR/paddleocr/whl/cls/ch_ppocr_mobile_v2.0_cls_infer/inference.pdiparams.info",
+          "sha256": "ee0c2eaa4c09814802bf520c01dfdbc1345dc2879dc9e67424d32c7b0ee88e59",
+          "bytes": 18545
+        },
+        {
+          "path": "models/OCR/PaddleOCR/rec/latin_PP-OCRv3_rec_infer/inference.pdmodel",
+          "sha256": "23e11a537d8cd7ebab669a9e48fb12f49c295ca9ecde398c6b5460830bd174b8",
+          "bytes": 1201877
+        },
+        {
+          "path": "models/OCR/PaddleOCR/rec/latin_PP-OCRv3_rec_infer/inference.pdiparams",
+          "sha256": "fa6f22a8b2a669c7d5b4dfd2607491abd4cd2467adf7077c9cc70ce8c47b61d9",
+          "bytes": 8940218
+        },
+        {
+          "path": "models/OCR/PaddleOCR/rec/latin_PP-OCRv3_rec_infer/inference.pdiparams.info",
+          "sha256": "cf79f0b9689b4d6b8094d8bfe2481dc4b4d1699adb622568384695b5f56dc600",
+          "bytes": 21964
+        }
+      ]
+    },
+    "files": [
+      {
+        "path": "detection.onnx",
+        "sha256": "ea07c15d38ac40cd69da3c493444ec75b44ff23840553ff8ba102c1219ed39c2",
+        "bytes": 2421707
+      },
+      {
+        "path": "recognition.onnx",
+        "sha256": "e986ac261c2fe3118879d76d68a00186540911838543da9a0a6e7dd096b965b2",
+        "bytes": 8977705
+      }
+    ],
+    "versions": {
+      "paddle2onnx": "1.3.1",
+      "paddlepaddle": "2.6.2"
+    },
+    "opset": 14,
+    "quantized": false
+  },
+  "comparisons": {
+    "native": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.44187619799300937,
+          "corpus_wer": 0.44910485933503835
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.19836081568933556,
+          "corpus_wer": 0.2421120412105602
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 1.0,
+          "corpus_wer": 1.0
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 23,
+          "corpus_cer": 0.09178249399535378,
+          "corpus_wer": 0.11409574468085107
+        },
+        "image": {
+          "pages": 16,
+          "corpus_cer": 1.0,
+          "corpus_wer": 1.0
+        }
+      },
+      "currency_retention_by_dataset": {
+        "strata": {
+          "expected_occurrences": 47,
+          "predicted_occurrences": 35,
+          "matched_occurrences": 35,
+          "recall": 0.7446808510638298,
+          "precision": 1.0
+        },
+        "massmutual": {
+          "expected_occurrences": 15,
+          "predicted_occurrences": 15,
+          "matched_occurrences": 15,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "funsd": {
+          "expected_occurrences": 0,
+          "predicted_occurrences": 0,
+          "matched_occurrences": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "currency_mismatches": [
+        {
+          "document_id": "DOC-C-1047-FNOL-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "0",
+              "count": 1
+            }
+          ],
+          "extra": []
+        },
+        {
+          "document_id": "DOC-C-1047-SETTLEMENT-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "4.47E+4",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "2.5E+3",
+              "count": 1
+            }
+          ],
+          "extra": []
+        },
+        {
+          "document_id": "DOC-C-1000-FNOL-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "0",
+              "count": 1
+            }
+          ],
+          "extra": []
+        },
+        {
+          "document_id": "DOC-C-1001-FNOL-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "5.355E+4",
+              "count": 1
+            }
+          ],
+          "extra": []
+        },
+        {
+          "document_id": "DOC-C-1002-FNOL-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "0",
+              "count": 1
+            }
+          ],
+          "extra": []
+        },
+        {
+          "document_id": "DOC-C-1005-SETTLEMENT-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "2.9E+3",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "5E+2",
+              "count": 1
+            }
+          ],
+          "extra": []
+        },
+        {
+          "document_id": "DOC-C-1009-SETTLEMENT-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "3.36E+4",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "1E+3",
+              "count": 1
+            }
+          ],
+          "extra": []
+        },
+        {
+          "document_id": "DOC-C-1010-SETTLEMENT-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "3.1E+3",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "1E+3",
+              "count": 1
+            }
+          ],
+          "extra": []
+        }
+      ],
+      "table_detections": 17,
+      "scored_pages": 39,
+      "note": "Table counts are detections, not precision/recall or evidence of correct table structure."
+    },
+    "ocr": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.21392866538880745,
+          "corpus_wer": 0.25191815856777494
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.09415552736852376,
+          "corpus_wer": 0.1262073406310367
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 0.5928302721841116,
+          "corpus_wer": 0.8705547652916074
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 23,
+          "corpus_cer": 0.12021104854904123,
+          "corpus_wer": 0.14893617021276595
+        },
+        "image": {
+          "pages": 16,
+          "corpus_cer": 0.39322818875954435,
+          "corpus_wer": 0.5124688279301746
+        }
+      },
+      "currency_retention_by_dataset": {
+        "strata": {
+          "expected_occurrences": 47,
+          "predicted_occurrences": 47,
+          "matched_occurrences": 47,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "massmutual": {
+          "expected_occurrences": 15,
+          "predicted_occurrences": 9,
+          "matched_occurrences": 9,
+          "recall": 0.6,
+          "precision": 1.0
+        },
+        "funsd": {
+          "expected_occurrences": 0,
+          "predicted_occurrences": 0,
+          "matched_occurrences": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "currency_mismatches": [
+        {
+          "document_id": "massmutual-proposal",
+          "page": 4,
+          "missing": [
+            {
+              "currency": "$",
+              "value": "0",
+              "count": 2
+            },
+            {
+              "currency": "$",
+              "value": "182",
+              "count": 1
+            },
+            {
+              "currency": "$",
+              "value": "185",
+              "count": 1
+            },
+            {
+              "currency": "$",
+              "value": "188",
+              "count": 1
+            },
+            {
+              "currency": "$",
+              "value": "191",
+              "count": 1
+            }
+          ],
+          "extra": []
+        }
+      ],
+      "table_detections": 0,
+      "scored_pages": 39,
+      "note": "Table counts are detections, not precision/recall or evidence of correct table structure."
+    },
+    "heuristic": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.14665313639267863,
+          "corpus_wer": 0.1723785166240409
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.19836081568933556,
+          "corpus_wer": 0.2421120412105602
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 0.5928302721841116,
+          "corpus_wer": 0.8705547652916074
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 23,
+          "corpus_cer": 0.09178249399535378,
+          "corpus_wer": 0.11409574468085107
+        },
+        "image": {
+          "pages": 16,
+          "corpus_cer": 0.39322818875954435,
+          "corpus_wer": 0.5124688279301746
+        }
+      },
+      "currency_retention_by_dataset": {
+        "strata": {
+          "expected_occurrences": 47,
+          "predicted_occurrences": 47,
+          "matched_occurrences": 47,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "massmutual": {
+          "expected_occurrences": 15,
+          "predicted_occurrences": 15,
+          "matched_occurrences": 15,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "funsd": {
+          "expected_occurrences": 0,
+          "predicted_occurrences": 0,
+          "matched_occurrences": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "currency_mismatches": [],
+      "table_detections": 17,
+      "scored_pages": 39,
+      "note": "Table counts are detections, not precision/recall or evidence of correct table structure."
+    },
+    "heuristic_deskew": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.1298154620964408,
+          "corpus_wer": 0.15575447570332482
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.19836081568933556,
+          "corpus_wer": 0.2421120412105602
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 0.6001327727373312,
+          "corpus_wer": 0.8862019914651493
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 23,
+          "corpus_cer": 0.09178249399535378,
+          "corpus_wer": 0.11409574468085107
+        },
+        "image": {
+          "pages": 16,
+          "corpus_cer": 0.3672549755914382,
+          "corpus_wer": 0.49002493765586036
+        }
+      },
+      "currency_retention_by_dataset": {
+        "strata": {
+          "expected_occurrences": 47,
+          "predicted_occurrences": 47,
+          "matched_occurrences": 47,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "massmutual": {
+          "expected_occurrences": 15,
+          "predicted_occurrences": 15,
+          "matched_occurrences": 15,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "funsd": {
+          "expected_occurrences": 0,
+          "predicted_occurrences": 0,
+          "matched_occurrences": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "currency_mismatches": [],
+      "table_detections": 17,
+      "scored_pages": 39,
+      "note": "Table counts are detections, not precision/recall or evidence of correct table structure."
+    },
+    "docling": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.13154433043935806,
+          "corpus_wer": 0.1772378516624041
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.14752658795980095,
+          "corpus_wer": 0.18158403090792016
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 0.5202478424430184,
+          "corpus_wer": 0.6401137980085349
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 23,
+          "corpus_cer": 0.08394692286490531,
+          "corpus_wer": 0.11675531914893617
+        },
+        "image": {
+          "pages": 16,
+          "corpus_cer": 0.327387658029791,
+          "corpus_wer": 0.40980881130507063
+        }
+      },
+      "currency_retention_by_dataset": {
+        "strata": {
+          "expected_occurrences": 47,
+          "predicted_occurrences": 47,
+          "matched_occurrences": 46,
+          "recall": 0.9787234042553191,
+          "precision": 0.9787234042553191
+        },
+        "massmutual": {
+          "expected_occurrences": 15,
+          "predicted_occurrences": 15,
+          "matched_occurrences": 15,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "funsd": {
+          "expected_occurrences": 0,
+          "predicted_occurrences": 0,
+          "matched_occurrences": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "currency_mismatches": [
+        {
+          "document_id": "DOC-C-1009-SETTLEMENT-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "1E+3",
+              "count": 1
+            }
+          ],
+          "extra": [
+            {
+              "currency": "\u20ac",
+              "value": "1",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "table_detections": 13,
+      "scored_pages": 39,
+      "note": "Table counts are detections, not precision/recall or evidence of correct table structure."
+    },
+    "smoldocling": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.04882173864020747,
+          "corpus_wer": 0.08414322250639386
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.14128207630012685,
+          "corpus_wer": 0.17385705086928527
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 0.5476875414914805,
+          "corpus_wer": 0.7453769559032717
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 23,
+          "corpus_cer": 0.07244950190967438,
+          "corpus_wer": 0.10904255319148937
+        },
+        "image": {
+          "pages": 16,
+          "corpus_cer": 0.2116660408061084,
+          "corpus_wer": 0.2963424771404821
+        }
+      },
+      "currency_retention_by_dataset": {
+        "strata": {
+          "expected_occurrences": 47,
+          "predicted_occurrences": 48,
+          "matched_occurrences": 47,
+          "recall": 1.0,
+          "precision": 0.9791666666666666
+        },
+        "massmutual": {
+          "expected_occurrences": 15,
+          "predicted_occurrences": 17,
+          "matched_occurrences": 13,
+          "recall": 0.8666666666666667,
+          "precision": 0.7647058823529411
+        },
+        "funsd": {
+          "expected_occurrences": 0,
+          "predicted_occurrences": 0,
+          "matched_occurrences": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "currency_mismatches": [
+        {
+          "document_id": "massmutual-proposal",
+          "page": 4,
+          "missing": [
+            {
+              "currency": "$",
+              "value": "5E+4",
+              "count": 1
+            },
+            {
+              "currency": "$",
+              "value": "1.38E+3",
+              "count": 1
+            }
+          ],
+          "extra": [
+            {
+              "currency": "$",
+              "value": "182",
+              "count": 1
+            },
+            {
+              "currency": "$",
+              "value": "185",
+              "count": 1
+            },
+            {
+              "currency": "$",
+              "value": "188",
+              "count": 1
+            },
+            {
+              "currency": "$",
+              "value": "191",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "document_id": "DOC-C-1000-FNOL-SCAN",
+          "page": 1,
+          "missing": [],
+          "extra": [
+            {
+              "currency": "\u20ac",
+              "value": "0",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "table_detections": 13,
+      "scored_pages": 39,
+      "note": "All outputs, including failures represented by empty predictions, are included; table counts do not measure correctness."
+    },
+    "pdf_extract_kit_layout_ocr": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.13079264855113315,
+          "corpus_wer": 0.2754475703324808
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.1869450678114938,
+          "corpus_wer": 0.2646490663232453
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 0.36047798185439256,
+          "corpus_wer": 0.5960170697012802
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 23,
+          "corpus_cer": 0.1254085128164744,
+          "corpus_wer": 0.19920212765957446
+        },
+        "image": {
+          "pages": 16,
+          "corpus_cer": 0.2403304543747653,
+          "corpus_wer": 0.48129675810473815
+        }
+      },
+      "scored_pages": 39,
+      "currency_retention_by_dataset": {
+        "strata": {
+          "expected_occurrences": 47,
+          "predicted_occurrences": 44,
+          "matched_occurrences": 16,
+          "recall": 0.3404255319148936,
+          "precision": 0.36363636363636365
+        },
+        "massmutual": {
+          "expected_occurrences": 15,
+          "predicted_occurrences": 15,
+          "matched_occurrences": 15,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "funsd": {
+          "expected_occurrences": 0,
+          "predicted_occurrences": 0,
+          "matched_occurrences": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "currency_mismatches": [
+        {
+          "document_id": "DOC-C-1047-ADJ",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "0",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "4.47E+4",
+              "count": 2
+            },
+            {
+              "currency": "\u20ac",
+              "value": "2.5E+3",
+              "count": 1
+            }
+          ],
+          "extra": [
+            {
+              "currency": "\u00a3",
+              "value": "0",
+              "count": 1
+            },
+            {
+              "currency": "\u00a3",
+              "value": "4.47E+4",
+              "count": 2
+            },
+            {
+              "currency": "\u00a3",
+              "value": "2.5E+3",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "document_id": "DOC-C-1047-ESTIMATE",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "2.36E+4",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "1.652E+4",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "4.72E+4",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "2.5E+3",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "4.47E+4",
+              "count": 1
+            }
+          ],
+          "extra": [
+            {
+              "currency": "\u00a3",
+              "value": "2.36E+4",
+              "count": 1
+            },
+            {
+              "currency": "\u00a3",
+              "value": "1.652E+4",
+              "count": 1
+            },
+            {
+              "currency": "\u00a3",
+              "value": "4.72E+4",
+              "count": 1
+            },
+            {
+              "currency": "\u00a3",
+              "value": "2.5E+3",
+              "count": 1
+            },
+            {
+              "currency": "\u00a3",
+              "value": "4.47E+4",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "document_id": "DOC-C-1047-SETTLEMENT-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "4.47E+4",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "2.5E+3",
+              "count": 1
+            }
+          ],
+          "extra": [
+            {
+              "currency": "\u20ac",
+              "value": "4.47E+5",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "document_id": "DOC-C-1047-SETTLEMENT",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "2.5E+3",
+              "count": 1
+            }
+          ],
+          "extra": [
+            {
+              "currency": "\u00a3",
+              "value": "2.5E+3",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "document_id": "DOC-COM-0000012-DEC",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "2815",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "2.5E+3",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "2E+6",
+              "count": 1
+            }
+          ],
+          "extra": [
+            {
+              "currency": "\u00a3",
+              "value": "2815",
+              "count": 1
+            },
+            {
+              "currency": "\u00a3",
+              "value": "2.5E+3",
+              "count": 1
+            },
+            {
+              "currency": "\u00a3",
+              "value": "2E+6",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "document_id": "DOC-COM-0000012-SCHEDULE",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "2.5E+3",
+              "count": 4
+            },
+            {
+              "currency": "\u20ac",
+              "value": "2E+6",
+              "count": 2
+            },
+            {
+              "currency": "\u20ac",
+              "value": "2.5E+5",
+              "count": 1
+            }
+          ],
+          "extra": [
+            {
+              "currency": "\u00a3",
+              "value": "2.5E+3",
+              "count": 4
+            },
+            {
+              "currency": "\u00a3",
+              "value": "2E+6",
+              "count": 2
+            },
+            {
+              "currency": "\u00a3",
+              "value": "2.5E+5",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "document_id": "DOC-C-1001-FNOL",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "5.355E+4",
+              "count": 1
+            }
+          ],
+          "extra": [
+            {
+              "currency": "\u00a3",
+              "value": "5.355E+4",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "document_id": "DOC-C-1005-SETTLEMENT",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "2.9E+3",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "5E+2",
+              "count": 1
+            }
+          ],
+          "extra": [
+            {
+              "currency": "\u00a3",
+              "value": "2.9E+3",
+              "count": 1
+            },
+            {
+              "currency": "\u00a3",
+              "value": "5E+2",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "document_id": "DOC-C-1005-SETTLEMENT-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "2.9E+3",
+              "count": 1
+            }
+          ],
+          "extra": [
+            {
+              "currency": "\u20ac",
+              "value": "2.9",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "document_id": "DOC-C-1009-SETTLEMENT",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "1E+3",
+              "count": 1
+            }
+          ],
+          "extra": [
+            {
+              "currency": "\u00a3",
+              "value": "1E+3",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "document_id": "DOC-C-1009-SETTLEMENT-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "3.36E+4",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "1E+3",
+              "count": 1
+            }
+          ],
+          "extra": []
+        },
+        {
+          "document_id": "DOC-C-1010-SETTLEMENT",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "3.1E+3",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "1E+3",
+              "count": 1
+            }
+          ],
+          "extra": [
+            {
+              "currency": "\u00a3",
+              "value": "3.1E+3",
+              "count": 1
+            },
+            {
+              "currency": "\u00a3",
+              "value": "1E+3",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "layout_region_counts": {
+        "plain text": 248,
+        "title": 97,
+        "abandon": 118,
+        "table": 27,
+        "table_caption": 3,
+        "figure": 8,
+        "isolate_formula": 1,
+        "table_footnote": 2,
+        "figure_caption": 2
+      },
+      "structured_tables_extracted": 0,
+      "note": "Official layout and Latin-script OCR models with custom reading-order adapter; table regions are not cell structures."
+    }
+  },
+  "conversion_failures": [],
+  "empty_pages": [],
+  "per_page_scores": [
+    {
+      "document_id": "DOC-C-1047-ADJ",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.12149532710280374,
+      "wer": 0.17886178861788618,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.388687458122149,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1047-ESTIMATE",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.16314199395770393,
+      "wer": 0.2127659574468085,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.3336108750663698,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1047-FNOL-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.146524064171123,
+      "wer": 0.4198473282442748,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.0583713750820607,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1047-FNOL",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.10802139037433155,
+      "wer": 0.16030534351145037,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.2706403329502791,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1047-SETTLEMENT-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.11349036402569593,
+      "wer": 0.3284671532846715,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 0.9235397919546813,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1047-SETTLEMENT",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.031049250535331904,
+      "wer": 0.10218978102189781,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.3116930827964097,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-COM-0000012-DEC",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.06945975744211687,
+      "wer": 0.1282051282051282,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.4282139579299837,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-COM-0000012-ENDORSEMENTS",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.12178387650085763,
+      "wer": 0.21951219512195122,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.1272924169898033,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-COM-0000012-SCHEDULE",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.10719530102790015,
+      "wer": 0.18181818181818182,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.1847060830332339,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "massmutual-proposal",
+      "page": 1,
+      "dataset": "massmutual",
+      "split": "development",
+      "cer": 0.34591194968553457,
+      "wer": 0.42857142857142855,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 0.8421766660176218,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "massmutual-proposal",
+      "page": 2,
+      "dataset": "massmutual",
+      "split": "development",
+      "cer": 0.017517136329017517,
+      "wer": 0.045,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.4490554998628795,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "massmutual-proposal",
+      "page": 3,
+      "dataset": "massmutual",
+      "split": "development",
+      "cer": 0.5157433240334794,
+      "wer": 0.6917293233082706,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 2.033866500016302,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "massmutual-proposal",
+      "page": 4,
+      "dataset": "massmutual",
+      "split": "development",
+      "cer": 0.16031746031746033,
+      "wer": 0.21671018276762402,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 2.1500712078996003,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "massmutual-proposal",
+      "page": 5,
+      "dataset": "massmutual",
+      "split": "development",
+      "cer": 0.08924652523774688,
+      "wer": 0.10152284263959391,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.726936874911189,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "massmutual-proposal",
+      "page": 6,
+      "dataset": "massmutual",
+      "split": "development",
+      "cer": 0.007559848803023939,
+      "wer": 0.039660056657223795,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 2.276419957866892,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "funsd-0000971160",
+      "page": 1,
+      "dataset": "funsd",
+      "split": "development",
+      "cer": 0.2702127659574468,
+      "wer": 0.6171875,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 2.2007952500134706,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "funsd-0000989556",
+      "page": 1,
+      "dataset": "funsd",
+      "split": "development",
+      "cer": 0.386159169550173,
+      "wer": 0.5811965811965812,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.7731159168761224,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "funsd-0000999294",
+      "page": 1,
+      "dataset": "funsd",
+      "split": "development",
+      "cer": 0.3857228554289142,
+      "wer": 0.6111111111111112,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 2.0503541249781847,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "funsd-0001118259",
+      "page": 1,
+      "dataset": "funsd",
+      "split": "development",
+      "cer": 0.37259100642398285,
+      "wer": 0.5492957746478874,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 0.9514361668843776,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1000-FNOL",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.07337526205450734,
+      "wer": 0.08955223880597014,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.2921710421796888,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1000-FNOL-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.3920335429769392,
+      "wer": 0.5970149253731343,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.3252517501823604,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1001-FNOL",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.1288604898828541,
+      "wer": 0.18181818181818182,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.3101754169911146,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1001-FNOL-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.19488817891373802,
+      "wer": 0.4621212121212121,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.3123672080691904,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1002-FNOL",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.12182203389830508,
+      "wer": 0.18045112781954886,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.3414400001056492,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1002-FNOL-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.21610169491525424,
+      "wer": 0.5037593984962406,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.2043792081531137,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1005-SETTLEMENT",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.032467532467532464,
+      "wer": 0.1079136690647482,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.3323800000362098,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1005-SETTLEMENT-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.08874458874458875,
+      "wer": 0.4028776978417266,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.2754247919656336,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1009-SETTLEMENT",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.030467899891186073,
+      "wer": 0.09352517985611511,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.3159761249553412,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1009-SETTLEMENT-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.279651795429815,
+      "wer": 0.5611510791366906,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.094921125099063,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1010-SETTLEMENT",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.03161222339304531,
+      "wer": 0.1048951048951049,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.3029631250537932,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1010-SETTLEMENT-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.12223393045310854,
+      "wer": 0.3146853146853147,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.0149151249788702,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1004-DENIAL",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.025617566331198535,
+      "wer": 0.0718562874251497,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.395818459102884,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1004-DENIAL-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.0878316559926807,
+      "wer": 0.2694610778443114,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.0693811250384897,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1008-DENIAL",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.025339366515837104,
+      "wer": 0.07100591715976332,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.3471843749284744,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1008-DENIAL-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.0334841628959276,
+      "wer": 0.22485207100591717,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.2162561670411378,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1006-ACCIDENT",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.1534090909090909,
+      "wer": 0.30434782608695654,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.3048889578785747,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1006-ACCIDENT-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.30568181818181817,
+      "wer": 0.5797101449275363,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.2936574588529766,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1007-ACCIDENT",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.15288788221970556,
+      "wer": 0.3049645390070922,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.2906870839651674,
+      "reference_status": "provisional_review"
+    },
+    {
+      "document_id": "DOC-C-1007-ACCIDENT-SCAN",
+      "page": 1,
+      "dataset": "strata",
+      "split": "development",
+      "cer": 0.39637599093997733,
+      "wer": 0.6312056737588653,
+      "method": "pdf_extract_kit_layout_paddleocr",
+      "elapsed_seconds": 1.6435130001045763,
+      "reference_status": "provisional_review"
+    }
+  ],
+  "total_page_processing_seconds": 55.40071212593466,
+  "currency_symbols_scored": [
+    "\u20ac",
+    "$",
+    "\u00a3"
+  ],
+  "inputs_sha256": {
+    "config/pdf_extract_kit.json": "dec74a21ddb1f66c138361e199aa832c7b44d58fecd0641c4f1c8c959d8fb893",
+    "data/selection/reference_pool.json": "e19c068c950b171f5c8895bda16481c7b6a6778dc4a848952ac47b8206a79afc",
+    "data/reference/parsing/references.csv": "07cff12f4c8555a0f69f6015c5c31a15880a0f14dd5d52b48ff6cf7a2308f672",
+    "scripts/parse_pdf_extract_kit.py": "afe5ede5ffffce2237900b6ad2d8cdb13d4a927ddfdd2eb0c58a60a047903784",
+    "src/pdf_extract_kit_adapter.py": "f133b94c202cbef34651a2608d6a59a0cbb790259e1c17d87a43e126eb5900d0",
+    "src/parsing.py": "db314ce740e9c981ffa07a5826ec661358177b191ddb4f41e31936bde8e4a93a",
+    "src/value_metrics.py": "04a3c7bdc75e479c73bd2d447e8ef6da51b7b9629c77b253d7fa1e3d2eb3b3c6",
+    "requirements-pdf-extract-kit-lock.txt": "cec432fc9459bd22877c98a6e30f9769c8cec434e2c61f7e367aaee66802ed0f",
+    "data/processed/pdf_extract_kit/auto/pages.jsonl": "d7f773d9c15c2e9235cd8f5fb895436325be1047f996ec34f3e8e721225b1869",
+    "data/processed/pdf_extract_kit/auto/chunks.jsonl": "fed7ed25b8ae7802843834a14cbb2c6861d27acf9729bc63c3ef3b013dd3e9c3"
+  },
+  "limitations": [
+    "No learned reading-order model; custom layout-based geometric ordering.",
+    "No table cell structure: upstream StructEqTable requires NVIDIA CUDA.",
+    "Formula detection/recognition not enabled.",
+    "Native Paddle 2.6.2 CPU inference crashed on this Mac; original weights converted to ONNX without quantization.",
+    "Numerical parity with native Paddle inference could not be checked on this hardware.",
+    "Full-page OCR retains unmatched spans; layout does not gate text detection.",
+    "Development pool with provisional references; not human gold or held-out performance.",
+    "This is a custom assembly of the model toolbox, not a benchmark of MinerU or all PDF-Extract-Kit modules.",
+    "Clean/scanned twins and shared templates are correlated.",
+    "Failed pages are retained as empty predictions; the same ambiguous reference remains excluded for every method.",
+    "Currency matching is text-level per page; no sign, field or table-row correctness claim.",
+    "Raw OCR confidence is not the probability that text or facts are correct.",
+    "Timings have different scopes/devices across methods; no speed ratio is claimed."
+  ]
+}

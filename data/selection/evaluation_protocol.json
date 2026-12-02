@@ -1,0 +1,28 @@
+{
+  "frozen_at_utc": "2026-11-05T19:33:32.804981+00:00",
+  "purpose": "Freeze final baseline/router choices before reserved-test annotation or inference",
+  "methods": [
+    "native",
+    "ocr",
+    "heuristic",
+    "logistic_regression"
+  ],
+  "dpi": 300,
+  "language": "eng",
+  "ocr_preprocessing": "baseline",
+  "routing_threshold": 0.5,
+  "selection": "data/selection/test_review.json",
+  "reference_policy": "source_checked",
+  "ambiguous_reference_handling": "exclude before examining candidate predictions; report all exclusions",
+  "no_test_tuning": true,
+  "files_sha256": {
+    "config/page_router.json": "69fd4ee25b5dfdfb826aa85de1a2fe4bc87b328cde3c2d0d3c90ead98351775a",
+    "config/reference_policy.json": "248f749252ad7719ebe54cb6ed5fe6de259c171734f42de701074a10878a8707",
+    "src/parsing.py": "db314ce740e9c981ffa07a5826ec661358177b191ddb4f41e31936bde8e4a93a",
+    "src/routing.py": "4dd294325cc51383255f63cc9e826f24040efe57b8fc40b93d33d23abe433571",
+    "src/preprocessing.py": "d10227b38cc06de8d8dd3a20bd2b4e8c39da197131b22ffb9aa1fb7bb2a08840",
+    "scripts/parse_documents.py": "47f3da8054eacc59bba87f379381ecb81b94abd3371b3edba09c37aec4cd72c1",
+    "data/selection/splits.json": "df6463ce33455052aa20dcfbe9d6576f99e0708543907e94dda3b065bca6bc37",
+    "data/selection/test_review.json": "5337b3b2f7b0abf00d871a8085c009d80ef1273799062894da4b3cba867a2dfb"
+  }
+}

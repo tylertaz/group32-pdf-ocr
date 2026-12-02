@@ -1,0 +1,155 @@
+{
+  "purpose": "development pilot; not held-out evaluation",
+  "documents": [
+    {
+      "document_id": "DOC-C-1047-ADJ",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1047-adjuster-report.pdf",
+      "sha256": "d868363e31c405a5aa9326a10c163d95b346caafb1760a836531e474f29e049c",
+      "document_type": "adjuster_report",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "COM-0000012/C-1047"
+    },
+    {
+      "document_id": "DOC-C-1047-ESTIMATE",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1047-estimate.pdf",
+      "sha256": "edea64b302beaa9fb3cb43d6946bbd6217f4181c86dde27174073503679d2139",
+      "document_type": "estimate",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "COM-0000012/C-1047"
+    },
+    {
+      "document_id": "DOC-C-1047-FNOL-SCAN",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1047-fnol-scanned.jpg",
+      "sha256": "87cbb7539bca9e32d1735f1a87f08f2c76b8947c52dd032d530a7d99278a62fc",
+      "document_type": "fnol_scanned",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "COM-0000012/C-1047"
+    },
+    {
+      "document_id": "DOC-C-1047-FNOL",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1047-fnol.pdf",
+      "sha256": "5f737e150b1bb2b0d2f0c22642e69c54903b86d8567922627d626c803e1e73ef",
+      "document_type": "fnol",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "COM-0000012/C-1047"
+    },
+    {
+      "document_id": "DOC-C-1047-SETTLEMENT-SCAN",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1047-settlement-letter-scanned.jpg",
+      "sha256": "3ed7ea35a66cc461a509b065118205d61503e118e8ccf7a5dfe3e3a2d50fc50b",
+      "document_type": "settlement_letter_scanned",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "COM-0000012/C-1047"
+    },
+    {
+      "document_id": "DOC-C-1047-SETTLEMENT",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1047-settlement-letter.pdf",
+      "sha256": "f1fc7c2ddc7a97fead76bdee720437e3225929c24cfd5fa38b73a472093e848c",
+      "document_type": "settlement_letter",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "COM-0000012/C-1047"
+    },
+    {
+      "document_id": "DOC-COM-0000012-DEC",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/policy/COM-0000012-declarations.pdf",
+      "sha256": "ad24ee3b8ae18d9716b9c98b37772312b27d19cd8ced961c487dd160d7b8c35f",
+      "document_type": "policy_declarations",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "COM-0000012/C-1047"
+    },
+    {
+      "document_id": "DOC-COM-0000012-ENDORSEMENTS",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/policy/COM-0000012-endorsements.pdf",
+      "sha256": "92791c5dba64c486b5db1fea88821ea7dae9d3a6f3176b9386bcde3bef3e387c",
+      "document_type": "policy_endorsements",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "COM-0000012/C-1047"
+    },
+    {
+      "document_id": "DOC-COM-0000012-SCHEDULE",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/policy/COM-0000012-schedule.pdf",
+      "sha256": "1dc304fe7bed6d92fa5e6d97dc32926c1a4626c9b4dbec3d4e6dff2edb689fd7",
+      "document_type": "policy_schedule",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "COM-0000012/C-1047"
+    },
+    {
+      "document_id": "massmutual-proposal",
+      "dataset": "massmutual",
+      "path": "data/raw/massmutual/proposal.pdf",
+      "sha256": "be96b0db650ddd8e900d903debc03966c8596677a5c3cce34531b7ff330c5bb1",
+      "document_type": "group_proposal",
+      "synthetic": false,
+      "split": "development",
+      "group_id": "massmutual-proposal"
+    },
+    {
+      "document_id": "funsd-0000971160",
+      "dataset": "funsd",
+      "path": "data/raw/funsd/dataset/training_data/images/0000971160.png",
+      "sha256": "f9961d92c414ccbcc14fa6c0fa60ce47a0c61ed8e2f68d303b5af13f8c34010e",
+      "document_type": "form",
+      "synthetic": false,
+      "split": "development",
+      "group_id": "funsd-0000971160"
+    },
+    {
+      "document_id": "funsd-0000989556",
+      "dataset": "funsd",
+      "path": "data/raw/funsd/dataset/training_data/images/0000989556.png",
+      "sha256": "3e63f3e4e9f57b9c9cb72ccc77be78adf0da303f3d8ca95a9ca9fab1fcb0ec52",
+      "document_type": "form",
+      "synthetic": false,
+      "split": "development",
+      "group_id": "funsd-0000989556"
+    },
+    {
+      "document_id": "funsd-0000990274",
+      "dataset": "funsd",
+      "path": "data/raw/funsd/dataset/training_data/images/0000990274.png",
+      "sha256": "3a13512cba0bdc4e0201124bf9b2eb0500a109cbd9445323c38371f1e5656da2",
+      "document_type": "form",
+      "synthetic": false,
+      "split": "development",
+      "group_id": "funsd-0000990274"
+    },
+    {
+      "document_id": "funsd-0000999294",
+      "dataset": "funsd",
+      "path": "data/raw/funsd/dataset/training_data/images/0000999294.png",
+      "sha256": "9fd682b07d802411e8e07691aeca8d1deb27d95fc4e16318fc056cdd56a20053",
+      "document_type": "form",
+      "synthetic": false,
+      "split": "development",
+      "group_id": "funsd-0000999294"
+    },
+    {
+      "document_id": "funsd-0001118259",
+      "dataset": "funsd",
+      "path": "data/raw/funsd/dataset/training_data/images/0001118259.png",
+      "sha256": "965cba81a627d3a3345683854dd54ba930cdc33ce984066520aa5ac5f09a8f4d",
+      "document_type": "form",
+      "synthetic": false,
+      "split": "development",
+      "group_id": "funsd-0001118259"
+    }
+  ]
+}

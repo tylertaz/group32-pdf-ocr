@@ -1,0 +1,1349 @@
+{
+  "evaluated_at_utc": "2026-11-05T19:48:48.784740+00:00",
+  "scope": "One frozen reserved-test evaluation; source-checked references, no test tuning",
+  "protocol_sha256": "ea4a626b0ccf409d193d95207e6565071708b992d0f463ac4b64815e406f9929",
+  "reference_freeze_sha256": "d55d62e6542213102af02235a5a439886bc909f5393b2e3bcae2fdb442dd0f0c",
+  "source_pages_requested": 30,
+  "scored_pages": 26,
+  "excluded_pages": {
+    "25": "Approving signature cannot be transcribed confidently.",
+    "26": "Physical holes obscure fax-header characters; do not recover obscured digits from annotations.",
+    "27": "Tiny footer file identifier remains unresolved after source enlargement.",
+    "29": "Several handwritten approving signatures and initials cannot be transcribed confidently."
+  },
+  "remaining_unprocessed_reserve_pages": 202,
+  "reference_status": "source_checked_provisional",
+  "comparisons": {
+    "native": {
+      "by_dataset": {
+        "strata": {
+          "pages": 20,
+          "corpus_cer": 0.4288428945611422,
+          "corpus_wer": 0.4401013391241404
+        },
+        "funsd": {
+          "pages": 6,
+          "corpus_cer": 1.0,
+          "corpus_wer": 1.0
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 12,
+          "corpus_cer": 0.019917158720366618,
+          "corpus_wer": 0.031914893617021274
+        },
+        "image": {
+          "pages": 14,
+          "corpus_cer": 1.0,
+          "corpus_wer": 1.0
+        }
+      },
+      "corpus_cer": 0.5765525644442752,
+      "corpus_wer": 0.5954497907949791,
+      "scored_pages": 26,
+      "routing_accuracy": 0.4230769230769231,
+      "pdf_routing_accuracy": 0.9166666666666666,
+      "scored_pdf_pages": 12,
+      "ocr_pages_scored": 0,
+      "ocr_pages_all_inputs": 0,
+      "currency_retention_by_dataset": {
+        "strata": {
+          "expected_occurrences": 38,
+          "predicted_occurrences": 32,
+          "matched_occurrences": 32,
+          "recall": 0.8421052631578947,
+          "precision": 1.0
+        },
+        "funsd": {
+          "expected_occurrences": 0,
+          "predicted_occurrences": 0,
+          "matched_occurrences": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "reading_order": {
+        "annotated_pages": 26,
+        "expected_anchors": 130,
+        "matched_anchors": 56,
+        "compared_pairs": 113,
+        "inverted_pairs": 0,
+        "pages_with_order_inversions": 0,
+        "indeterminate_pages": 14
+      },
+      "policy_numeric_table_cells": {
+        "annotated_pages": 4,
+        "expected_cells": 18,
+        "correct_cells": 18
+      },
+      "uncertainty": {
+        "group_count": 16,
+        "cluster_bootstrap_samples": 5000,
+        "corpus_cer_95_percent_interval": [
+          0.4495127761683352,
+          0.7152649071744834
+        ],
+        "group_cer": {
+          "group-ecca564a9badd135": 0.5,
+          "group-f9e21eda19d15d81": 0.5,
+          "group-59bcf04e14455e12": 0.5501653803748622,
+          "group-f22fd5a0aaa56d27": 0.5,
+          "group-7b07f1cdaef6bae5": 0.5097864768683275,
+          "group-2617ea0c90a5ed1c": 0.5092983939137785,
+          "group-e1ae2c43d771c3c9": 0.0,
+          "group-f7b93817eb5e9ec9": 0.0,
+          "group-33f3cabbec295b2c": 0.0,
+          "group-a8a1bef884f14312": 0.0,
+          "group-832d381c972e85c7": 1.0,
+          "group-5d6aae5d033d7f50": 1.0,
+          "group-468f58a63baa8598": 1.0,
+          "group-77d2a4c62a9863a2": 1.0,
+          "group-4e25ede0bdc3dbd9": 1.0,
+          "group-b8edd8c8ce00c8c4": 1.0
+        }
+      },
+      "per_page": [
+        {
+          "document_id": "DOC-C-1049-FNOL",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.08966244725738397,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1049-FNOL-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.22362869198312235,
+          "selected_cer": 1.0,
+          "method": "native_unavailable",
+          "routing_correct": false
+        },
+        {
+          "document_id": "DOC-C-1020-FNOL",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.2063178677196446,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1020-FNOL-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.49753208292201384,
+          "selected_cer": 1.0,
+          "method": "native_unavailable",
+          "routing_correct": false
+        },
+        {
+          "document_id": "DOC-C-1025-SETTLEMENT",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.22448979591836735,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1025-SETTLEMENT-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.24167561761546724,
+          "selected_cer": 1.0,
+          "method": "native_unavailable",
+          "routing_correct": false
+        },
+        {
+          "document_id": "DOC-C-1040-SETTLEMENT",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.21953781512605042,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1040-SETTLEMENT-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.22899159663865545,
+          "selected_cer": 1.0,
+          "method": "native_unavailable",
+          "routing_correct": false
+        },
+        {
+          "document_id": "DOC-C-1056-DENIAL",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.23119266055045873,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1056-DENIAL-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.20917431192660552,
+          "selected_cer": 1.0,
+          "method": "native_unavailable",
+          "routing_correct": false
+        },
+        {
+          "document_id": "DOC-C-1025-ACCIDENT",
+          "page": 1,
+          "native_cer": 0.20611551528878821,
+          "ocr_cer": 0.17214043035107587,
+          "selected_cer": 0.20611551528878821,
+          "method": "pdfplumber",
+          "routing_correct": false
+        },
+        {
+          "document_id": "DOC-C-1025-ACCIDENT-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.4960362400906002,
+          "selected_cer": 1.0,
+          "method": "native_unavailable",
+          "routing_correct": false
+        },
+        {
+          "document_id": "DOC-PH-00044-IDCARD",
+          "page": 1,
+          "native_cer": 0.019572953736654804,
+          "ocr_cer": 0.021352313167259787,
+          "selected_cer": 0.019572953736654804,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-PH-00044-IDCARD-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.5302491103202847,
+          "selected_cer": 1.0,
+          "method": "native_unavailable",
+          "routing_correct": false
+        },
+        {
+          "document_id": "DOC-PH-00009-IDCARD",
+          "page": 1,
+          "native_cer": 0.018596787827557058,
+          "ocr_cer": 0.09721048182586645,
+          "selected_cer": 0.018596787827557058,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-PH-00009-IDCARD-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.5486052409129332,
+          "selected_cer": 1.0,
+          "method": "native_unavailable",
+          "routing_correct": false
+        },
+        {
+          "document_id": "DOC-MOT-0000105-DEC",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.09033613445378151,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-HH-0000005-DEC",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.09415584415584416,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-COM-0000079-SCHEDULE",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.0029455081001472753,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-MOT-0000087-SCHEDULE",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.0029940119760479044,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "funsd-82092117",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.41040462427745666,
+          "selected_cer": 1.0,
+          "method": "native_unavailable",
+          "routing_correct": false
+        },
+        {
+          "document_id": "funsd-91814768_91814769",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.4825079509313948,
+          "selected_cer": 1.0,
+          "method": "native_unavailable",
+          "routing_correct": false
+        },
+        {
+          "document_id": "funsd-82504862",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.7780172413793104,
+          "selected_cer": 1.0,
+          "method": "native_unavailable",
+          "routing_correct": false
+        },
+        {
+          "document_id": "funsd-86236474_6476",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.15869017632241814,
+          "selected_cer": 1.0,
+          "method": "native_unavailable",
+          "routing_correct": false
+        },
+        {
+          "document_id": "funsd-86079776_9777",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.5442073170731707,
+          "selected_cer": 1.0,
+          "method": "native_unavailable",
+          "routing_correct": false
+        },
+        {
+          "document_id": "funsd-82254765",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.5133437990580848,
+          "selected_cer": 1.0,
+          "method": "native_unavailable",
+          "routing_correct": false
+        }
+      ]
+    },
+    "ocr": {
+      "by_dataset": {
+        "strata": {
+          "pages": 20,
+          "corpus_cer": 0.23121565404961225,
+          "corpus_wer": 0.2710821570756424
+        },
+        "funsd": {
+          "pages": 6,
+          "corpus_cer": 0.4649587750294464,
+          "corpus_wer": 0.7719132893496701
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 12,
+          "corpus_cer": 0.12620075790957963,
+          "corpus_wer": 0.15707133917396746
+        },
+        "image": {
+          "pages": 14,
+          "corpus_cer": 0.417538213998391,
+          "corpus_wer": 0.5916442048517521
+        }
+      },
+      "corpus_cer": 0.29166508015078246,
+      "corpus_wer": 0.4100418410041841,
+      "scored_pages": 26,
+      "routing_accuracy": 0.5769230769230769,
+      "pdf_routing_accuracy": 0.08333333333333333,
+      "scored_pdf_pages": 12,
+      "ocr_pages_scored": 26,
+      "ocr_pages_all_inputs": 30,
+      "currency_retention_by_dataset": {
+        "strata": {
+          "expected_occurrences": 38,
+          "predicted_occurrences": 38,
+          "matched_occurrences": 38,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "funsd": {
+          "expected_occurrences": 0,
+          "predicted_occurrences": 3,
+          "matched_occurrences": 0,
+          "recall": null,
+          "precision": 0.0
+        }
+      },
+      "reading_order": {
+        "annotated_pages": 26,
+        "expected_anchors": 130,
+        "matched_anchors": 95,
+        "compared_pairs": 159,
+        "inverted_pairs": 0,
+        "pages_with_order_inversions": 0,
+        "indeterminate_pages": 3
+      },
+      "policy_numeric_table_cells": {
+        "annotated_pages": 4,
+        "expected_cells": 18,
+        "correct_cells": 0
+      },
+      "uncertainty": {
+        "group_count": 16,
+        "cluster_bootstrap_samples": 5000,
+        "corpus_cer_95_percent_interval": [
+          0.23081413172844906,
+          0.3566718371195115
+        ],
+        "group_cer": {
+          "group-ecca564a9badd135": 0.15664556962025317,
+          "group-f9e21eda19d15d81": 0.2836424155967665,
+          "group-59bcf04e14455e12": 0.2822491730981257,
+          "group-f22fd5a0aaa56d27": 0.22426470588235295,
+          "group-7b07f1cdaef6bae5": 0.27580071174377224,
+          "group-2617ea0c90a5ed1c": 0.3229078613693998,
+          "group-e1ae2c43d771c3c9": 0.09033613445378151,
+          "group-f7b93817eb5e9ec9": 0.09415584415584416,
+          "group-33f3cabbec295b2c": 0.0029455081001472753,
+          "group-a8a1bef884f14312": 0.0029940119760479044,
+          "group-832d381c972e85c7": 0.41040462427745666,
+          "group-5d6aae5d033d7f50": 0.4825079509313948,
+          "group-468f58a63baa8598": 0.7780172413793104,
+          "group-77d2a4c62a9863a2": 0.15869017632241814,
+          "group-4e25ede0bdc3dbd9": 0.5442073170731707,
+          "group-b8edd8c8ce00c8c4": 0.5133437990580848
+        }
+      },
+      "per_page": [
+        {
+          "document_id": "DOC-C-1049-FNOL",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.08966244725738397,
+          "selected_cer": 0.08966244725738397,
+          "method": "tesseract",
+          "routing_correct": false
+        },
+        {
+          "document_id": "DOC-C-1049-FNOL-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.22362869198312235,
+          "selected_cer": 0.22362869198312235,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1020-FNOL",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.2063178677196446,
+          "selected_cer": 0.2063178677196446,
+          "method": "tesseract",
+          "routing_correct": false
+        },
+        {
+          "document_id": "DOC-C-1020-FNOL-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.49753208292201384,
+          "selected_cer": 0.49753208292201384,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1025-SETTLEMENT",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.22448979591836735,
+          "selected_cer": 0.22448979591836735,
+          "method": "tesseract",
+          "routing_correct": false
+        },
+        {
+          "document_id": "DOC-C-1025-SETTLEMENT-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.24167561761546724,
+          "selected_cer": 0.24167561761546724,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1040-SETTLEMENT",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.21953781512605042,
+          "selected_cer": 0.21953781512605042,
+          "method": "tesseract",
+          "routing_correct": false
+        },
+        {
+          "document_id": "DOC-C-1040-SETTLEMENT-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.22899159663865545,
+          "selected_cer": 0.22899159663865545,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1056-DENIAL",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.23119266055045873,
+          "selected_cer": 0.23119266055045873,
+          "method": "tesseract",
+          "routing_correct": false
+        },
+        {
+          "document_id": "DOC-C-1056-DENIAL-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.20917431192660552,
+          "selected_cer": 0.20917431192660552,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1025-ACCIDENT",
+          "page": 1,
+          "native_cer": 0.20611551528878821,
+          "ocr_cer": 0.17214043035107587,
+          "selected_cer": 0.17214043035107587,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1025-ACCIDENT-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.4960362400906002,
+          "selected_cer": 0.4960362400906002,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-PH-00044-IDCARD",
+          "page": 1,
+          "native_cer": 0.019572953736654804,
+          "ocr_cer": 0.021352313167259787,
+          "selected_cer": 0.021352313167259787,
+          "method": "tesseract",
+          "routing_correct": false
+        },
+        {
+          "document_id": "DOC-PH-00044-IDCARD-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.5302491103202847,
+          "selected_cer": 0.5302491103202847,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-PH-00009-IDCARD",
+          "page": 1,
+          "native_cer": 0.018596787827557058,
+          "ocr_cer": 0.09721048182586645,
+          "selected_cer": 0.09721048182586645,
+          "method": "tesseract",
+          "routing_correct": false
+        },
+        {
+          "document_id": "DOC-PH-00009-IDCARD-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.5486052409129332,
+          "selected_cer": 0.5486052409129332,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-MOT-0000105-DEC",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.09033613445378151,
+          "selected_cer": 0.09033613445378151,
+          "method": "tesseract",
+          "routing_correct": false
+        },
+        {
+          "document_id": "DOC-HH-0000005-DEC",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.09415584415584416,
+          "selected_cer": 0.09415584415584416,
+          "method": "tesseract",
+          "routing_correct": false
+        },
+        {
+          "document_id": "DOC-COM-0000079-SCHEDULE",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.0029455081001472753,
+          "selected_cer": 0.0029455081001472753,
+          "method": "tesseract",
+          "routing_correct": false
+        },
+        {
+          "document_id": "DOC-MOT-0000087-SCHEDULE",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.0029940119760479044,
+          "selected_cer": 0.0029940119760479044,
+          "method": "tesseract",
+          "routing_correct": false
+        },
+        {
+          "document_id": "funsd-82092117",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.41040462427745666,
+          "selected_cer": 0.41040462427745666,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "funsd-91814768_91814769",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.4825079509313948,
+          "selected_cer": 0.4825079509313948,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "funsd-82504862",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.7780172413793104,
+          "selected_cer": 0.7780172413793104,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "funsd-86236474_6476",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.15869017632241814,
+          "selected_cer": 0.15869017632241814,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "funsd-86079776_9777",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.5442073170731707,
+          "selected_cer": 0.5442073170731707,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "funsd-82254765",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.5133437990580848,
+          "selected_cer": 0.5133437990580848,
+          "method": "tesseract",
+          "routing_correct": true
+        }
+      ]
+    },
+    "heuristic": {
+      "by_dataset": {
+        "strata": {
+          "pages": 20,
+          "corpus_cer": 0.16927738688305685,
+          "corpus_wer": 0.1986970684039088
+        },
+        "funsd": {
+          "pages": 6,
+          "corpus_cer": 0.4649587750294464,
+          "corpus_wer": 0.7719132893496701
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 12,
+          "corpus_cer": 0.019917158720366618,
+          "corpus_wer": 0.031914893617021274
+        },
+        "image": {
+          "pages": 14,
+          "corpus_cer": 0.417538213998391,
+          "corpus_wer": 0.5916442048517521
+        }
+      },
+      "corpus_cer": 0.24574496439858357,
+      "corpus_wer": 0.3577405857740586,
+      "scored_pages": 26,
+      "routing_accuracy": 0.9615384615384616,
+      "pdf_routing_accuracy": 0.9166666666666666,
+      "scored_pdf_pages": 12,
+      "ocr_pages_scored": 14,
+      "ocr_pages_all_inputs": 18,
+      "currency_retention_by_dataset": {
+        "strata": {
+          "expected_occurrences": 38,
+          "predicted_occurrences": 38,
+          "matched_occurrences": 38,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "funsd": {
+          "expected_occurrences": 0,
+          "predicted_occurrences": 3,
+          "matched_occurrences": 0,
+          "recall": null,
+          "precision": 0.0
+        }
+      },
+      "reading_order": {
+        "annotated_pages": 26,
+        "expected_anchors": 130,
+        "matched_anchors": 95,
+        "compared_pairs": 159,
+        "inverted_pairs": 0,
+        "pages_with_order_inversions": 0,
+        "indeterminate_pages": 3
+      },
+      "policy_numeric_table_cells": {
+        "annotated_pages": 4,
+        "expected_cells": 18,
+        "correct_cells": 18
+      },
+      "uncertainty": {
+        "group_count": 16,
+        "cluster_bootstrap_samples": 5000,
+        "corpus_cer_95_percent_interval": [
+          0.17548244120554124,
+          0.32875780773795654
+        ],
+        "group_cer": {
+          "group-ecca564a9badd135": 0.11181434599156118,
+          "group-f9e21eda19d15d81": 0.17403708987161198,
+          "group-59bcf04e14455e12": 0.2329106945975744,
+          "group-f22fd5a0aaa56d27": 0.11449579831932773,
+          "group-7b07f1cdaef6bae5": 0.2749110320284697,
+          "group-2617ea0c90a5ed1c": 0.28360101437024515,
+          "group-e1ae2c43d771c3c9": 0.0,
+          "group-f7b93817eb5e9ec9": 0.0,
+          "group-33f3cabbec295b2c": 0.0,
+          "group-a8a1bef884f14312": 0.0,
+          "group-832d381c972e85c7": 0.41040462427745666,
+          "group-5d6aae5d033d7f50": 0.4825079509313948,
+          "group-468f58a63baa8598": 0.7780172413793104,
+          "group-77d2a4c62a9863a2": 0.15869017632241814,
+          "group-4e25ede0bdc3dbd9": 0.5442073170731707,
+          "group-b8edd8c8ce00c8c4": 0.5133437990580848
+        }
+      },
+      "per_page": [
+        {
+          "document_id": "DOC-C-1049-FNOL",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.08966244725738397,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1049-FNOL-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.22362869198312235,
+          "selected_cer": 0.22362869198312235,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1020-FNOL",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.2063178677196446,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1020-FNOL-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.49753208292201384,
+          "selected_cer": 0.49753208292201384,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1025-SETTLEMENT",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.22448979591836735,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1025-SETTLEMENT-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.24167561761546724,
+          "selected_cer": 0.24167561761546724,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1040-SETTLEMENT",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.21953781512605042,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1040-SETTLEMENT-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.22899159663865545,
+          "selected_cer": 0.22899159663865545,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1056-DENIAL",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.23119266055045873,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1056-DENIAL-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.20917431192660552,
+          "selected_cer": 0.20917431192660552,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1025-ACCIDENT",
+          "page": 1,
+          "native_cer": 0.20611551528878821,
+          "ocr_cer": 0.17214043035107587,
+          "selected_cer": 0.20611551528878821,
+          "method": "pdfplumber",
+          "routing_correct": false
+        },
+        {
+          "document_id": "DOC-C-1025-ACCIDENT-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.4960362400906002,
+          "selected_cer": 0.4960362400906002,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-PH-00044-IDCARD",
+          "page": 1,
+          "native_cer": 0.019572953736654804,
+          "ocr_cer": 0.021352313167259787,
+          "selected_cer": 0.019572953736654804,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-PH-00044-IDCARD-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.5302491103202847,
+          "selected_cer": 0.5302491103202847,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-PH-00009-IDCARD",
+          "page": 1,
+          "native_cer": 0.018596787827557058,
+          "ocr_cer": 0.09721048182586645,
+          "selected_cer": 0.018596787827557058,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-PH-00009-IDCARD-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.5486052409129332,
+          "selected_cer": 0.5486052409129332,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-MOT-0000105-DEC",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.09033613445378151,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-HH-0000005-DEC",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.09415584415584416,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-COM-0000079-SCHEDULE",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.0029455081001472753,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-MOT-0000087-SCHEDULE",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.0029940119760479044,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "funsd-82092117",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.41040462427745666,
+          "selected_cer": 0.41040462427745666,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "funsd-91814768_91814769",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.4825079509313948,
+          "selected_cer": 0.4825079509313948,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "funsd-82504862",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.7780172413793104,
+          "selected_cer": 0.7780172413793104,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "funsd-86236474_6476",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.15869017632241814,
+          "selected_cer": 0.15869017632241814,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "funsd-86079776_9777",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.5442073170731707,
+          "selected_cer": 0.5442073170731707,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "funsd-82254765",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.5133437990580848,
+          "selected_cer": 0.5133437990580848,
+          "method": "tesseract",
+          "routing_correct": true
+        }
+      ]
+    },
+    "logistic_regression": {
+      "by_dataset": {
+        "strata": {
+          "pages": 20,
+          "corpus_cer": 0.16927738688305685,
+          "corpus_wer": 0.1986970684039088
+        },
+        "funsd": {
+          "pages": 6,
+          "corpus_cer": 0.4649587750294464,
+          "corpus_wer": 0.7719132893496701
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 12,
+          "corpus_cer": 0.019917158720366618,
+          "corpus_wer": 0.031914893617021274
+        },
+        "image": {
+          "pages": 14,
+          "corpus_cer": 0.417538213998391,
+          "corpus_wer": 0.5916442048517521
+        }
+      },
+      "corpus_cer": 0.24574496439858357,
+      "corpus_wer": 0.3577405857740586,
+      "scored_pages": 26,
+      "routing_accuracy": 0.9615384615384616,
+      "pdf_routing_accuracy": 0.9166666666666666,
+      "scored_pdf_pages": 12,
+      "ocr_pages_scored": 14,
+      "ocr_pages_all_inputs": 18,
+      "currency_retention_by_dataset": {
+        "strata": {
+          "expected_occurrences": 38,
+          "predicted_occurrences": 38,
+          "matched_occurrences": 38,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "funsd": {
+          "expected_occurrences": 0,
+          "predicted_occurrences": 3,
+          "matched_occurrences": 0,
+          "recall": null,
+          "precision": 0.0
+        }
+      },
+      "reading_order": {
+        "annotated_pages": 26,
+        "expected_anchors": 130,
+        "matched_anchors": 95,
+        "compared_pairs": 159,
+        "inverted_pairs": 0,
+        "pages_with_order_inversions": 0,
+        "indeterminate_pages": 3
+      },
+      "policy_numeric_table_cells": {
+        "annotated_pages": 4,
+        "expected_cells": 18,
+        "correct_cells": 18
+      },
+      "uncertainty": {
+        "group_count": 16,
+        "cluster_bootstrap_samples": 5000,
+        "corpus_cer_95_percent_interval": [
+          0.17548244120554124,
+          0.32875780773795654
+        ],
+        "group_cer": {
+          "group-ecca564a9badd135": 0.11181434599156118,
+          "group-f9e21eda19d15d81": 0.17403708987161198,
+          "group-59bcf04e14455e12": 0.2329106945975744,
+          "group-f22fd5a0aaa56d27": 0.11449579831932773,
+          "group-7b07f1cdaef6bae5": 0.2749110320284697,
+          "group-2617ea0c90a5ed1c": 0.28360101437024515,
+          "group-e1ae2c43d771c3c9": 0.0,
+          "group-f7b93817eb5e9ec9": 0.0,
+          "group-33f3cabbec295b2c": 0.0,
+          "group-a8a1bef884f14312": 0.0,
+          "group-832d381c972e85c7": 0.41040462427745666,
+          "group-5d6aae5d033d7f50": 0.4825079509313948,
+          "group-468f58a63baa8598": 0.7780172413793104,
+          "group-77d2a4c62a9863a2": 0.15869017632241814,
+          "group-4e25ede0bdc3dbd9": 0.5442073170731707,
+          "group-b8edd8c8ce00c8c4": 0.5133437990580848
+        }
+      },
+      "per_page": [
+        {
+          "document_id": "DOC-C-1049-FNOL",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.08966244725738397,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1049-FNOL-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.22362869198312235,
+          "selected_cer": 0.22362869198312235,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1020-FNOL",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.2063178677196446,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1020-FNOL-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.49753208292201384,
+          "selected_cer": 0.49753208292201384,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1025-SETTLEMENT",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.22448979591836735,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1025-SETTLEMENT-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.24167561761546724,
+          "selected_cer": 0.24167561761546724,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1040-SETTLEMENT",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.21953781512605042,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1040-SETTLEMENT-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.22899159663865545,
+          "selected_cer": 0.22899159663865545,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1056-DENIAL",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.23119266055045873,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1056-DENIAL-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.20917431192660552,
+          "selected_cer": 0.20917431192660552,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-C-1025-ACCIDENT",
+          "page": 1,
+          "native_cer": 0.20611551528878821,
+          "ocr_cer": 0.17214043035107587,
+          "selected_cer": 0.20611551528878821,
+          "method": "pdfplumber",
+          "routing_correct": false
+        },
+        {
+          "document_id": "DOC-C-1025-ACCIDENT-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.4960362400906002,
+          "selected_cer": 0.4960362400906002,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-PH-00044-IDCARD",
+          "page": 1,
+          "native_cer": 0.019572953736654804,
+          "ocr_cer": 0.021352313167259787,
+          "selected_cer": 0.019572953736654804,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-PH-00044-IDCARD-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.5302491103202847,
+          "selected_cer": 0.5302491103202847,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-PH-00009-IDCARD",
+          "page": 1,
+          "native_cer": 0.018596787827557058,
+          "ocr_cer": 0.09721048182586645,
+          "selected_cer": 0.018596787827557058,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-PH-00009-IDCARD-SCAN",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.5486052409129332,
+          "selected_cer": 0.5486052409129332,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-MOT-0000105-DEC",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.09033613445378151,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-HH-0000005-DEC",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.09415584415584416,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-COM-0000079-SCHEDULE",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.0029455081001472753,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "DOC-MOT-0000087-SCHEDULE",
+          "page": 1,
+          "native_cer": 0.0,
+          "ocr_cer": 0.0029940119760479044,
+          "selected_cer": 0.0,
+          "method": "pdfplumber",
+          "routing_correct": true
+        },
+        {
+          "document_id": "funsd-82092117",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.41040462427745666,
+          "selected_cer": 0.41040462427745666,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "funsd-91814768_91814769",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.4825079509313948,
+          "selected_cer": 0.4825079509313948,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "funsd-82504862",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.7780172413793104,
+          "selected_cer": 0.7780172413793104,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "funsd-86236474_6476",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.15869017632241814,
+          "selected_cer": 0.15869017632241814,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "funsd-86079776_9777",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.5442073170731707,
+          "selected_cer": 0.5442073170731707,
+          "method": "tesseract",
+          "routing_correct": true
+        },
+        {
+          "document_id": "funsd-82254765",
+          "page": 1,
+          "native_cer": 1.0,
+          "ocr_cer": 0.5133437990580848,
+          "selected_cer": 0.5133437990580848,
+          "method": "tesseract",
+          "routing_correct": true
+        }
+      ]
+    }
+  },
+  "router_vs_heuristic_grouped_test": {
+    "unit": "related-record group",
+    "groups": 16,
+    "nonzero_differences": 0,
+    "two_sided_wilcoxon_p": 1.0
+  },
+  "inputs_sha256": {
+    "data/processed/heldout_test/native/pages.jsonl": "3a39a0037881dd8f0e39e052fa8b11bb607bb4345dabc0ab3a4062f62b8e12a9",
+    "data/processed/heldout_test/ocr/pages.jsonl": "8827f1c95961748c46a80698244ff8562a26e1522cde181ddcf7cc7a867780d4",
+    "data/reference/test_parsing/references.csv": "4320981b11e67e1d7bb0198822e667b0ebeef7898b3119899367729861ff4de6",
+    "data/reference/test_parsing/layout_references.json": "e1636398c93f2a9e551aaa181915772f78f763b9761414b1dd5d8a882510a604",
+    "scripts/evaluate_heldout.py": "7ab3360520ce6c58780e9ecedda353c554490930c4bec47dee63214d3a87fda3",
+    "src/layout_metrics.py": "ac4806c3b52dc1d720ed19ebd64ebd90fe4f956273c4147708316e7654be95c7"
+  },
+  "limitations": [
+    "Source-checked references are not independently annotated human gold.",
+    "Four real forms are excluded for materially unresolved text or physically obscured characters; full predictions will still be retained.",
+    "Decorative glyphs and illegible logo microtext are outside the transcribable reference text.",
+    "Test grouping separates policyholders/claims and exact duplicates, but Strata template families remain shared.",
+    "The six scored real forms are not an independent real-insurance publisher holdout.",
+    "Source references were assisted by native PDF text or supplied FUNSD annotations; annotation errors and reference-construction bias remain possible.",
+    "Reading-order anchors measure only ordering among matched phrases; coverage and missing/indeterminate anchors must be considered together.",
+    "Numeric table-cell checks validate selected policy row/column/currency associations, not full table structure accuracy or detection precision.",
+    "Cluster-bootstrap intervals condition on the selected source groups and do not include annotation uncertainty or shared-template dependence.",
+    "The oracle lower-error route is used only to score decisions, never to select test extractors.",
+    "No parser or model settings were changed after test annotations were sealed."
+  ]
+}

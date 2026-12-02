@@ -1,0 +1,7 @@
+{
+  "evaluation_reference_policy": "source_checked",
+  "accepted_statuses": ["provisional_review", "verified"],
+  "manual_verification_required": false,
+  "excluded_statuses": ["needs_human_review", "needs_review", "needs_adjudication"],
+  "description": "Source-checked development references are accepted for project work. Optional independent human review is recorded separately; review provenance is preserved."
+}

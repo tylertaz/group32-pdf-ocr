@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused reference schema for Phase 1 extraction and QA benchmark preparation",
+  "entity_types": ["Document", "Policy", "Claim", "Person", "Insurer", "Organization", "Product", "Coverage", "Money", "Date", "Vehicle", "Identifier", "TextValue", "Number"],
+  "predicates": {
+    "has_field": "The stated field value belongs to the subject record; retain its field name and fact_scope.",
+    "under_policy": "A claim explicitly identifies its policy number.",
+    "provides_coverage": "A policy schedule or declarations explicitly lists this coverage.",
+    "limit": "The numeric limit belongs to this coverage row.",
+    "deductible": "The deductible belongs to this coverage row."
+  },
+  "matching": "Exact source spans, with document/page/field/fact_scope retained. Any relaxed normalization must be reported separately.",
+  "reference_policy": "source_checked",
+  "annotation_extent": "Declared structured fields and selected explicit proposal/form statements; other free-text mentions are unannotated.",
+  "blank_values": "Absent or unfilled fields have no value entity. Explicit None or No third party statements may be annotated as stated text.",
+  "ontology_status": "Starter evaluation schema; the extraction owner must document a mapping when using a different ontology.",
+  "independent_human_review": false,
+  "inter_rater_agreement": "Not measured; no second independent annotation is available."
+}

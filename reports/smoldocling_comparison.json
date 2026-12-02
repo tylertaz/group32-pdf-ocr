@@ -1,0 +1,659 @@
+{
+  "scope": "Original SmolDocling preview benchmark on the same 40 development pages",
+  "references_scored": 39,
+  "reference_statuses": {
+    "provisional_review": 39,
+    "human_verified": 0
+  },
+  "configuration": {
+    "repo_id": "docling-project/SmolDocling-256M-preview",
+    "revision": "ce51f56c4ebe36e0b1c3a55f67b261ba22a50bf8",
+    "device": "mps",
+    "dtype": "float32",
+    "attention": "sdpa",
+    "dpi": 300,
+    "prompt": "Convert this page to docling.",
+    "max_new_tokens": 8192,
+    "max_seconds": 120.0,
+    "do_sample": false
+  },
+  "versions": {
+    "torch": "2.15.0",
+    "transformers": "5.22.1",
+    "docling-core": "2.106.0",
+    "Pillow": "12.3.0"
+  },
+  "comparisons": {
+    "native": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.44187619799300937,
+          "corpus_wer": 0.44910485933503835
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.19836081568933556,
+          "corpus_wer": 0.2421120412105602
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 1.0,
+          "corpus_wer": 1.0
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 23,
+          "corpus_cer": 0.09178249399535378,
+          "corpus_wer": 0.11409574468085107
+        },
+        "image": {
+          "pages": 16,
+          "corpus_cer": 1.0,
+          "corpus_wer": 1.0
+        }
+      },
+      "currency_retention_by_dataset": {
+        "strata": {
+          "expected_occurrences": 47,
+          "predicted_occurrences": 35,
+          "matched_occurrences": 35,
+          "recall": 0.7446808510638298,
+          "precision": 1.0
+        },
+        "massmutual": {
+          "expected_occurrences": 15,
+          "predicted_occurrences": 15,
+          "matched_occurrences": 15,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "funsd": {
+          "expected_occurrences": 0,
+          "predicted_occurrences": 0,
+          "matched_occurrences": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "currency_mismatches": [
+        {
+          "document_id": "DOC-C-1047-FNOL-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "0",
+              "count": 1
+            }
+          ],
+          "extra": []
+        },
+        {
+          "document_id": "DOC-C-1047-SETTLEMENT-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "4.47E+4",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "2.5E+3",
+              "count": 1
+            }
+          ],
+          "extra": []
+        },
+        {
+          "document_id": "DOC-C-1000-FNOL-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "0",
+              "count": 1
+            }
+          ],
+          "extra": []
+        },
+        {
+          "document_id": "DOC-C-1001-FNOL-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "5.355E+4",
+              "count": 1
+            }
+          ],
+          "extra": []
+        },
+        {
+          "document_id": "DOC-C-1002-FNOL-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "0",
+              "count": 1
+            }
+          ],
+          "extra": []
+        },
+        {
+          "document_id": "DOC-C-1005-SETTLEMENT-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "2.9E+3",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "5E+2",
+              "count": 1
+            }
+          ],
+          "extra": []
+        },
+        {
+          "document_id": "DOC-C-1009-SETTLEMENT-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "3.36E+4",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "1E+3",
+              "count": 1
+            }
+          ],
+          "extra": []
+        },
+        {
+          "document_id": "DOC-C-1010-SETTLEMENT-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "3.1E+3",
+              "count": 1
+            },
+            {
+              "currency": "\u20ac",
+              "value": "1E+3",
+              "count": 1
+            }
+          ],
+          "extra": []
+        }
+      ],
+      "table_detections": 17,
+      "scored_pages": 39,
+      "note": "Table counts are detections, not precision/recall or evidence of correct table structure."
+    },
+    "ocr": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.21392866538880745,
+          "corpus_wer": 0.25191815856777494
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.09415552736852376,
+          "corpus_wer": 0.1262073406310367
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 0.5928302721841116,
+          "corpus_wer": 0.8705547652916074
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 23,
+          "corpus_cer": 0.12021104854904123,
+          "corpus_wer": 0.14893617021276595
+        },
+        "image": {
+          "pages": 16,
+          "corpus_cer": 0.39322818875954435,
+          "corpus_wer": 0.5124688279301746
+        }
+      },
+      "currency_retention_by_dataset": {
+        "strata": {
+          "expected_occurrences": 47,
+          "predicted_occurrences": 47,
+          "matched_occurrences": 47,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "massmutual": {
+          "expected_occurrences": 15,
+          "predicted_occurrences": 9,
+          "matched_occurrences": 9,
+          "recall": 0.6,
+          "precision": 1.0
+        },
+        "funsd": {
+          "expected_occurrences": 0,
+          "predicted_occurrences": 0,
+          "matched_occurrences": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "currency_mismatches": [
+        {
+          "document_id": "massmutual-proposal",
+          "page": 4,
+          "missing": [
+            {
+              "currency": "$",
+              "value": "0",
+              "count": 2
+            },
+            {
+              "currency": "$",
+              "value": "182",
+              "count": 1
+            },
+            {
+              "currency": "$",
+              "value": "185",
+              "count": 1
+            },
+            {
+              "currency": "$",
+              "value": "188",
+              "count": 1
+            },
+            {
+              "currency": "$",
+              "value": "191",
+              "count": 1
+            }
+          ],
+          "extra": []
+        }
+      ],
+      "table_detections": 0,
+      "scored_pages": 39,
+      "note": "Table counts are detections, not precision/recall or evidence of correct table structure."
+    },
+    "heuristic": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.14665313639267863,
+          "corpus_wer": 0.1723785166240409
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.19836081568933556,
+          "corpus_wer": 0.2421120412105602
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 0.5928302721841116,
+          "corpus_wer": 0.8705547652916074
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 23,
+          "corpus_cer": 0.09178249399535378,
+          "corpus_wer": 0.11409574468085107
+        },
+        "image": {
+          "pages": 16,
+          "corpus_cer": 0.39322818875954435,
+          "corpus_wer": 0.5124688279301746
+        }
+      },
+      "currency_retention_by_dataset": {
+        "strata": {
+          "expected_occurrences": 47,
+          "predicted_occurrences": 47,
+          "matched_occurrences": 47,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "massmutual": {
+          "expected_occurrences": 15,
+          "predicted_occurrences": 15,
+          "matched_occurrences": 15,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "funsd": {
+          "expected_occurrences": 0,
+          "predicted_occurrences": 0,
+          "matched_occurrences": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "currency_mismatches": [],
+      "table_detections": 17,
+      "scored_pages": 39,
+      "note": "Table counts are detections, not precision/recall or evidence of correct table structure."
+    },
+    "heuristic_deskew": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.1298154620964408,
+          "corpus_wer": 0.15575447570332482
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.19836081568933556,
+          "corpus_wer": 0.2421120412105602
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 0.6001327727373312,
+          "corpus_wer": 0.8862019914651493
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 23,
+          "corpus_cer": 0.09178249399535378,
+          "corpus_wer": 0.11409574468085107
+        },
+        "image": {
+          "pages": 16,
+          "corpus_cer": 0.3672549755914382,
+          "corpus_wer": 0.49002493765586036
+        }
+      },
+      "currency_retention_by_dataset": {
+        "strata": {
+          "expected_occurrences": 47,
+          "predicted_occurrences": 47,
+          "matched_occurrences": 47,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "massmutual": {
+          "expected_occurrences": 15,
+          "predicted_occurrences": 15,
+          "matched_occurrences": 15,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "funsd": {
+          "expected_occurrences": 0,
+          "predicted_occurrences": 0,
+          "matched_occurrences": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "currency_mismatches": [],
+      "table_detections": 17,
+      "scored_pages": 39,
+      "note": "Table counts are detections, not precision/recall or evidence of correct table structure."
+    },
+    "docling": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.13154433043935806,
+          "corpus_wer": 0.1772378516624041
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.14752658795980095,
+          "corpus_wer": 0.18158403090792016
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 0.5202478424430184,
+          "corpus_wer": 0.6401137980085349
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 23,
+          "corpus_cer": 0.08394692286490531,
+          "corpus_wer": 0.11675531914893617
+        },
+        "image": {
+          "pages": 16,
+          "corpus_cer": 0.327387658029791,
+          "corpus_wer": 0.40980881130507063
+        }
+      },
+      "currency_retention_by_dataset": {
+        "strata": {
+          "expected_occurrences": 47,
+          "predicted_occurrences": 47,
+          "matched_occurrences": 46,
+          "recall": 0.9787234042553191,
+          "precision": 0.9787234042553191
+        },
+        "massmutual": {
+          "expected_occurrences": 15,
+          "predicted_occurrences": 15,
+          "matched_occurrences": 15,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "funsd": {
+          "expected_occurrences": 0,
+          "predicted_occurrences": 0,
+          "matched_occurrences": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "currency_mismatches": [
+        {
+          "document_id": "DOC-C-1009-SETTLEMENT-SCAN",
+          "page": 1,
+          "missing": [
+            {
+              "currency": "\u20ac",
+              "value": "1E+3",
+              "count": 1
+            }
+          ],
+          "extra": [
+            {
+              "currency": "\u20ac",
+              "value": "1",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "table_detections": 13,
+      "scored_pages": 39,
+      "note": "Table counts are detections, not precision/recall or evidence of correct table structure."
+    },
+    "smoldocling": {
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.04882173864020747,
+          "corpus_wer": 0.08414322250639386
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.14128207630012685,
+          "corpus_wer": 0.17385705086928527
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 0.5476875414914805,
+          "corpus_wer": 0.7453769559032717
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 23,
+          "corpus_cer": 0.07244950190967438,
+          "corpus_wer": 0.10904255319148937
+        },
+        "image": {
+          "pages": 16,
+          "corpus_cer": 0.2116660408061084,
+          "corpus_wer": 0.2963424771404821
+        }
+      },
+      "currency_retention_by_dataset": {
+        "strata": {
+          "expected_occurrences": 47,
+          "predicted_occurrences": 48,
+          "matched_occurrences": 47,
+          "recall": 1.0,
+          "precision": 0.9791666666666666
+        },
+        "massmutual": {
+          "expected_occurrences": 15,
+          "predicted_occurrences": 17,
+          "matched_occurrences": 13,
+          "recall": 0.8666666666666667,
+          "precision": 0.7647058823529411
+        },
+        "funsd": {
+          "expected_occurrences": 0,
+          "predicted_occurrences": 0,
+          "matched_occurrences": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "currency_mismatches": [
+        {
+          "document_id": "massmutual-proposal",
+          "page": 4,
+          "missing": [
+            {
+              "currency": "$",
+              "value": "5E+4",
+              "count": 1
+            },
+            {
+              "currency": "$",
+              "value": "1.38E+3",
+              "count": 1
+            }
+          ],
+          "extra": [
+            {
+              "currency": "$",
+              "value": "182",
+              "count": 1
+            },
+            {
+              "currency": "$",
+              "value": "185",
+              "count": 1
+            },
+            {
+              "currency": "$",
+              "value": "188",
+              "count": 1
+            },
+            {
+              "currency": "$",
+              "value": "191",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "document_id": "DOC-C-1000-FNOL-SCAN",
+          "page": 1,
+          "missing": [],
+          "extra": [
+            {
+              "currency": "\u20ac",
+              "value": "0",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "table_detections": 13,
+      "scored_pages": 39,
+      "note": "All outputs, including failures represented by empty predictions, are included; table counts do not measure correctness."
+    }
+  },
+  "conversion_failures": [],
+  "truncated_pages": [
+    {
+      "document_id": "funsd-0000989556",
+      "page": 1
+    }
+  ],
+  "truncated_output_diagnostics": [
+    {
+      "document_id": "funsd-0000989556",
+      "page": 1,
+      "nonempty_lines": 178,
+      "most_repeated_lines": [
+        {
+          "text": "Date:",
+          "count": 81
+        },
+        {
+          "text": "May 1, 1985",
+          "count": 79
+        },
+        {
+          "text": "Page l of 10",
+          "count": 1
+        },
+        {
+          "text": "R E S T R I C T E D",
+          "count": 1
+        },
+        {
+          "text": "BROWN & WILLIAMSON INTERNATIONAL TOBACCO",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "empty_pages": [],
+  "generated_tokens": 40922,
+  "total_page_processing_seconds": 1027.7880572513677,
+  "inputs_sha256": {
+    "config/smoldocling.json": "f5b1d38a920dd795168572cb89b12975cb88b6033677b3da74b1b83204c37f93",
+    "data/selection/reference_pool.json": "e19c068c950b171f5c8895bda16481c7b6a6778dc4a848952ac47b8206a79afc",
+    "data/reference/parsing/references.csv": "07cff12f4c8555a0f69f6015c5c31a15880a0f14dd5d52b48ff6cf7a2308f672",
+    "scripts/parse_smoldocling.py": "5f7f17d8d5da1092ebe09840cc47b4ca8bb0a4ba30e2701190c0fd55421cd621",
+    "src/smoldocling_adapter.py": "b215d9b0054cfb949eaa29e73619500f78f0719af6d2799df4fab6380db0e719",
+    "src/docling_adapter.py": "9e0d56b2ba7ec823de726bcf59e08930a3e0367f64ddabce56ad83003f1719e4",
+    "src/parsing.py": "db314ce740e9c981ffa07a5826ec661358177b191ddb4f41e31936bde8e4a93a",
+    "src/value_metrics.py": "04a3c7bdc75e479c73bd2d447e8ef6da51b7b9629c77b253d7fa1e3d2eb3b3c6",
+    "requirements-smoldocling-lock.txt": "f6cb58e329fd128d334a19c0355d3d0144610ad94f7380b6de97c260cb13c8c1",
+    "data/processed/smoldocling/auto/pages.jsonl": "cea187d5aa7816acbb046920844c62b7414cb3282227c44e2780f704032e381c",
+    "data/processed/smoldocling/auto/chunks.jsonl": "949e8faefc0bf3d386febf54e6292b3d46516f090dfe586deca831546fdb27b6"
+  },
+  "limitations": [
+    "provisional development references; not human-gold or held-out performance.",
+    "Shared templates and paired clean/scan pages are correlated.",
+    "Model-generated text can be unsupported; the benchmark does not certify factual grounding.",
+    "Locations are model-predicted; source-page links do not validate their accuracy.",
+    "Failed and truncated outputs are not dropped from scoring; one ambiguous reference page remains excluded for every method.",
+    "Table text uses the same fixed row-major serialization as Docling; table counts are not accuracy.",
+    "Currency matching is per page and does not validate signs or table-row association.",
+    "Currency normalization ignores LaTeX superscript-only math spans so footnote delimiters do not create dollar amounts.",
+    "MPS generation time and CPU/extractor baseline timing have different scopes; no speed ratio is claimed."
+  ]
+}

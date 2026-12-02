@@ -1,0 +1,4 @@
+# Install in a separate Python 3.13 environment.
+-r requirements.txt
+docling-slim[format-pdf,models-local,convert-core]==2.147.0
+opencv-python-headless==5.0.0.93

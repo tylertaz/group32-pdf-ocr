@@ -1,0 +1,2 @@
+# Separate Python 3.13 runtime; matches the completed Docling environment.
+-r requirements-docling-lock.txt

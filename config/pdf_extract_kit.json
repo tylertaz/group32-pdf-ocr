@@ -1,0 +1,13 @@
+{
+  "source_repo": "https://github.com/opendatalab/PDF-Extract-Kit.git",
+  "source_revision": "fdb25fd4bd9058ba4e13ac16cb68d4f06b23df56",
+  "model_repo": "opendatalab/PDF-Extract-Kit-1.0",
+  "model_revision": "ed6b654c018d742e65a17671e379c5e6ecc87ec9",
+  "layout_model": "models/Layout/YOLO/doclayout_yolo_ft.pt",
+  "det_model_dir": "models/OCR/paddleocr/whl/det/en/en_PP-OCRv3_det_infer",
+  "rec_model_dir": "models/OCR/PaddleOCR/rec/latin_PP-OCRv3_rec_infer",
+  "rec_model_archive_url": "https://paddleocr.bj.bcebos.com/PP-OCRv3/multilingual/latin_PP-OCRv3_rec_infer.tar",
+  "rec_archive_sha256": "b44b2bc42e98b2d9eac4253e1c4619b88ca06618e04701984db7736ae0578876",
+  "rec_dictionary": "ppocr/utils/dict/latin_dict.txt",
+  "cls_model_dir": "models/OCR/paddleocr/whl/cls/ch_ppocr_mobile_v2.0_cls_infer"
+}

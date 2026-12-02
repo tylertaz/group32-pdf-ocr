@@ -1,0 +1,205 @@
+{
+  "purpose": "additional development reference pairs",
+  "documents": [
+    {
+      "document_id": "DOC-C-1000-FNOL",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1000-fnol.pdf",
+      "sha256": "b176becfbd4a45d04ccf22a48918c76e9bbd25d9295efd91023499584895c44f",
+      "document_type": "fnol",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "C-1000"
+    },
+    {
+      "document_id": "DOC-C-1000-FNOL-SCAN",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1000-fnol-scanned.jpg",
+      "sha256": "7b0aec4a1594434cb41c254e0ef1f333feb3f570b96b8447b431cffa8c6dff7d",
+      "document_type": "fnol_scanned",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "C-1000"
+    },
+    {
+      "document_id": "DOC-C-1001-FNOL",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1001-fnol.pdf",
+      "sha256": "290e28ca5a3d4c2b5ee7aa2871fa1e03b9259f92fac795c5f68251cc2b7ce7a5",
+      "document_type": "fnol",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "C-1001"
+    },
+    {
+      "document_id": "DOC-C-1001-FNOL-SCAN",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1001-fnol-scanned.jpg",
+      "sha256": "915b3d1a626ade91294611d7624de5bc225d2bfec6b3ad288ebe88f13bf9d4f7",
+      "document_type": "fnol_scanned",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "C-1001"
+    },
+    {
+      "document_id": "DOC-C-1002-FNOL",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1002-fnol.pdf",
+      "sha256": "f5582836ea7d1856f0ac85de3d19b766d068256fe4b7203676c80d93a183580c",
+      "document_type": "fnol",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "C-1002"
+    },
+    {
+      "document_id": "DOC-C-1002-FNOL-SCAN",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1002-fnol-scanned.jpg",
+      "sha256": "9064dced314d4bae251082dadffacf3037403a5ba1aca2dfa5bf17229d189132",
+      "document_type": "fnol_scanned",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "C-1002"
+    },
+    {
+      "document_id": "DOC-C-1005-SETTLEMENT",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1005-settlement-letter.pdf",
+      "sha256": "9500e6291678c7b6cae72c731277ee5f6eb89baea7b4d89b359c41d4f1c76e9e",
+      "document_type": "settlement_letter",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "C-1005"
+    },
+    {
+      "document_id": "DOC-C-1005-SETTLEMENT-SCAN",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1005-settlement-letter-scanned.jpg",
+      "sha256": "b57791d9fe3472370c422ff5e872dc2d39d5376e522a121c8bc56ec79c2c7d96",
+      "document_type": "settlement_letter_scanned",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "C-1005"
+    },
+    {
+      "document_id": "DOC-C-1009-SETTLEMENT",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1009-settlement-letter.pdf",
+      "sha256": "7b59133be3c9816ea6b6ec005f08ecab442714d0de0ed5cb34612c4c8dafd777",
+      "document_type": "settlement_letter",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "C-1009"
+    },
+    {
+      "document_id": "DOC-C-1009-SETTLEMENT-SCAN",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1009-settlement-letter-scanned.jpg",
+      "sha256": "04ddb5d8e050d1c377aaeca3d373b1c458b06195b67817cb26031f8a99a68dde",
+      "document_type": "settlement_letter_scanned",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "C-1009"
+    },
+    {
+      "document_id": "DOC-C-1010-SETTLEMENT",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1010-settlement-letter.pdf",
+      "sha256": "48a1e660aa69634d5ec9aacbcb46cfc52be856a3bb09f4880397466ccdf948d5",
+      "document_type": "settlement_letter",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "C-1010"
+    },
+    {
+      "document_id": "DOC-C-1010-SETTLEMENT-SCAN",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1010-settlement-letter-scanned.jpg",
+      "sha256": "4ae7bb5daa5060aeb52286034bf4de41b8f83adf5406857673f2cdadfb0410c2",
+      "document_type": "settlement_letter_scanned",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "C-1010"
+    },
+    {
+      "document_id": "DOC-C-1004-DENIAL",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1004-denial-letter.pdf",
+      "sha256": "247de1b8e1fa6c39784d18dd342d0ac37d83e1a750268cbf2e211a04d9f69c7b",
+      "document_type": "denial_letter",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "C-1004"
+    },
+    {
+      "document_id": "DOC-C-1004-DENIAL-SCAN",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1004-denial-letter-scanned.jpg",
+      "sha256": "442d82fc3d43bc25ee901a2ed9d9839d0b76aca1c3a3207c57eeb93038b66ae8",
+      "document_type": "denial_letter_scanned",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "C-1004"
+    },
+    {
+      "document_id": "DOC-C-1008-DENIAL",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1008-denial-letter.pdf",
+      "sha256": "edb3b563e54e4ae5e4b80170bfdcca25ae09ca290859fe0a92fa6ea3e6d91f6f",
+      "document_type": "denial_letter",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "C-1008"
+    },
+    {
+      "document_id": "DOC-C-1008-DENIAL-SCAN",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1008-denial-letter-scanned.jpg",
+      "sha256": "5cec42fe1286cb0df0e593f896192ad3d049ccedced2e2a7adbb283879bf067b",
+      "document_type": "denial_letter_scanned",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "C-1008"
+    },
+    {
+      "document_id": "DOC-C-1006-ACCIDENT",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1006-accident-statement.pdf",
+      "sha256": "5f8d3609bdd892e4f37f3531c343c585e3b4d059ff0aa681251b2ad4eebfa207",
+      "document_type": "accident_statement",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "C-1006"
+    },
+    {
+      "document_id": "DOC-C-1006-ACCIDENT-SCAN",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1006-accident-statement-scanned.jpg",
+      "sha256": "3c33d45ee3ea85dd53976ac98fac3c1b2767baf6fedfe531f3db937a55b728c7",
+      "document_type": "accident_statement_scanned",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "C-1006"
+    },
+    {
+      "document_id": "DOC-C-1007-ACCIDENT",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1007-accident-statement.pdf",
+      "sha256": "40c459ec46e71f26fe75bae449320b2eb07a896456fe1d01da7b3c1c9565644a",
+      "document_type": "accident_statement",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "C-1007"
+    },
+    {
+      "document_id": "DOC-C-1007-ACCIDENT-SCAN",
+      "dataset": "strata",
+      "path": "data/raw/strata/docs/claim/C-1007-accident-statement-scanned.jpg",
+      "sha256": "cb9c987f605e7e937ff9a5b495e1cdba6d9afe9a0f04002083dba0661e93f4e8",
+      "document_type": "accident_statement_scanned",
+      "synthetic": true,
+      "split": "development",
+      "group_id": "C-1007"
+    }
+  ]
+}

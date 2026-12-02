@@ -1,0 +1,149 @@
+{
+  "generated_at_utc": "2026-11-05T09:36:14.653451+00:00",
+  "scope": "Aarav: Phase 1 document parsing",
+  "reference_pool_pages": 40,
+  "reference_statuses": {
+    "provisional_review": 39,
+    "needs_adjudication": 1
+  },
+  "references_csv_sha256": "07cff12f4c8555a0f69f6015c5c31a15880a0f14dd5d52b48ff6cf7a2308f672",
+  "versions": {
+    "pdfplumber": "0.11.10",
+    "pypdfium2": "5.14.0",
+    "pytesseract": "0.3.13",
+    "jiwer": "4.0.0"
+  },
+  "results": {
+    "native": {
+      "status": "preliminary_provisional_review",
+      "scored_pages": 39,
+      "verified_pages": 0,
+      "provisional_review_pages": 39,
+      "unverified_pages_skipped": 1,
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.44187619799300937,
+          "corpus_wer": 0.44910485933503835
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.19836081568933556,
+          "corpus_wer": 0.2421120412105602
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 1.0,
+          "corpus_wer": 1.0
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 23,
+          "corpus_cer": 0.09178249399535378,
+          "corpus_wer": 0.11409574468085107
+        },
+        "image": {
+          "pages": 16,
+          "corpus_cer": 1.0,
+          "corpus_wer": 1.0
+        }
+      },
+      "normalization": "NFKC, line-break dehyphenation, collapsed whitespace; case preserved"
+    },
+    "auto": {
+      "status": "preliminary_provisional_review",
+      "scored_pages": 39,
+      "verified_pages": 0,
+      "provisional_review_pages": 39,
+      "unverified_pages_skipped": 1,
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.14665313639267863,
+          "corpus_wer": 0.1723785166240409
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.19836081568933556,
+          "corpus_wer": 0.2421120412105602
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 0.5928302721841116,
+          "corpus_wer": 0.8705547652916074
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 23,
+          "corpus_cer": 0.09178249399535378,
+          "corpus_wer": 0.11409574468085107
+        },
+        "image": {
+          "pages": 16,
+          "corpus_cer": 0.39322818875954435,
+          "corpus_wer": 0.5124688279301746
+        }
+      },
+      "normalization": "NFKC, line-break dehyphenation, collapsed whitespace; case preserved"
+    },
+    "ocr": {
+      "status": "preliminary_provisional_review",
+      "scored_pages": 39,
+      "verified_pages": 0,
+      "provisional_review_pages": 39,
+      "unverified_pages_skipped": 1,
+      "by_dataset": {
+        "strata": {
+          "pages": 29,
+          "corpus_cer": 0.21392866538880745,
+          "corpus_wer": 0.25191815856777494
+        },
+        "massmutual": {
+          "pages": 6,
+          "corpus_cer": 0.09415552736852376,
+          "corpus_wer": 0.1262073406310367
+        },
+        "funsd": {
+          "pages": 4,
+          "corpus_cer": 0.5928302721841116,
+          "corpus_wer": 0.8705547652916074
+        }
+      },
+      "by_source_type": {
+        "pdf": {
+          "pages": 23,
+          "corpus_cer": 0.12021104854904123,
+          "corpus_wer": 0.14893617021276595
+        },
+        "image": {
+          "pages": 16,
+          "corpus_cer": 0.39322818875954435,
+          "corpus_wer": 0.5124688279301746
+        }
+      },
+      "normalization": "NFKC, line-break dehyphenation, collapsed whitespace; case preserved"
+    }
+  },
+  "observed_errors": [
+    "PDF text order interleaves columns, wrapped table cells and form fields.",
+    "Native extraction omits graphic/logo text.",
+    "OCR misses small scan headers and footers and misreads names/punctuation.",
+    "Dense noisy FUNSD forms/tables remain difficult for the OCR baseline."
+  ],
+  "limitations": [
+    "Provisional reference review only; no independently human-verified reference pages yet.",
+    "One FUNSD handwriting page requires adjudication and is excluded from every method.",
+    "All pages are development data; clean/scan twins and shared templates are correlated.",
+    "Only one real MassMutual document is in this reference pool.",
+    "Image-only native extraction has no text by definition; its 100% CER/WER is a baseline, not a surprising finding.",
+    "Scores mix reading order with recognition errors and do not measure table-cell correctness.",
+    "Reference transcription and serialization may contain errors; do not present as final benchmark results."
+  ],
+  "next_actions": [
+    "Independent human review, especially the flagged handwriting page and numeric tables.",
+    "Freeze separate document/template-family test data before tuning.",
+    "Compare OCR preprocessing and modern parsers; train/evaluate the learned router after references are verified."
+  ]
+}

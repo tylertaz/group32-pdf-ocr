@@ -1,0 +1,66 @@
+{
+  "created_at_utc": "2026-11-05T09:23:30.021987+00:00",
+  "seed": "group32-phase1-split-v1",
+  "split_manifest_sha256": "df6463ce33455052aa20dcfbe9d6576f99e0708543907e94dda3b065bca6bc37",
+  "documents_by_split_and_dataset": {
+    "development": {
+      "funsd": 149,
+      "massmutual": 2,
+      "strata": 938
+    },
+    "test": {
+      "funsd": 50,
+      "strata": 206
+    },
+    "excluded": {
+      "strata": 7
+    }
+  },
+  "parsing_documents_by_split": {
+    "development": 993,
+    "test": 232
+  },
+  "parsing_pages_by_split": {
+    "development": 1013,
+    "test": 232
+  },
+  "strata_groups_by_split": {
+    "development": 64,
+    "test": 16
+  },
+  "test_review_pages": 30,
+  "test_review_by_type": {
+    "fnol": 2,
+    "fnol_scanned": 2,
+    "settlement_letter": 2,
+    "settlement_letter_scanned": 2,
+    "denial_letter": 1,
+    "denial_letter_scanned": 1,
+    "accident_statement": 1,
+    "accident_statement_scanned": 1,
+    "id_card": 2,
+    "id_card_scanned": 2,
+    "policy_declarations": 2,
+    "policy_schedule": 2,
+    "form": 10
+  },
+  "exposure_document_count_at_freeze": 35,
+  "checks": {
+    "cross_partition_sha256": 0,
+    "cross_partition_protected_entities": 0,
+    "cross_partition_groups": 0,
+    "previously_exposed_test_documents": 0
+  },
+  "human_verified_pages": 0,
+  "test_predictions_generated": 0,
+  "limitations": [
+    "Reservation establishes no known prior parser outputs in this repository; it cannot establish external access history.",
+    "Strata template families are shared across partitions; this tests new related-record groups, not unseen templates.",
+    "Staff/agent IDs and insurer branding may cross partitions; policyholder/policy/claim IDs do not.",
+    "The seven global/aggregate Strata documents are excluded, including registers containing held-out records.",
+    "DOCX files receive a group partition but are not eligible for the current PDF/image parsers.",
+    "MassMutual documents stay in development; there is no separate real insurance publisher holdout here.",
+    "FUNSD testing forms are a separate real-form task, not insurance-domain test labels.",
+    "The 30-page annotation sample is small and correlated within clean/scanned pairs; report datasets separately."
+  ]
+}
