@@ -113,3 +113,74 @@ caffeinate -i .venv/bin/python scripts/run_phase2_llm.py --split test --frozen \
 - Results are reported per dataset and never pooled: Strata is synthetic, MassMutual is one
   real proposal (development only), and FUNSD is a non-insurance control.
 - Records are joined across documents only through printed claim and policy numbers, never by name.
+
+## Phase 4: retrieval and cited question answering
+
+Branch: `jayati/phase4-retrieval` (owner: Jayati). Phase 4 answers questions about the documents. It finds the best passages with BM25, semantic and knowledge-graph search, asks a local model to answer from those passages only, and checks the answer before showing it. When the documents do not support an answer, it declines. Retrieval reads the Phase 1 chunks and the Phase 3 Neo4j graph. The Phase 1 references are used only for scoring.
+
+### Status
+
+| Item | State |
+| --- | --- |
+| BM25, MiniLM semantic and graph retrievers, RRF fusion | done, frozen: BM25 k1 1.5 / b 0.75, RRF k 60, pool 50, weights BM25 3 / vector 1 / graph 2, top 5 |
+| Cited answers (Qwen 2.5 7B through Ollama) with answer checker | done |
+| Web demo (FastAPI, chat-style page) | done: `src/app/` |
+| Development evaluation | done: `reports/phase4_retrieval_development.json`, `reports/phase4_answers_development.json` |
+| Sealed test evaluation | done once: `reports/phase4_retrieval_test.json`, `reports/phase4_answers_test.json` |
+| Results, failure analysis, limitations | `docs/phase4_handoff.md` |
+
+### Pipeline
+
+1. **Retrieve** (`src/retrieval/`). Three retrievers each rank the 70 chunks: BM25 with a tokenizer that keeps IDs and amounts, MiniLM-L6-v2 over 150-word windows (best window per chunk, embeddings cached), and a graph retriever that follows claim and policy numbers in Neo4j to the chunks that support them. Reciprocal rank fusion merges the lists into the top 5 passages.
+2. **Answer** (`src/retrieval/pipeline.py`). Qwen 2.5 7B, served by Ollama at temperature 0 with seed 42, returns JSON with an answer and a quote from a cited chunk.
+3. **Check.** An answer is kept only if its quote appears in the cited chunk and every number in the answer appears in that quote. Otherwise the system declines and records the reason.
+4. **Serve** (`src/app/main.py`). `GET /` is the chat page, `GET /api/health` reports the model and graph status, and `POST /api/ask` takes `{"question": "...", "k": 5}`.
+5. **Evaluate.** Strict scoring needs the exact gold chunk. Twin-aware scoring also accepts the scanned copy (`-SCAN`) of the same document.
+
+### Setup
+
+```sh
+conda create -n phase4 python=3.12 -y && conda activate phase4
+pip install -r requirements-phase4.txt
+brew services start ollama && ollama pull qwen2.5:7b-instruct
+docker start kg-neo4j          # Neo4j 5.26 from Phase 3, wait about 30 seconds
+export NEO4J_URI=bolt://localhost:7687 NEO4J_USER=neo4j
+export NEO4J_PASSWORD='your-own-password'   # never commit it
+```
+
+### Run
+
+```sh
+# Checks and tests
+python scripts/check_phase4_inputs.py
+python scripts/phase4_neo4j_smoke.py
+python -m unittest discover -s tests -p "test_*.py"
+# Web demo, then open http://127.0.0.1:8000
+uvicorn src.app.main:app --port 8000
+# One question from the command line
+python scripts/ask_question.py "What is the gross repair estimate for claim C-1047?"
+# Development evaluation
+python scripts/run_retrieval_eval.py --split development --graph --bm25-weight 3 --graph-weight 2 --k 5
+python scripts/run_answer_eval.py --split development
+```
+
+### Results
+
+Retrieval on the sealed test split (33 answerable questions, strict scoring):
+
+| Method | Recall@1 | Recall@5 | MRR | Mean ms |
+| --- | --- | --- | --- | --- |
+| BM25 | 0.727 | 1.000 | 0.909 | 0.21 |
+| Vector (MiniLM) | 0.273 | 0.758 | 0.492 | 6.83 |
+| Graph only | 0.606 | 0.818 | 0.773 | 25.21 |
+| Hybrid (BM25 + vector) | 0.727 | 1.000 | 0.909 | 6.63 |
+| Hybrid + graph | 0.758 | 1.000 | 0.924 | 15.98 |
+
+Hybrid + graph is nominally best, but only one question ahead of BM25. On the development split BM25 is slightly ahead on Recall@1. Answers on the test split: 20 of 33 answerable questions correct, 4 flagged for review, 9 declined; 6 of 7 unanswerable questions declined. Multi-document questions are the weak point (3 of 14 correct across both splits). Details are in `docs/phase4_handoff.md`.
+
+### Rules that protect the evaluation
+
+- The test split was run once with `--final` and settings frozen at the commit recorded in `docs/phase4_handoff.md`. Do not run it again.
+- Retrieval settings come from development data only.
+- Answers must come from retrieved passages. The model never sees the gold answers.
+- Results are reported per question type (single page, multi-document, unanswerable) and never pooled.
