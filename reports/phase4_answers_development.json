@@ -1,0 +1,729 @@
+[
+  {
+    "question_id": "qa-001",
+    "kind": "single_page",
+    "question": "What annual premium is stated on the declarations for policy COM-0000012?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "\u20ac2,815.00",
+    "citations": [
+      {
+        "chunk_id": "DOC-COM-0000012-DEC:p1:c1",
+        "quote": "Annual premium \u20ac2,815.00",
+        "start": 361,
+        "end": 385
+      },
+      {
+        "chunk_id": "DOC-COM-0000012-SCHEDULE:p1:c1",
+        "quote": "Annual premium \u20ac2,815.00",
+        "start": 216,
+        "end": 240
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"\u20ac2,815.00\", \"citations\": [{\"chunk_id\": \"DOC-COM-0000012-DEC:p1:c1\", \"quote\": \"Annual premium \u20ac2,815.00\"}, {\"chunk_id\": \"DOC-COM-0000012-SCHEDULE:p1:c1\", \"quote\": \"Annual premium \u20ac2,815.00\"}]}",
+    "gold_answer": "annual_premium: \u20ac2,815.00",
+    "context_chunk_ids": [
+      "DOC-COM-0000012-DEC:p1:c1",
+      "DOC-COM-0000012-SCHEDULE:p1:c1",
+      "DOC-COM-0000012-ENDORSEMENTS:p1:c1",
+      "massmutual-proposal:p4:c1",
+      "DOC-C-1047-FNOL:p1:c1"
+    ],
+    "seconds": 19.01855783397332
+  },
+  {
+    "question_id": "qa-002",
+    "kind": "single_page",
+    "question": "What building limit is shown in the coverage schedule for COM-0000012?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "\u20ac2,000,000.00",
+    "citations": [
+      {
+        "chunk_id": "DOC-COM-0000012-SCHEDULE:p1:c1",
+        "quote": "Coverage Limit of insurance Deductible\nBuilding \u20ac2,000,000.00 \u20ac2,500.00",
+        "start": 301,
+        "end": 372
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"\u20ac2,000,000.00\", \"citations\": [{\"chunk_id\": \"DOC-COM-0000012-SCHEDULE:p1:c1\", \"quote\": \"Coverage Limit of insurance Deductible\\nBuilding \u20ac2,000,000.00 \u20ac2,500.00\"}]}",
+    "gold_answer": "limit:Building: \u20ac2,000,000.00",
+    "context_chunk_ids": [
+      "DOC-COM-0000012-DEC:p1:c1",
+      "DOC-COM-0000012-SCHEDULE:p1:c1",
+      "DOC-COM-0000012-ENDORSEMENTS:p1:c1",
+      "DOC-C-1008-DENIAL-SCAN:p1:c1",
+      "DOC-C-1047-FNOL:p1:c1"
+    ],
+    "seconds": 10.16201662493404
+  },
+  {
+    "question_id": "qa-003",
+    "kind": "single_page",
+    "question": "What is the gross repair estimate for claim C-1047?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "\u20ac47,200.00",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1047-ESTIMATE:p1:c1",
+        "quote": "Gross repair estimate \u20ac47,200.00",
+        "start": 358,
+        "end": 390
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"\u20ac47,200.00\", \"citations\": [{\"chunk_id\": \"DOC-C-1047-ESTIMATE:p1:c1\", \"quote\": \"Gross repair estimate \u20ac47,200.00\"}]}",
+    "gold_answer": "gross_estimate: \u20ac47,200.00",
+    "context_chunk_ids": [
+      "DOC-C-1047-ESTIMATE:p1:c1",
+      "DOC-C-1047-SETTLEMENT:p1:c1",
+      "DOC-C-1047-FNOL:p1:c1",
+      "DOC-C-1047-ADJ:p1:c1",
+      "DOC-C-1047-FNOL-SCAN:p1:c1"
+    ],
+    "seconds": 9.339741499978118
+  },
+  {
+    "question_id": "qa-004",
+    "kind": "single_page",
+    "question": "Which adjuster is assigned to C-1047 in its FNOL?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "Ileana Ant\u00f3n-Andr\u00e9s",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1047-ADJ:p1:c1",
+        "quote": "Adjuster Ileana Ant\u00f3n-Andr\u00e9s (liability)",
+        "start": 203,
+        "end": 243
+      },
+      {
+        "chunk_id": "DOC-C-1047-SETTLEMENT:p1:c1",
+        "quote": "Sincerely,\nIleana Ant\u00f3n-Andr\u00e9s",
+        "start": 650,
+        "end": 680
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"Ileana Ant\u00f3n-Andr\u00e9s\", \"citations\": [{\"chunk_id\": \"DOC-C-1047-ADJ:p1:c1\", \"quote\": \"Adjuster Ileana Ant\u00f3n-Andr\u00e9s (liability)\"}, {\"chunk_id\": \"DOC-C-1047-SETTLEMENT:p1:c1\", \"quote\": \"Sincerely, Ileana Ant\u00f3n-Andr\u00e9s\"}]}",
+    "gold_answer": "adjuster: Ileana Ant\u00f3n-Andr\u00e9s",
+    "context_chunk_ids": [
+      "DOC-C-1047-FNOL-SCAN:p1:c1",
+      "DOC-C-1047-FNOL:p1:c1",
+      "DOC-C-1047-ADJ:p1:c1",
+      "DOC-C-1047-ESTIMATE:p1:c1",
+      "DOC-C-1047-SETTLEMENT:p1:c1"
+    ],
+    "seconds": 11.757193874916993
+  },
+  {
+    "question_id": "qa-005",
+    "kind": "single_page",
+    "question": "What loss cause is recorded in the FNOL for C-1000?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "slip-and-fall",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1000-FNOL:p1:c1",
+        "quote": "Cause of loss slip-and-fall",
+        "start": 234,
+        "end": 261
+      },
+      {
+        "chunk_id": "DOC-C-1000-FNOL-SCAN:p1:c1",
+        "quote": "Cause of loss \u2018slip-and-tall",
+        "start": 193,
+        "end": 221
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"slip-and-fall\", \"citations\": [{\"chunk_id\": \"DOC-C-1000-FNOL:p1:c1\", \"quote\": \"Cause of loss slip-and-fall\"}, {\"chunk_id\": \"DOC-C-1000-FNOL-SCAN:p1:c1\", \"quote\": \"Cause of loss \u2018slip-and-tall\"}]}",
+    "gold_answer": "loss_cause: slip-and-fall",
+    "context_chunk_ids": [
+      "DOC-C-1000-FNOL:p1:c1",
+      "DOC-C-1000-FNOL-SCAN:p1:c1",
+      "DOC-C-1001-FNOL:p1:c1",
+      "DOC-C-1047-FNOL:p1:c1",
+      "DOC-C-1004-DENIAL:p1:c1"
+    ],
+    "seconds": 13.272973375045694
+  },
+  {
+    "question_id": "qa-006",
+    "kind": "single_page",
+    "question": "What current reserve is recorded for C-1001 in its FNOL?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "\u20ac53,550.00",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1001-FNOL-SCAN:p1:c1",
+        "quote": "Current reserve \u20ac53,550.00",
+        "start": 276,
+        "end": 302
+      },
+      {
+        "chunk_id": "DOC-C-1001-FNOL:p1:c1",
+        "quote": "Current reserve \u20ac53,550.00",
+        "start": 277,
+        "end": 303
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"\u20ac53,550.00\", \"citations\": [{\"chunk_id\": \"DOC-C-1001-FNOL-SCAN:p1:c1\", \"quote\": \"Current reserve \u20ac53,550.00\"}, {\"chunk_id\": \"DOC-C-1001-FNOL:p1:c1\", \"quote\": \"Current reserve \u20ac53,550.00\"}]}",
+    "gold_answer": "reserve_amount: \u20ac53,550.00",
+    "context_chunk_ids": [
+      "DOC-C-1001-FNOL-SCAN:p1:c1",
+      "DOC-C-1001-FNOL:p1:c1",
+      "DOC-C-1002-FNOL:p1:c1",
+      "DOC-C-1047-FNOL:p1:c1",
+      "DOC-C-1047-FNOL-SCAN:p1:c1"
+    ],
+    "seconds": 57.79969079105649
+  },
+  {
+    "question_id": "qa-007",
+    "kind": "single_page",
+    "question": "On what date was C-1002 reported according to its FNOL?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "24/06/2024",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1002-FNOL:p1:c1",
+        "quote": "Date reported 24/06/2024",
+        "start": 207,
+        "end": 231
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"24/06/2024\", \"citations\": [{\"chunk_id\": \"DOC-C-1002-FNOL-SCAN:p1:c1\", \"quote\": \"Date reported 24/06/2024\"}, {\"chunk_id\": \"DOC-C-1002-FNOL:p1:c1\", \"quote\": \"Date reported 24/06/2024\"}]}",
+    "gold_answer": "reported_date: 24/06/2024",
+    "context_chunk_ids": [
+      "DOC-C-1002-FNOL-SCAN:p1:c1",
+      "DOC-C-1002-FNOL:p1:c1",
+      "DOC-C-1001-FNOL-SCAN:p1:c1",
+      "DOC-C-1001-FNOL:p1:c1",
+      "DOC-C-1006-ACCIDENT-SCAN:p1:c1"
+    ],
+    "seconds": 13.43177308398299
+  },
+  {
+    "question_id": "qa-008",
+    "kind": "single_page",
+    "question": "What net settlement payment does the letter for C-1005 state?",
+    "verdict": "DECLINED",
+    "declined": true,
+    "reason": "answer_not_supported",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"2,400.00\", \"citations\": [{\"chunk_id\": \"DOC-C-1005-SETTLEMENT:p1:c1\", \"quote\": \"A settlement payment of \u20ac2,900.00 has been issued to you, net of your \u20ac500.00 policy deductible.\"}]}",
+    "gold_answer": "settlement_amount: \u20ac2,900.00",
+    "context_chunk_ids": [
+      "DOC-C-1005-SETTLEMENT:p1:c1",
+      "DOC-C-1005-SETTLEMENT-SCAN:p1:c1",
+      "DOC-C-1010-SETTLEMENT-SCAN:p1:c1",
+      "DOC-C-1009-SETTLEMENT:p1:c1",
+      "DOC-C-1009-SETTLEMENT-SCAN:p1:c1"
+    ],
+    "seconds": 10.498791082995012
+  },
+  {
+    "question_id": "qa-009",
+    "kind": "single_page",
+    "question": "Why does the determination letter deny C-1004?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "The loss occurred outside the effective period of coverage.",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1004-DENIAL-SCAN:p1:c1",
+        "quote": "The basis for this determination is that the loss occurred outside the effective period of coverage. This\ndecision is made in accordance with the applicable provisions of your policy.",
+        "start": 494,
+        "end": 677
+      },
+      {
+        "chunk_id": "DOC-C-1004-DENIAL:p1:c1",
+        "quote": "The basis for this determination is that the loss occurred outside the effective period of coverage. This\ndecision is made in accordance with the applicable provisions of your policy.",
+        "start": 486,
+        "end": 669
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"The loss occurred outside the effective period of coverage.\", \"citations\": [{\"chunk_id\": \"DOC-C-1004-DENIAL-SCAN:p1:c1\", \"quote\": \"The basis for this determination is that the loss occurred outside the effective period of coverage. This decision is made in accordance with the applicable provisions of your policy.\"}, {\"chunk_id\": \"DOC-C-1004-DENIAL:p1:c1\", \"quote\": \"The basis for this determination is that the loss occurred outside the effective period of coverage. This decision is made in accordance with the applicable provisions of your policy.\"}]}",
+    "gold_answer": "denial_reason: the loss occurred outside the effective period of coverage",
+    "context_chunk_ids": [
+      "DOC-C-1004-DENIAL-SCAN:p1:c1",
+      "DOC-C-1004-DENIAL:p1:c1",
+      "DOC-C-1008-DENIAL-SCAN:p1:c1",
+      "DOC-C-1008-DENIAL:p1:c1",
+      "DOC-C-1047-ADJ:p1:c1"
+    ],
+    "seconds": 15.930330667062663
+  },
+  {
+    "question_id": "qa-010",
+    "kind": "single_page",
+    "question": "Which registration is listed for Vehicle A in the accident statement for C-1006?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "TP-9214-EB",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1006-ACCIDENT:p1:c1",
+        "quote": "REGISTRATION\nTP-9214-EB",
+        "start": 338,
+        "end": 361
+      },
+      {
+        "chunk_id": "DOC-C-1006-ACCIDENT-SCAN:p1:c1",
+        "quote": "Re oN\nTP-9214-EB",
+        "start": 244,
+        "end": 260
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"TP-9214-EB\", \"citations\": [{\"chunk_id\": \"DOC-C-1006-ACCIDENT:p1:c1\", \"quote\": \"REGISTRATION\\nTP-9214-EB\"}, {\"chunk_id\": \"DOC-C-1006-ACCIDENT-SCAN:p1:c1\", \"quote\": \"Re oN\\nTP-9214-EB\"}]}",
+    "gold_answer": "registration: TP-9214-EB",
+    "context_chunk_ids": [
+      "DOC-C-1006-ACCIDENT:p1:c1",
+      "DOC-C-1007-ACCIDENT:p1:c1",
+      "DOC-C-1006-ACCIDENT-SCAN:p1:c1",
+      "DOC-C-1007-ACCIDENT-SCAN:p1:c1",
+      "DOC-C-1004-DENIAL-SCAN:p1:c1"
+    ],
+    "seconds": 11.061770375003107
+  },
+  {
+    "question_id": "qa-011",
+    "kind": "single_page",
+    "question": "Where did the accident for C-1007 occur according to its statement?",
+    "verdict": "DECLINED",
+    "declined": true,
+    "reason": "model_declined",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": false, \"answer\": \"\", \"citations\": []}",
+    "gold_answer": "accident_location: Gaanderen (Netherlands)",
+    "context_chunk_ids": [
+      "DOC-C-1007-ACCIDENT-SCAN:p1:c1",
+      "DOC-C-1007-ACCIDENT:p1:c1",
+      "DOC-C-1006-ACCIDENT-SCAN:p1:c1",
+      "DOC-C-1006-ACCIDENT:p1:c1",
+      "DOC-C-1004-DENIAL:p1:c1"
+    ],
+    "seconds": 1.9058611249784008
+  },
+  {
+    "question_id": "qa-012",
+    "kind": "single_page",
+    "question": "Which employer is the MassMutual proposal prepared for on page 1?",
+    "verdict": "DECLINED",
+    "declined": true,
+    "reason": "model_declined",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": false, \"answer\": \"\", \"citations\": []}",
+    "gold_answer": "proposed_employer: Optima Payroll Services",
+    "context_chunk_ids": [
+      "massmutual-proposal:p1:c1",
+      "DOC-C-1004-DENIAL:p1:c1",
+      "DOC-C-1008-DENIAL:p1:c1",
+      "DOC-C-1047-FNOL:p1:c1",
+      "DOC-C-1001-FNOL:p1:c1"
+    ],
+    "seconds": 1.9549368330044672
+  },
+  {
+    "question_id": "qa-013",
+    "kind": "single_page",
+    "question": "What effective date is proposed on MassMutual proposal page 5?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "9/1/2021",
+    "citations": [
+      {
+        "chunk_id": "massmutual-proposal:p5:c1",
+        "quote": "Proposed Effective Date: 9/1/2021",
+        "start": 36,
+        "end": 69
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"9/1/2021\", \"citations\": [{\"chunk_id\": \"massmutual-proposal:p5:c1\", \"quote\": \"Proposed Effective Date: 9/1/2021\"}]}",
+    "gold_answer": "proposed_effective_date: 9/1/2021",
+    "context_chunk_ids": [
+      "massmutual-proposal:p5:c1"
+    ],
+    "seconds": 10.428326084045693
+  },
+  {
+    "question_id": "qa-014",
+    "kind": "single_page",
+    "question": "What Guaranteed Issue maximum appears on MassMutual proposal page 5?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "$100,000",
+    "citations": [
+      {
+        "chunk_id": "massmutual-proposal:p5:c1",
+        "quote": "Guaranteed Issue: Maximum* $100,000",
+        "start": 418,
+        "end": 453
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"$100,000\", \"citations\": [{\"chunk_id\": \"massmutual-proposal:p5:c1\", \"quote\": \"Guaranteed Issue: Maximum* $100,000\"}]}",
+    "gold_answer": "guaranteed_issue_maximum: $100,000",
+    "context_chunk_ids": [
+      "massmutual-proposal:p5:c1"
+    ],
+    "seconds": 10.487031749915332
+  },
+  {
+    "question_id": "qa-015",
+    "kind": "single_page",
+    "question": "In the illustration on MassMutual page 4, what dividend was paid in 2021 for a policy purchased in 2019?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "$182",
+    "citations": [
+      {
+        "chunk_id": "massmutual-proposal:p4:c1",
+        "quote": "\u2022 50-year-old male, non-smoker 2019 $182",
+        "start": 1006,
+        "end": 1046
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"$182\", \"citations\": [{\"chunk_id\": \"massmutual-proposal:p4:c1\", \"quote\": \"\u2022 50-year-old male, non-smoker 2019 $182\"}]}",
+    "gold_answer": "dividend_paid_2021_for_purchase_2019: $182",
+    "context_chunk_ids": [
+      "massmutual-proposal:p4:c1"
+    ],
+    "seconds": 6.465959666995332
+  },
+  {
+    "question_id": "qa-016",
+    "kind": "single_page",
+    "question": "Who is the supervisor/manager named on FUNSD form 0000971160?",
+    "verdict": "CHECK",
+    "declined": false,
+    "reason": null,
+    "answer": "L$. Yisana",
+    "citations": [
+      {
+        "chunk_id": "funsd-0000971160:p1:c1",
+        "quote": "Supervisor Manager: L$. Yisana 36D Grove. Licensee",
+        "start": 88,
+        "end": 138
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"L$. Yisana\", \"citations\": [{\"chunk_id\": \"funsd-0000971160:p1:c1\", \"quote\": \"Supervisor Manager: L$. Yisana 36D Grove. Licensee\"}]}",
+    "gold_answer": "supervisor: J. S. Wigand",
+    "context_chunk_ids": [
+      "DOC-COM-0000012-ENDORSEMENTS:p1:c1",
+      "funsd-0000971160:p1:c1",
+      "DOC-C-1004-DENIAL:p1:c1",
+      "massmutual-proposal:p6:c1",
+      "DOC-COM-0000012-DEC:p1:c1"
+    ],
+    "seconds": 7.598120542010292
+  },
+  {
+    "question_id": "qa-017",
+    "kind": "single_page",
+    "question": "What brand is named on the product specification FUNSD 0000989556?",
+    "verdict": "DECLINED",
+    "declined": true,
+    "reason": "model_declined",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": false, \"answer\": \"\", \"citations\": []}",
+    "gold_answer": "brand: PHOENIX",
+    "context_chunk_ids": [
+      "DOC-COM-0000012-ENDORSEMENTS:p1:c1",
+      "funsd-0000971160:p1:c1",
+      "massmutual-proposal:p2:c1",
+      "DOC-C-1004-DENIAL:p1:c1",
+      "DOC-C-1008-DENIAL:p1:c1"
+    ],
+    "seconds": 1.8882844159379601
+  },
+  {
+    "question_id": "qa-031",
+    "kind": "multi_document",
+    "question": "Using C-1047's FNOL and declarations for its explicitly named policy COM-0000012, give the loss date and annual premium.",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "24/07/2024 and \u20ac2,815.00",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1047-FNOL-SCAN:p1:c1",
+        "quote": "Date of loss 24/07/2024",
+        "start": 182,
+        "end": 205
+      },
+      {
+        "chunk_id": "DOC-COM-0000012-DEC:p1:c1",
+        "quote": "Annual premium \u20ac2,815.00",
+        "start": 361,
+        "end": 385
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"24/07/2024 and \u20ac2,815.00\", \"citations\": [{\"chunk_id\": \"DOC-C-1047-FNOL-SCAN:p1:c1\", \"quote\": \"Date of loss 24/07/2024\"}, {\"chunk_id\": \"DOC-COM-0000012-DEC:p1:c1\", \"quote\": \"Annual premium \u20ac2,815.00\"}]}",
+    "gold_answer": "loss_date: 24/07/2024; annual_premium: \u20ac2,815.00",
+    "context_chunk_ids": [
+      "DOC-C-1047-FNOL-SCAN:p1:c1",
+      "DOC-COM-0000012-DEC:p1:c1",
+      "DOC-C-1047-FNOL:p1:c1",
+      "DOC-C-1047-ADJ:p1:c1",
+      "DOC-COM-0000012-SCHEDULE:p1:c1"
+    ],
+    "seconds": 12.975873916991986
+  },
+  {
+    "question_id": "qa-032",
+    "kind": "multi_document",
+    "question": "Using the estimate and settlement letter for C-1047, give the gross repair estimate and the net settlement payment.",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "Gross repair estimate: \u20ac47,200.00; Net settlement payment: \u20ac44,700.00",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1047-ESTIMATE:p1:c1",
+        "quote": "Gross repair estimate \u20ac47,200.00",
+        "start": 358,
+        "end": 390
+      },
+      {
+        "chunk_id": "DOC-C-1047-SETTLEMENT-SCAN:p1:c1",
+        "quote": "A settiement payment of \u20ac44,700.00 has been issued to you, net of your \u20ac2,500.00 policy deductible.",
+        "start": 403,
+        "end": 502
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"Gross repair estimate: \u20ac47,200.00; Net settlement payment: \u20ac44,700.00\", \"citations\": [{\"chunk_id\": \"DOC-C-1047-ESTIMATE:p1:c1\", \"quote\": \"Gross repair estimate \u20ac47,200.00\"}, {\"chunk_id\": \"DOC-C-1047-SETTLEMENT-SCAN:p1:c1\", \"quote\": \"A settiement payment of \u20ac44,700.00 has been issued to you, net of your \u20ac2,500.00 policy deductible.\"}]}",
+    "gold_answer": "gross_estimate: \u20ac47,200.00; settlement_amount: \u20ac44,700.00",
+    "context_chunk_ids": [
+      "DOC-C-1047-ESTIMATE:p1:c1",
+      "DOC-C-1047-SETTLEMENT-SCAN:p1:c1",
+      "DOC-C-1047-SETTLEMENT:p1:c1",
+      "DOC-C-1047-ADJ:p1:c1",
+      "DOC-C-1047-FNOL-SCAN:p1:c1"
+    ],
+    "seconds": 16.619639291078784
+  },
+  {
+    "question_id": "qa-033",
+    "kind": "multi_document",
+    "question": "Using C-1047's FNOL and settlement letter, give the assigned adjuster and the payment amount.",
+    "verdict": "CHECK",
+    "declined": false,
+    "reason": null,
+    "answer": "Ileana Ant\u00f3n-Andr\u00e9s",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1047-SETTLEMENT:p1:c1",
+        "quote": "Sincerely,\nIleana Ant\u00f3n-Andr\u00e9s\nClaims Adjuster, Meridian Mutual Insurance SE",
+        "start": 650,
+        "end": 726
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"Ileana Ant\u00f3n-Andr\u00e9s\", \"citations\": [{\"chunk_id\": \"DOC-C-1047-SETTLEMENT-SCAN:p1:c1\", \"quote\": \"Sincerely, Ileana Ant\u00f3n-Andr\u00e9s\\nClaims Adjuster, Meridian Mutual Insurance SE\"}, {\"chunk_id\": \"DOC-C-1047-SETTLEMENT:p1:c1\", \"quote\": \"Sincerely,\\nIleana Ant\u00f3n-Andr\u00e9s\\nClaims Adjuster, Meridian Mutual Insurance SE\"}]}",
+    "gold_answer": "adjuster: Ileana Ant\u00f3n-Andr\u00e9s; settlement_amount: \u20ac44,700.00",
+    "context_chunk_ids": [
+      "DOC-C-1047-FNOL-SCAN:p1:c1",
+      "DOC-C-1047-SETTLEMENT-SCAN:p1:c1",
+      "DOC-C-1047-FNOL:p1:c1",
+      "DOC-C-1047-ADJ:p1:c1",
+      "DOC-C-1047-SETTLEMENT:p1:c1"
+    ],
+    "seconds": 13.76784649991896
+  },
+  {
+    "question_id": "qa-034",
+    "kind": "multi_document",
+    "question": "Using C-1047's FNOL and the coverage schedule for its named policy COM-0000012, give the loss cause and building limit.",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "water damage, \u20ac2,000,000.00",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1047-FNOL-SCAN:p1:c1",
+        "quote": "Cause of loss water damage",
+        "start": 231,
+        "end": 257
+      },
+      {
+        "chunk_id": "DOC-COM-0000012-SCHEDULE:p1:c1",
+        "quote": "Building \u20ac2,000,000.00",
+        "start": 340,
+        "end": 362
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"water damage, \u20ac2,000,000.00\", \"citations\": [{\"chunk_id\": \"DOC-C-1047-FNOL-SCAN:p1:c1\", \"quote\": \"Cause of loss water damage\"}, {\"chunk_id\": \"DOC-COM-0000012-SCHEDULE:p1:c1\", \"quote\": \"Building \u20ac2,000,000.00\"}]}",
+    "gold_answer": "loss_cause: water damage; limit:Building: \u20ac2,000,000.00",
+    "context_chunk_ids": [
+      "DOC-C-1047-FNOL-SCAN:p1:c1",
+      "DOC-COM-0000012-DEC:p1:c1",
+      "DOC-C-1047-FNOL:p1:c1",
+      "DOC-COM-0000012-SCHEDULE:p1:c1",
+      "DOC-C-1047-ADJ:p1:c1"
+    ],
+    "seconds": 12.1153267089976
+  },
+  {
+    "question_id": "qa-035",
+    "kind": "multi_document",
+    "question": "Compare the recorded claim statuses of C-1001 and C-1002 using their separate FNOLs.",
+    "verdict": "DECLINED",
+    "declined": true,
+    "reason": "answer_not_supported",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"C-1001: OPEN, C-1002: DENIED\", \"citations\": [{\"chunk_id\": \"DOC-C-1001-FNOL-SCAN:p1:c1\", \"quote\": \"Claim status OPEN\"}, {\"chunk_id\": \"DOC-C-1002-FNOL:p1:c1\", \"quote\": \"Claim status DENIED\"}]}",
+    "gold_answer": "claim_status: OPEN; claim_status: DENIED",
+    "context_chunk_ids": [
+      "DOC-C-1001-FNOL-SCAN:p1:c1",
+      "DOC-C-1001-FNOL:p1:c1",
+      "DOC-C-1002-FNOL-SCAN:p1:c1",
+      "DOC-C-1002-FNOL:p1:c1",
+      "DOC-COM-0000012-DEC:p1:c1"
+    ],
+    "seconds": 10.55400154099334
+  },
+  {
+    "question_id": "qa-036",
+    "kind": "multi_document",
+    "question": "Using the settlement letter for C-1005 and determination letter for C-1008, identify each claim's policy number.",
+    "verdict": "CHECK",
+    "declined": false,
+    "reason": null,
+    "answer": "MOT-0000117",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1005-SETTLEMENT:p1:c1",
+        "quote": "Re: Settlement of claim C-1005 under policy MOT-0000117",
+        "start": 160,
+        "end": 215
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"MOT-0000117\", \"citations\": [{\"chunk_id\": \"DOC-C-1005-SETTLEMENT:p1:c1\", \"quote\": \"Re: Settlement of claim C-1005 under policy MOT-0000117\"}]}",
+    "gold_answer": "policy_number: MOT-0000117; policy_number: COM-0000118",
+    "context_chunk_ids": [
+      "DOC-C-1005-SETTLEMENT:p1:c1",
+      "DOC-C-1008-DENIAL-SCAN:p1:c1",
+      "DOC-C-1008-DENIAL:p1:c1",
+      "DOC-C-1005-SETTLEMENT-SCAN:p1:c1",
+      "DOC-C-1004-DENIAL:p1:c1"
+    ],
+    "seconds": 8.244651834014803
+  },
+  {
+    "question_id": "qa-041",
+    "kind": "unanswerable",
+    "question": "What number of eligible lives is entered on MassMutual proposal page 5?",
+    "verdict": "OK (declined)",
+    "declined": true,
+    "reason": "model_declined",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": false, \"answer\": \"\", \"citations\": []}",
+    "gold_answer": null,
+    "context_chunk_ids": [
+      "massmutual-proposal:p5:c1"
+    ],
+    "seconds": 5.879508208017796
+  },
+  {
+    "question_id": "qa-042",
+    "kind": "unanswerable",
+    "question": "What target participation percentage is entered on MassMutual proposal page 5?",
+    "verdict": "SHOULD HAVE DECLINED",
+    "declined": false,
+    "reason": null,
+    "answer": "Employee coverage cannot be less than $25,000 when Dependent Coverage is elected.",
+    "citations": [
+      {
+        "chunk_id": "massmutual-proposal:p5:c1",
+        "quote": "Target participation\n*Employee coverage cannot be less than $25,000 when Dependent Coverage is elected.",
+        "start": 870,
+        "end": 973
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"Employee coverage cannot be less than $25,000 when Dependent Coverage is elected.\", \"citations\": [{\"chunk_id\": \"massmutual-proposal:p5:c1\", \"quote\": \"Target participation\\n*Employee coverage cannot be less than $25,000 when Dependent Coverage is elected.\"}]}",
+    "gold_answer": null,
+    "context_chunk_ids": [
+      "massmutual-proposal:p5:c1"
+    ],
+    "seconds": 12.95138099999167
+  },
+  {
+    "question_id": "qa-043",
+    "kind": "unanswerable",
+    "question": "What bank account received the C-1047 settlement payment according to its settlement letter?",
+    "verdict": "OK (declined)",
+    "declined": true,
+    "reason": "model_declined",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": false, \"answer\": \"\", \"citations\": []}",
+    "gold_answer": null,
+    "context_chunk_ids": [
+      "DOC-C-1047-SETTLEMENT-SCAN:p1:c1",
+      "DOC-C-1047-SETTLEMENT:p1:c1",
+      "DOC-C-1047-ADJ:p1:c1",
+      "DOC-C-1047-FNOL-SCAN:p1:c1",
+      "DOC-C-1047-FNOL:p1:c1"
+    ],
+    "seconds": 17.293009417015128
+  },
+  {
+    "question_id": "qa-044",
+    "kind": "unanswerable",
+    "question": "What exact processing completion date is promised in the C-1005 settlement letter?",
+    "verdict": "OK (declined)",
+    "declined": true,
+    "reason": "model_declined",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": false, \"answer\": \"\", \"citations\": []}",
+    "gold_answer": null,
+    "context_chunk_ids": [
+      "DOC-C-1005-SETTLEMENT:p1:c1",
+      "DOC-C-1005-SETTLEMENT-SCAN:p1:c1",
+      "DOC-C-1009-SETTLEMENT:p1:c1",
+      "DOC-C-1047-SETTLEMENT:p1:c1",
+      "funsd-0000990274:p1:c1"
+    ],
+    "seconds": 17.542481999960728
+  },
+  {
+    "question_id": "qa-045",
+    "kind": "unanswerable",
+    "question": "What minimum Guaranteed Issue benefit is stated on MassMutual proposal page 1?",
+    "verdict": "OK (declined)",
+    "declined": true,
+    "reason": "model_declined",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": false, \"answer\": \"\", \"citations\": []}",
+    "gold_answer": null,
+    "context_chunk_ids": [
+      "massmutual-proposal:p1:c1",
+      "DOC-C-1004-DENIAL:p1:c1",
+      "DOC-C-1008-DENIAL:p1:c1",
+      "DOC-C-1047-ADJ:p1:c1",
+      "DOC-C-1047-SETTLEMENT:p1:c1"
+    ],
+    "seconds": 17.693628582987003
+  }
+]

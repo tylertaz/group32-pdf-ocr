@@ -1,0 +1,3951 @@
+{
+  "split": "development",
+  "created_utc": "2026-12-01T23:17:42.781477+00:00",
+  "chunks_sha256": "9c3a892ca4b2256fde4b13df088fc6b5ece42256f88d2ba1906837e122f9d55a",
+  "config": {
+    "bm25": {
+      "k1": 1.5,
+      "b": 0.75
+    },
+    "dense_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "window_words": 150,
+    "stride_words": 120,
+    "rrf_k": 60,
+    "pool": 50,
+    "weights": {
+      "bm25": 3.0,
+      "vector": 1.0
+    },
+    "k": 5,
+    "graph_weight": 2.0
+  },
+  "systems": {
+    "bm25": {
+      "summary": {
+        "groups": {
+          "all_answerable": {
+            "n": 23,
+            "strict": {
+              "recall@1": 0.4782608695652174,
+              "recall@5": 0.9565217391304348,
+              "recall@10": 0.9565217391304348,
+              "mrr": 0.717391304347826,
+              "ndcg@10": 0.7805587264211048
+            },
+            "twin": {
+              "recall@1": 0.717391304347826,
+              "recall@5": 0.9565217391304348,
+              "recall@10": 0.9565217391304348,
+              "mrr": 0.8840579710144927,
+              "ndcg@10": 0.8965779244206508
+            }
+          },
+          "single_page": {
+            "n": 17,
+            "strict": {
+              "recall@1": 0.5882352941176471,
+              "recall@5": 0.9411764705882353,
+              "recall@10": 0.9411764705882353,
+              "mrr": 0.7549019607843137,
+              "ndcg@10": 0.8032146334033698
+            },
+            "twin": {
+              "recall@1": 0.8235294117647058,
+              "recall@5": 0.9411764705882353,
+              "recall@10": 0.9411764705882353,
+              "mrr": 0.8725490196078431,
+              "ndcg@10": 0.8900546913865564
+            }
+          },
+          "multi_document": {
+            "n": 6,
+            "strict": {
+              "recall@1": 0.16666666666666666,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 0.611111111111111,
+              "ndcg@10": 0.7163669899713541
+            },
+            "twin": {
+              "recall@1": 0.4166666666666667,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 0.9166666666666666,
+              "ndcg@10": 0.9150604180172514
+            }
+          }
+        },
+        "latency": {
+          "mean_ms": 0.2211072132922709,
+          "p50_ms": 0.1954584731720388,
+          "p95_ms": 0.32280623563565314,
+          "max_ms": 0.3945829812437296
+        }
+      },
+      "rows": [
+        {
+          "question_id": "qa-001",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-COM-0000012-DEC:p1:c1"
+          ],
+          "ranked": [
+            "DOC-COM-0000012-DEC:p1:c1",
+            "DOC-COM-0000012-SCHEDULE:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-COM-0000012-ENDORSEMENTS:p1:c1",
+            "massmutual-proposal:p4:c1"
+          ],
+          "latency_ms": 0.3945829812437296,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-002",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-COM-0000012-SCHEDULE:p1:c1"
+          ],
+          "ranked": [
+            "DOC-COM-0000012-DEC:p1:c1",
+            "DOC-COM-0000012-SCHEDULE:p1:c1",
+            "DOC-COM-0000012-ENDORSEMENTS:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1"
+          ],
+          "latency_ms": 0.24937500711530447,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          }
+        },
+        {
+          "question_id": "qa-003",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1047-ESTIMATE:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-ESTIMATE:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1",
+            "DOC-C-1047-SETTLEMENT:p1:c1",
+            "DOC-C-1047-FNOL-SCAN:p1:c1"
+          ],
+          "latency_ms": 0.1905420795083046,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-004",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1047-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1",
+            "DOC-C-1047-SETTLEMENT:p1:c1",
+            "DOC-C-1047-SETTLEMENT-SCAN:p1:c1"
+          ],
+          "latency_ms": 0.19741710275411606,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-005",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1000-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1000-FNOL:p1:c1",
+            "DOC-C-1000-FNOL-SCAN:p1:c1",
+            "massmutual-proposal:p2:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1001-FNOL:p1:c1"
+          ],
+          "latency_ms": 0.1954999752342701,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-006",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1001-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1001-FNOL:p1:c1",
+            "DOC-C-1001-FNOL-SCAN:p1:c1",
+            "massmutual-proposal:p2:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1002-FNOL:p1:c1"
+          ],
+          "latency_ms": 0.18520897720009089,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-007",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1002-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1002-FNOL-SCAN:p1:c1",
+            "DOC-C-1002-FNOL:p1:c1",
+            "massmutual-proposal:p2:c1",
+            "DOC-C-1001-FNOL-SCAN:p1:c1",
+            "DOC-C-1006-ACCIDENT-SCAN:p1:c1"
+          ],
+          "latency_ms": 0.1954169711098075,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-008",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1005-SETTLEMENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1005-SETTLEMENT:p1:c1",
+            "DOC-C-1005-SETTLEMENT-SCAN:p1:c1",
+            "massmutual-proposal:p2:c1",
+            "DOC-C-1010-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1009-SETTLEMENT-SCAN:p1:c1"
+          ],
+          "latency_ms": 0.19512500148266554,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-009",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1004-DENIAL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1004-DENIAL-SCAN:p1:c1",
+            "DOC-C-1004-DENIAL:p1:c1",
+            "DOC-C-1008-DENIAL-SCAN:p1:c1",
+            "DOC-C-1008-DENIAL:p1:c1",
+            "massmutual-proposal:p4:c1"
+          ],
+          "latency_ms": 0.14999997802078724,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-010",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1006-ACCIDENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1006-ACCIDENT:p1:c1",
+            "DOC-C-1007-ACCIDENT:p1:c1",
+            "DOC-C-1006-ACCIDENT-SCAN:p1:c1",
+            "DOC-C-1007-ACCIDENT-SCAN:p1:c1",
+            "massmutual-proposal:p4:c1"
+          ],
+          "latency_ms": 0.23187499027699232,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-011",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1007-ACCIDENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1007-ACCIDENT-SCAN:p1:c1",
+            "DOC-C-1007-ACCIDENT:p1:c1",
+            "massmutual-proposal:p2:c1",
+            "DOC-C-1006-ACCIDENT:p1:c1",
+            "DOC-C-1006-ACCIDENT-SCAN:p1:c1"
+          ],
+          "latency_ms": 0.1929170684888959,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-012",
+          "kind": "single_page",
+          "gold": [
+            "REF-massmutual-proposal:p1:c1"
+          ],
+          "ranked": [
+            "massmutual-proposal:p6:c1",
+            "massmutual-proposal:p5:c1",
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p4:c1",
+            "massmutual-proposal:p2:c1"
+          ],
+          "latency_ms": 0.19512500148266554,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.3333333333333333,
+            "ndcg@10": 0.5
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.3333333333333333,
+            "ndcg@10": 0.5
+          }
+        },
+        {
+          "question_id": "qa-013",
+          "kind": "single_page",
+          "gold": [
+            "REF-massmutual-proposal:p5:c1"
+          ],
+          "ranked": [
+            "massmutual-proposal:p5:c1",
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p2:c1",
+            "massmutual-proposal:p4:c1",
+            "DOC-C-1004-DENIAL:p1:c1"
+          ],
+          "latency_ms": 0.17295905854552984,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-014",
+          "kind": "single_page",
+          "gold": [
+            "REF-massmutual-proposal:p5:c1"
+          ],
+          "ranked": [
+            "massmutual-proposal:p5:c1",
+            "massmutual-proposal:p6:c1",
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p2:c1",
+            "massmutual-proposal:p3:c1"
+          ],
+          "latency_ms": 0.17274997662752867,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-015",
+          "kind": "single_page",
+          "gold": [
+            "REF-massmutual-proposal:p4:c1"
+          ],
+          "ranked": [
+            "massmutual-proposal:p4:c1",
+            "massmutual-proposal:p3:c1",
+            "massmutual-proposal:p2:c1",
+            "DOC-C-1004-DENIAL:p1:c1",
+            "DOC-C-1004-DENIAL-SCAN:p1:c1"
+          ],
+          "latency_ms": 0.2819159999489784,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-016",
+          "kind": "single_page",
+          "gold": [
+            "REF-funsd-0000971160:p1:c1"
+          ],
+          "ranked": [
+            "funsd-0000971160:p1:c1",
+            "DOC-COM-0000012-ENDORSEMENTS:p1:c1",
+            "massmutual-proposal:p5:c1",
+            "massmutual-proposal:p6:c1",
+            "DOC-C-1004-DENIAL:p1:c1"
+          ],
+          "latency_ms": 0.19237503875046968,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-017",
+          "kind": "single_page",
+          "gold": [
+            "REF-funsd-0000989556:p1:c1"
+          ],
+          "ranked": [
+            "funsd-0000971160:p1:c1",
+            "massmutual-proposal:p2:c1",
+            "DOC-COM-0000012-ENDORSEMENTS:p1:c1",
+            "massmutual-proposal:p5:c1",
+            "DOC-C-1004-DENIAL:p1:c1"
+          ],
+          "latency_ms": 0.16658299136906862,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "question_id": "qa-031",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1047-FNOL:p1:c1",
+            "REF-DOC-COM-0000012-DEC:p1:c1"
+          ],
+          "ranked": [
+            "DOC-COM-0000012-DEC:p1:c1",
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "massmutual-proposal:p4:c1",
+            "DOC-COM-0000012-SCHEDULE:p1:c1"
+          ],
+          "latency_ms": 0.3201250219717622,
+          "strict": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 0.9197207891481876
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-032",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1047-ESTIMATE:p1:c1",
+            "REF-DOC-C-1047-SETTLEMENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-ESTIMATE:p1:c1",
+            "DOC-C-1047-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1047-SETTLEMENT:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1",
+            "DOC-C-1005-SETTLEMENT:p1:c1"
+          ],
+          "latency_ms": 0.2782499650493264,
+          "strict": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 0.9197207891481876
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-033",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1047-FNOL:p1:c1",
+            "REF-DOC-C-1047-SETTLEMENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "massmutual-proposal:p4:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1047-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1047-SETTLEMENT:p1:c1"
+          ],
+          "latency_ms": 0.23608398623764515,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.3333333333333333,
+            "ndcg@10": 0.5437713091520254
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 0.8772153153380493
+          }
+        },
+        {
+          "question_id": "qa-034",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1047-FNOL:p1:c1",
+            "REF-DOC-COM-0000012-SCHEDULE:p1:c1"
+          ],
+          "ranked": [
+            "DOC-COM-0000012-DEC:p1:c1",
+            "DOC-COM-0000012-SCHEDULE:p1:c1",
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1"
+          ],
+          "latency_ms": 0.32424996607005596,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6509209298071326
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6934264036172708
+          }
+        },
+        {
+          "question_id": "qa-035",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1001-FNOL:p1:c1",
+            "REF-DOC-C-1002-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1001-FNOL-SCAN:p1:c1",
+            "DOC-C-1002-FNOL-SCAN:p1:c1",
+            "DOC-C-1001-FNOL:p1:c1",
+            "DOC-C-1002-FNOL:p1:c1",
+            "massmutual-proposal:p4:c1"
+          ],
+          "latency_ms": 0.2358339261263609,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.3333333333333333,
+            "ndcg@10": 0.5706417189553201
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-036",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1005-SETTLEMENT:p1:c1",
+            "REF-DOC-C-1008-DENIAL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1008-DENIAL-SCAN:p1:c1",
+            "DOC-C-1008-DENIAL:p1:c1",
+            "DOC-C-1005-SETTLEMENT:p1:c1",
+            "DOC-C-1005-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1004-DENIAL:p1:c1"
+          ],
+          "latency_ms": 0.2747079124674201,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6934264036172708
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 0.9197207891481876
+          }
+        },
+        {
+          "question_id": "qa-041",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [
+            "massmutual-proposal:p5:c1",
+            "massmutual-proposal:p4:c1",
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p2:c1",
+            "massmutual-proposal:p6:c1"
+          ],
+          "latency_ms": 0.19037502352148294
+        },
+        {
+          "question_id": "qa-042",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [
+            "massmutual-proposal:p5:c1",
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p2:c1",
+            "massmutual-proposal:p4:c1",
+            "massmutual-proposal:p3:c1"
+          ],
+          "latency_ms": 0.177083071321249
+        },
+        {
+          "question_id": "qa-043",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [
+            "DOC-C-1047-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1047-SETTLEMENT:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1",
+            "DOC-C-1010-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1009-SETTLEMENT-SCAN:p1:c1"
+          ],
+          "latency_ms": 0.20762498024851084
+        },
+        {
+          "question_id": "qa-044",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [
+            "DOC-C-1005-SETTLEMENT:p1:c1",
+            "DOC-C-1005-SETTLEMENT-SCAN:p1:c1",
+            "massmutual-proposal:p2:c1",
+            "DOC-C-1009-SETTLEMENT:p1:c1",
+            "DOC-C-1047-SETTLEMENT:p1:c1"
+          ],
+          "latency_ms": 0.20174996461719275
+        },
+        {
+          "question_id": "qa-045",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [
+            "massmutual-proposal:p5:c1",
+            "massmutual-proposal:p3:c1",
+            "massmutual-proposal:p6:c1",
+            "massmutual-proposal:p4:c1",
+            "massmutual-proposal:p1:c1"
+          ],
+          "latency_ms": 0.18524995539337397
+        }
+      ]
+    },
+    "vector": {
+      "summary": {
+        "groups": {
+          "all_answerable": {
+            "n": 23,
+            "strict": {
+              "recall@1": 0.1956521739130435,
+              "recall@5": 0.45652173913043476,
+              "recall@10": 0.45652173913043476,
+              "mrr": 0.3094202898550725,
+              "ndcg@10": 0.33839865045249146
+            },
+            "twin": {
+              "recall@1": 0.3695652173913043,
+              "recall@5": 0.717391304347826,
+              "recall@10": 0.717391304347826,
+              "mrr": 0.5391304347826087,
+              "ndcg@10": 0.5610825146805962
+            }
+          },
+          "single_page": {
+            "n": 17,
+            "strict": {
+              "recall@1": 0.23529411764705882,
+              "recall@5": 0.47058823529411764,
+              "recall@10": 0.47058823529411764,
+              "mrr": 0.3107843137254902,
+              "ndcg@10": 0.3499093599340819
+            },
+            "twin": {
+              "recall@1": 0.4117647058823529,
+              "recall@5": 0.7058823529411765,
+              "recall@10": 0.7058823529411765,
+              "mrr": 0.5098039215686274,
+              "ndcg@10": 0.5583695805716614
+            }
+          },
+          "multi_document": {
+            "n": 6,
+            "strict": {
+              "recall@1": 0.08333333333333333,
+              "recall@5": 0.4166666666666667,
+              "recall@10": 0.4166666666666667,
+              "mrr": 0.3055555555555555,
+              "ndcg@10": 0.3057849735879852
+            },
+            "twin": {
+              "recall@1": 0.25,
+              "recall@5": 0.75,
+              "recall@10": 0.75,
+              "mrr": 0.6222222222222222,
+              "ndcg@10": 0.5687691613225783
+            }
+          }
+        },
+        "latency": {
+          "mean_ms": 7.516851187184719,
+          "p50_ms": 6.677333498373628,
+          "p95_ms": 12.700941367074842,
+          "max_ms": 14.592375024221838
+        }
+      },
+      "rows": [
+        {
+          "question_id": "qa-001",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-COM-0000012-DEC:p1:c1"
+          ],
+          "ranked": [
+            "DOC-COM-0000012-DEC:p1:c1",
+            "DOC-COM-0000012-SCHEDULE:p1:c1",
+            "massmutual-proposal:p3:c1",
+            "massmutual-proposal:p1:c1",
+            "DOC-C-1008-DENIAL:p1:c1"
+          ],
+          "latency_ms": 14.592375024221838,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-002",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-COM-0000012-SCHEDULE:p1:c1"
+          ],
+          "ranked": [
+            "DOC-COM-0000012-SCHEDULE:p1:c1",
+            "DOC-C-1008-DENIAL-SCAN:p1:c1",
+            "DOC-C-1008-DENIAL:p1:c1",
+            "DOC-C-1004-DENIAL-SCAN:p1:c1",
+            "DOC-COM-0000012-DEC:p1:c1"
+          ],
+          "latency_ms": 9.662750060670078,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-003",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1047-ESTIMATE:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1004-DENIAL-SCAN:p1:c1",
+            "DOC-C-1047-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1005-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1047-SETTLEMENT:p1:c1",
+            "DOC-C-1004-DENIAL:p1:c1"
+          ],
+          "latency_ms": 14.076791005209088,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "question_id": "qa-004",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1047-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1001-FNOL-SCAN:p1:c1",
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-C-1008-DENIAL:p1:c1",
+            "DOC-C-1004-DENIAL:p1:c1",
+            "DOC-C-1001-FNOL:p1:c1"
+          ],
+          "latency_ms": 7.828791975043714,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          }
+        },
+        {
+          "question_id": "qa-005",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1000-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1000-FNOL-SCAN:p1:c1",
+            "DOC-C-1004-DENIAL-SCAN:p1:c1",
+            "DOC-C-1001-FNOL-SCAN:p1:c1",
+            "DOC-C-1004-DENIAL:p1:c1",
+            "DOC-C-1047-FNOL-SCAN:p1:c1"
+          ],
+          "latency_ms": 6.4783330308273435,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-006",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1001-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-C-1004-DENIAL-SCAN:p1:c1",
+            "DOC-C-1002-FNOL-SCAN:p1:c1",
+            "DOC-C-1004-DENIAL:p1:c1",
+            "DOC-C-1002-FNOL:p1:c1"
+          ],
+          "latency_ms": 7.334082969464362,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "question_id": "qa-007",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1002-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1004-DENIAL-SCAN:p1:c1",
+            "DOC-C-1008-DENIAL-SCAN:p1:c1",
+            "DOC-C-1004-DENIAL:p1:c1",
+            "DOC-C-1002-FNOL-SCAN:p1:c1",
+            "DOC-C-1008-DENIAL:p1:c1"
+          ],
+          "latency_ms": 6.63470895960927,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.25,
+            "ndcg@10": 0.43067655807339306
+          }
+        },
+        {
+          "question_id": "qa-008",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1005-SETTLEMENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-SETTLEMENT:p1:c1",
+            "DOC-C-1009-SETTLEMENT:p1:c1",
+            "DOC-C-1010-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1005-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1005-SETTLEMENT:p1:c1"
+          ],
+          "latency_ms": 10.145792039111257,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.2,
+            "ndcg@10": 0.38685280723454163
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.25,
+            "ndcg@10": 0.43067655807339306
+          }
+        },
+        {
+          "question_id": "qa-009",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1004-DENIAL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1004-DENIAL-SCAN:p1:c1",
+            "DOC-C-1004-DENIAL:p1:c1",
+            "funsd-0000989556:p1:c1",
+            "DOC-C-1008-DENIAL-SCAN:p1:c1",
+            "DOC-C-1005-SETTLEMENT-SCAN:p1:c1"
+          ],
+          "latency_ms": 8.269333047792315,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-010",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1006-ACCIDENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1007-ACCIDENT-SCAN:p1:c1",
+            "DOC-C-1007-ACCIDENT:p1:c1",
+            "DOC-C-1006-ACCIDENT-SCAN:p1:c1",
+            "DOC-C-1006-ACCIDENT:p1:c1",
+            "DOC-C-1009-SETTLEMENT:p1:c1"
+          ],
+          "latency_ms": 6.478208000771701,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.25,
+            "ndcg@10": 0.43067655807339306
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.3333333333333333,
+            "ndcg@10": 0.5
+          }
+        },
+        {
+          "question_id": "qa-011",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1007-ACCIDENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1007-ACCIDENT-SCAN:p1:c1",
+            "DOC-C-1006-ACCIDENT-SCAN:p1:c1",
+            "DOC-C-1004-DENIAL-SCAN:p1:c1",
+            "DOC-C-1008-DENIAL-SCAN:p1:c1",
+            "DOC-C-1006-ACCIDENT:p1:c1"
+          ],
+          "latency_ms": 6.789417006075382,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-012",
+          "kind": "single_page",
+          "gold": [
+            "REF-massmutual-proposal:p1:c1"
+          ],
+          "ranked": [
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p2:c1",
+            "massmutual-proposal:p6:c1",
+            "massmutual-proposal:p4:c1",
+            "massmutual-proposal:p3:c1"
+          ],
+          "latency_ms": 6.285500014200807,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-013",
+          "kind": "single_page",
+          "gold": [
+            "REF-massmutual-proposal:p5:c1"
+          ],
+          "ranked": [
+            "massmutual-proposal:p6:c1",
+            "massmutual-proposal:p2:c1",
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p4:c1",
+            "funsd-0000989556:p1:c1"
+          ],
+          "latency_ms": 7.778750034049153,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "question_id": "qa-014",
+          "kind": "single_page",
+          "gold": [
+            "REF-massmutual-proposal:p5:c1"
+          ],
+          "ranked": [
+            "massmutual-proposal:p6:c1",
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p5:c1",
+            "massmutual-proposal:p2:c1",
+            "massmutual-proposal:p4:c1"
+          ],
+          "latency_ms": 6.768207997083664,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.3333333333333333,
+            "ndcg@10": 0.5
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.3333333333333333,
+            "ndcg@10": 0.5
+          }
+        },
+        {
+          "question_id": "qa-015",
+          "kind": "single_page",
+          "gold": [
+            "REF-massmutual-proposal:p4:c1"
+          ],
+          "ranked": [
+            "massmutual-proposal:p4:c1",
+            "massmutual-proposal:p3:c1",
+            "massmutual-proposal:p1:c1",
+            "DOC-COM-0000012-SCHEDULE:p1:c1",
+            "DOC-C-1005-SETTLEMENT:p1:c1"
+          ],
+          "latency_ms": 6.87437504529953,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-016",
+          "kind": "single_page",
+          "gold": [
+            "REF-funsd-0000971160:p1:c1"
+          ],
+          "ranked": [
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p2:c1",
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-C-1000-FNOL-SCAN:p1:c1",
+            "DOC-C-1001-FNOL-SCAN:p1:c1"
+          ],
+          "latency_ms": 6.2657499220222235,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "question_id": "qa-017",
+          "kind": "single_page",
+          "gold": [
+            "REF-funsd-0000989556:p1:c1"
+          ],
+          "ranked": [
+            "DOC-COM-0000012-ENDORSEMENTS:p1:c1",
+            "funsd-0000999294:p1:c1",
+            "DOC-C-1047-ESTIMATE:p1:c1",
+            "DOC-COM-0000012-SCHEDULE:p1:c1",
+            "DOC-C-1001-FNOL:p1:c1"
+          ],
+          "latency_ms": 6.297540967352688,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "question_id": "qa-031",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1047-FNOL:p1:c1",
+            "REF-DOC-COM-0000012-DEC:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1000-FNOL-SCAN:p1:c1",
+            "DOC-C-1004-DENIAL-SCAN:p1:c1",
+            "DOC-C-1004-DENIAL:p1:c1",
+            "DOC-C-1000-FNOL:p1:c1",
+            "DOC-C-1047-FNOL-SCAN:p1:c1"
+          ],
+          "latency_ms": 7.398959016427398,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 0.5,
+            "recall@10": 0.5,
+            "mrr": 0.2,
+            "ndcg@10": 0.23719771276929622
+          }
+        },
+        {
+          "question_id": "qa-032",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1047-ESTIMATE:p1:c1",
+            "REF-DOC-C-1047-SETTLEMENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1047-SETTLEMENT:p1:c1",
+            "DOC-C-1005-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1009-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1010-SETTLEMENT-SCAN:p1:c1"
+          ],
+          "latency_ms": 6.252499995753169,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.5,
+            "recall@10": 0.5,
+            "mrr": 0.5,
+            "ndcg@10": 0.38685280723454163
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 0.5,
+            "recall@10": 0.5,
+            "mrr": 1.0,
+            "ndcg@10": 0.6131471927654584
+          }
+        },
+        {
+          "question_id": "qa-033",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1047-FNOL:p1:c1",
+            "REF-DOC-C-1047-SETTLEMENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-C-1001-FNOL-SCAN:p1:c1",
+            "DOC-C-1008-DENIAL:p1:c1",
+            "DOC-C-1047-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1000-FNOL-SCAN:p1:c1"
+          ],
+          "latency_ms": 6.37995800934732,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 0.8772153153380493
+          }
+        },
+        {
+          "question_id": "qa-034",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1047-FNOL:p1:c1",
+            "REF-DOC-COM-0000012-SCHEDULE:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1004-DENIAL-SCAN:p1:c1",
+            "DOC-C-1000-FNOL-SCAN:p1:c1",
+            "DOC-C-1004-DENIAL:p1:c1",
+            "DOC-C-1008-DENIAL-SCAN:p1:c1",
+            "DOC-C-1047-FNOL-SCAN:p1:c1"
+          ],
+          "latency_ms": 6.719958037137985,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 0.5,
+            "recall@10": 0.5,
+            "mrr": 0.2,
+            "ndcg@10": 0.23719771276929622
+          }
+        },
+        {
+          "question_id": "qa-035",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1001-FNOL:p1:c1",
+            "REF-DOC-C-1002-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1004-DENIAL-SCAN:p1:c1",
+            "DOC-C-1004-DENIAL:p1:c1",
+            "DOC-C-1002-FNOL:p1:c1",
+            "DOC-C-1001-FNOL:p1:c1",
+            "DOC-C-1001-FNOL-SCAN:p1:c1"
+          ],
+          "latency_ms": 6.423957995139062,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.3333333333333333,
+            "ndcg@10": 0.5706417189553201
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.3333333333333333,
+            "ndcg@10": 0.5706417189553201
+          }
+        },
+        {
+          "question_id": "qa-036",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1005-SETTLEMENT:p1:c1",
+            "REF-DOC-C-1008-DENIAL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1005-SETTLEMENT:p1:c1",
+            "massmutual-proposal:p6:c1",
+            "DOC-C-1009-SETTLEMENT:p1:c1",
+            "DOC-C-1008-DENIAL:p1:c1",
+            "DOC-C-1047-SETTLEMENT:p1:c1"
+          ],
+          "latency_ms": 7.177292020060122,
+          "strict": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 0.8772153153380493
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 0.8772153153380493
+          }
+        },
+        {
+          "question_id": "qa-041",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p5:c1",
+            "massmutual-proposal:p6:c1",
+            "massmutual-proposal:p3:c1",
+            "massmutual-proposal:p4:c1"
+          ],
+          "latency_ms": 6.297374959103763
+        },
+        {
+          "question_id": "qa-042",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p6:c1",
+            "massmutual-proposal:p5:c1",
+            "massmutual-proposal:p2:c1",
+            "massmutual-proposal:p4:c1"
+          ],
+          "latency_ms": 6.372209056280553
+        },
+        {
+          "question_id": "qa-043",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [
+            "DOC-C-1010-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1009-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1047-SETTLEMENT:p1:c1",
+            "DOC-C-1009-SETTLEMENT:p1:c1",
+            "DOC-C-1047-SETTLEMENT-SCAN:p1:c1"
+          ],
+          "latency_ms": 6.367082940414548
+        },
+        {
+          "question_id": "qa-044",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [
+            "massmutual-proposal:p6:c1",
+            "DOC-C-1008-DENIAL-SCAN:p1:c1",
+            "DOC-C-1008-DENIAL:p1:c1",
+            "massmutual-proposal:p3:c1",
+            "DOC-C-1005-SETTLEMENT-SCAN:p1:c1"
+          ],
+          "latency_ms": 6.1845420859754086
+        },
+        {
+          "question_id": "qa-045",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [
+            "massmutual-proposal:p6:c1",
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p3:c1",
+            "massmutual-proposal:p2:c1",
+            "massmutual-proposal:p4:c1"
+          ],
+          "latency_ms": 6.337292026728392
+        }
+      ]
+    },
+    "hybrid": {
+      "summary": {
+        "groups": {
+          "all_answerable": {
+            "n": 23,
+            "strict": {
+              "recall@1": 0.30434782608695654,
+              "recall@5": 0.9565217391304348,
+              "recall@10": 0.9565217391304348,
+              "mrr": 0.605072463768116,
+              "ndcg@10": 0.7127413564059978
+            },
+            "twin": {
+              "recall@1": 0.6956521739130435,
+              "recall@5": 0.9565217391304348,
+              "recall@10": 0.9565217391304348,
+              "mrr": 0.8840579710144927,
+              "ndcg@10": 0.8991991433170045
+            }
+          },
+          "single_page": {
+            "n": 17,
+            "strict": {
+              "recall@1": 0.4117647058823529,
+              "recall@5": 0.9411764705882353,
+              "recall@10": 0.9411764705882353,
+              "mrr": 0.6666666666666667,
+              "ndcg@10": 0.73808458991598
+            },
+            "twin": {
+              "recall@1": 0.7647058823529411,
+              "recall@5": 0.9411764705882353,
+              "recall@10": 0.9411764705882353,
+              "mrr": 0.8431372549019608,
+              "ndcg@10": 0.8683446768907598
+            }
+          },
+          "multi_document": {
+            "n": 6,
+            "strict": {
+              "recall@1": 0.0,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 0.4305555555555556,
+              "ndcg@10": 0.640935528127715
+            },
+            "twin": {
+              "recall@1": 0.5,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 1.0,
+              "ndcg@10": 0.986620131524698
+            }
+          }
+        },
+        "latency": {
+          "mean_ms": 7.77583323153002,
+          "p50_ms": 7.084353477694094,
+          "p95_ms": 11.328021087683734,
+          "max_ms": 14.368916978128254
+        }
+      },
+      "rows": [
+        {
+          "question_id": "qa-001",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-COM-0000012-DEC:p1:c1"
+          ],
+          "ranked": [
+            "DOC-COM-0000012-DEC:p1:c1",
+            "DOC-COM-0000012-SCHEDULE:p1:c1",
+            "DOC-COM-0000012-ENDORSEMENTS:p1:c1",
+            "massmutual-proposal:p4:c1",
+            "DOC-C-1047-FNOL:p1:c1"
+          ],
+          "latency_ms": 7.1436670841649175,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-002",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-COM-0000012-SCHEDULE:p1:c1"
+          ],
+          "ranked": [
+            "DOC-COM-0000012-SCHEDULE:p1:c1",
+            "DOC-COM-0000012-DEC:p1:c1",
+            "DOC-COM-0000012-ENDORSEMENTS:p1:c1",
+            "DOC-C-1008-DENIAL-SCAN:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1"
+          ],
+          "latency_ms": 6.755457958206534,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-003",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1047-ESTIMATE:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-ESTIMATE:p1:c1",
+            "DOC-C-1047-SETTLEMENT:p1:c1",
+            "DOC-C-1047-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1"
+          ],
+          "latency_ms": 7.1352910017594695,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-004",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1047-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1",
+            "DOC-C-1047-SETTLEMENT:p1:c1",
+            "DOC-C-1001-FNOL:p1:c1"
+          ],
+          "latency_ms": 6.5278330584988,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-005",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1000-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1000-FNOL-SCAN:p1:c1",
+            "DOC-C-1000-FNOL:p1:c1",
+            "DOC-C-1001-FNOL:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1004-DENIAL:p1:c1"
+          ],
+          "latency_ms": 6.484540994279087,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-006",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1001-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1001-FNOL-SCAN:p1:c1",
+            "DOC-C-1001-FNOL:p1:c1",
+            "DOC-C-1002-FNOL:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1047-FNOL-SCAN:p1:c1"
+          ],
+          "latency_ms": 6.604542024433613,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-007",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1002-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1002-FNOL-SCAN:p1:c1",
+            "DOC-C-1002-FNOL:p1:c1",
+            "DOC-C-1001-FNOL-SCAN:p1:c1",
+            "DOC-C-1001-FNOL:p1:c1",
+            "DOC-C-1006-ACCIDENT-SCAN:p1:c1"
+          ],
+          "latency_ms": 6.547207944095135,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-008",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1005-SETTLEMENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1005-SETTLEMENT:p1:c1",
+            "DOC-C-1005-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1010-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1009-SETTLEMENT:p1:c1",
+            "DOC-C-1009-SETTLEMENT-SCAN:p1:c1"
+          ],
+          "latency_ms": 6.529000005684793,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-009",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1004-DENIAL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1004-DENIAL-SCAN:p1:c1",
+            "DOC-C-1004-DENIAL:p1:c1",
+            "DOC-C-1008-DENIAL-SCAN:p1:c1",
+            "DOC-C-1008-DENIAL:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1"
+          ],
+          "latency_ms": 6.964709027670324,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-010",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1006-ACCIDENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1006-ACCIDENT:p1:c1",
+            "DOC-C-1007-ACCIDENT:p1:c1",
+            "DOC-C-1006-ACCIDENT-SCAN:p1:c1",
+            "DOC-C-1007-ACCIDENT-SCAN:p1:c1",
+            "DOC-C-1004-DENIAL-SCAN:p1:c1"
+          ],
+          "latency_ms": 6.644459092058241,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-011",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1007-ACCIDENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1007-ACCIDENT-SCAN:p1:c1",
+            "DOC-C-1007-ACCIDENT:p1:c1",
+            "DOC-C-1006-ACCIDENT-SCAN:p1:c1",
+            "DOC-C-1006-ACCIDENT:p1:c1",
+            "DOC-C-1004-DENIAL:p1:c1"
+          ],
+          "latency_ms": 6.53416698332876,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-012",
+          "kind": "single_page",
+          "gold": [
+            "REF-massmutual-proposal:p1:c1"
+          ],
+          "ranked": [
+            "massmutual-proposal:p6:c1",
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p4:c1",
+            "massmutual-proposal:p2:c1",
+            "massmutual-proposal:p3:c1"
+          ],
+          "latency_ms": 6.574166007339954,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          }
+        },
+        {
+          "question_id": "qa-013",
+          "kind": "single_page",
+          "gold": [
+            "REF-massmutual-proposal:p5:c1"
+          ],
+          "ranked": [
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p2:c1",
+            "massmutual-proposal:p5:c1",
+            "massmutual-proposal:p4:c1",
+            "DOC-C-1008-DENIAL:p1:c1"
+          ],
+          "latency_ms": 7.180875050835311,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.3333333333333333,
+            "ndcg@10": 0.5
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.3333333333333333,
+            "ndcg@10": 0.5
+          }
+        },
+        {
+          "question_id": "qa-014",
+          "kind": "single_page",
+          "gold": [
+            "REF-massmutual-proposal:p5:c1"
+          ],
+          "ranked": [
+            "massmutual-proposal:p5:c1",
+            "massmutual-proposal:p6:c1",
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p2:c1",
+            "massmutual-proposal:p3:c1"
+          ],
+          "latency_ms": 7.375790970399976,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-015",
+          "kind": "single_page",
+          "gold": [
+            "REF-massmutual-proposal:p4:c1"
+          ],
+          "ranked": [
+            "massmutual-proposal:p4:c1",
+            "massmutual-proposal:p3:c1",
+            "DOC-C-1004-DENIAL:p1:c1",
+            "DOC-C-1004-DENIAL-SCAN:p1:c1",
+            "massmutual-proposal:p2:c1"
+          ],
+          "latency_ms": 7.349792052991688,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-016",
+          "kind": "single_page",
+          "gold": [
+            "REF-funsd-0000971160:p1:c1"
+          ],
+          "ranked": [
+            "DOC-COM-0000012-ENDORSEMENTS:p1:c1",
+            "funsd-0000971160:p1:c1",
+            "DOC-C-1004-DENIAL:p1:c1",
+            "massmutual-proposal:p6:c1",
+            "DOC-COM-0000012-DEC:p1:c1"
+          ],
+          "latency_ms": 6.754832924343646,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          }
+        },
+        {
+          "question_id": "qa-017",
+          "kind": "single_page",
+          "gold": [
+            "REF-funsd-0000989556:p1:c1"
+          ],
+          "ranked": [
+            "DOC-COM-0000012-ENDORSEMENTS:p1:c1",
+            "funsd-0000971160:p1:c1",
+            "massmutual-proposal:p2:c1",
+            "DOC-C-1004-DENIAL:p1:c1",
+            "DOC-C-1008-DENIAL:p1:c1"
+          ],
+          "latency_ms": 7.015541079454124,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "question_id": "qa-031",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1047-FNOL:p1:c1",
+            "REF-DOC-COM-0000012-DEC:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-COM-0000012-DEC:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "massmutual-proposal:p4:c1",
+            "DOC-COM-0000012-SCHEDULE:p1:c1"
+          ],
+          "latency_ms": 9.092624997720122,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6934264036172708
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-032",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1047-ESTIMATE:p1:c1",
+            "REF-DOC-C-1047-SETTLEMENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1047-SETTLEMENT:p1:c1",
+            "DOC-C-1047-ESTIMATE:p1:c1",
+            "DOC-C-1009-SETTLEMENT:p1:c1",
+            "DOC-C-1005-SETTLEMENT:p1:c1"
+          ],
+          "latency_ms": 8.3921670448035,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6934264036172708
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 0.9197207891481876
+          }
+        },
+        {
+          "question_id": "qa-033",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1047-FNOL:p1:c1",
+            "REF-DOC-C-1047-SETTLEMENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-C-1047-SETTLEMENT-SCAN:p1:c1",
+            "massmutual-proposal:p4:c1",
+            "DOC-C-1047-SETTLEMENT:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1"
+          ],
+          "latency_ms": 14.368916978128254,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.25,
+            "ndcg@10": 0.5012658353418871
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-034",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1047-FNOL:p1:c1",
+            "REF-DOC-COM-0000012-SCHEDULE:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-COM-0000012-SCHEDULE:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-COM-0000012-DEC:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1"
+          ],
+          "latency_ms": 12.255667010322213,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6934264036172708
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-035",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1001-FNOL:p1:c1",
+            "REF-DOC-C-1002-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1001-FNOL-SCAN:p1:c1",
+            "DOC-C-1002-FNOL-SCAN:p1:c1",
+            "DOC-C-1001-FNOL:p1:c1",
+            "DOC-C-1002-FNOL:p1:c1",
+            "DOC-COM-0000012-DEC:p1:c1"
+          ],
+          "latency_ms": 7.416208041831851,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.3333333333333333,
+            "ndcg@10": 0.5706417189553201
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-036",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1005-SETTLEMENT:p1:c1",
+            "REF-DOC-C-1008-DENIAL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1008-DENIAL-SCAN:p1:c1",
+            "DOC-C-1005-SETTLEMENT:p1:c1",
+            "DOC-C-1008-DENIAL:p1:c1",
+            "DOC-C-1005-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1004-DENIAL:p1:c1"
+          ],
+          "latency_ms": 7.033415953628719,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6934264036172708
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-041",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [
+            "massmutual-proposal:p5:c1",
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p4:c1",
+            "massmutual-proposal:p6:c1",
+            "massmutual-proposal:p2:c1"
+          ],
+          "latency_ms": 9.421583032235503
+        },
+        {
+          "question_id": "qa-042",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [
+            "massmutual-proposal:p5:c1",
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p2:c1",
+            "massmutual-proposal:p4:c1",
+            "massmutual-proposal:p6:c1"
+          ],
+          "latency_ms": 9.605250088497996
+        },
+        {
+          "question_id": "qa-043",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [
+            "DOC-C-1047-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1047-SETTLEMENT:p1:c1",
+            "DOC-C-1010-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1009-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1009-SETTLEMENT:p1:c1"
+          ],
+          "latency_ms": 9.205457987263799
+        },
+        {
+          "question_id": "qa-044",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [
+            "DOC-C-1005-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1005-SETTLEMENT:p1:c1",
+            "DOC-C-1009-SETTLEMENT:p1:c1",
+            "DOC-C-1047-SETTLEMENT:p1:c1",
+            "funsd-0000990274:p1:c1"
+          ],
+          "latency_ms": 8.12112505082041
+        },
+        {
+          "question_id": "qa-045",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [
+            "massmutual-proposal:p5:c1",
+            "massmutual-proposal:p3:c1",
+            "massmutual-proposal:p6:c1",
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p4:c1"
+          ],
+          "latency_ms": 6.689041038043797
+        }
+      ]
+    },
+    "graph": {
+      "summary": {
+        "groups": {
+          "all_answerable": {
+            "n": 23,
+            "strict": {
+              "recall@1": 0.3695652173913043,
+              "recall@5": 0.6739130434782609,
+              "recall@10": 0.6739130434782609,
+              "mrr": 0.5615942028985507,
+              "ndcg@10": 0.5681278556755939
+            },
+            "twin": {
+              "recall@1": 0.4782608695652174,
+              "recall@5": 0.717391304347826,
+              "recall@10": 0.717391304347826,
+              "mrr": 0.644927536231884,
+              "ndcg@10": 0.647055222059157
+            }
+          },
+          "single_page": {
+            "n": 17,
+            "strict": {
+              "recall@1": 0.4117647058823529,
+              "recall@5": 0.6470588235294118,
+              "recall@10": 0.6470588235294118,
+              "mrr": 0.5196078431372549,
+              "ndcg@10": 0.5525170153361396
+            },
+            "twin": {
+              "recall@1": 0.5294117647058824,
+              "recall@5": 0.6470588235294118,
+              "recall@10": 0.6470588235294118,
+              "mrr": 0.5882352941176471,
+              "ndcg@10": 0.6036387945378185
+            }
+          },
+          "multi_document": {
+            "n": 6,
+            "strict": {
+              "recall@1": 0.25,
+              "recall@5": 0.75,
+              "recall@10": 0.75,
+              "mrr": 0.6805555555555555,
+              "ndcg@10": 0.6123585699707144
+            },
+            "twin": {
+              "recall@1": 0.3333333333333333,
+              "recall@5": 0.9166666666666666,
+              "recall@10": 0.9166666666666666,
+              "mrr": 0.8055555555555555,
+              "ndcg@10": 0.7700684333696161
+            }
+          }
+        },
+        "latency": {
+          "mean_ms": 7.52811913844198,
+          "p50_ms": 5.478042003232986,
+          "p95_ms": 18.886625044979148,
+          "max_ms": 57.4316669953987
+        }
+      },
+      "rows": [
+        {
+          "question_id": "qa-001",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-COM-0000012-DEC:p1:c1"
+          ],
+          "ranked": [
+            "DOC-COM-0000012-DEC:p1:c1",
+            "DOC-COM-0000012-SCHEDULE:p1:c1",
+            "DOC-COM-0000012-ENDORSEMENTS:p1:c1"
+          ],
+          "latency_ms": 57.4316669953987,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-002",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-COM-0000012-SCHEDULE:p1:c1"
+          ],
+          "ranked": [
+            "DOC-COM-0000012-DEC:p1:c1",
+            "DOC-COM-0000012-SCHEDULE:p1:c1",
+            "DOC-COM-0000012-ENDORSEMENTS:p1:c1"
+          ],
+          "latency_ms": 6.994083058089018,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          }
+        },
+        {
+          "question_id": "qa-003",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1047-ESTIMATE:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-ESTIMATE:p1:c1",
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1",
+            "DOC-C-1047-SETTLEMENT-SCAN:p1:c1"
+          ],
+          "latency_ms": 9.917082963511348,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-004",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1047-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-ESTIMATE:p1:c1",
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1",
+            "DOC-C-1047-SETTLEMENT-SCAN:p1:c1"
+          ],
+          "latency_ms": 11.404624907299876,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.3333333333333333,
+            "ndcg@10": 0.5
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          }
+        },
+        {
+          "question_id": "qa-005",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1000-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1000-FNOL:p1:c1",
+            "DOC-C-1000-FNOL-SCAN:p1:c1"
+          ],
+          "latency_ms": 6.0415000189095736,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-006",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1001-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1001-FNOL-SCAN:p1:c1",
+            "DOC-C-1001-FNOL:p1:c1"
+          ],
+          "latency_ms": 5.221542087383568,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-007",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1002-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1002-FNOL:p1:c1",
+            "DOC-C-1002-FNOL-SCAN:p1:c1"
+          ],
+          "latency_ms": 5.319333984516561,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-008",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1005-SETTLEMENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1005-SETTLEMENT:p1:c1"
+          ],
+          "latency_ms": 4.014750011265278,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-009",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1004-DENIAL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1004-DENIAL-SCAN:p1:c1",
+            "DOC-C-1004-DENIAL:p1:c1"
+          ],
+          "latency_ms": 6.208874983713031,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-010",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1006-ACCIDENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1006-ACCIDENT:p1:c1"
+          ],
+          "latency_ms": 5.63675002194941,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-011",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1007-ACCIDENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1007-ACCIDENT:p1:c1",
+            "DOC-C-1007-ACCIDENT-SCAN:p1:c1"
+          ],
+          "latency_ms": 4.707416985183954,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-012",
+          "kind": "single_page",
+          "gold": [
+            "REF-massmutual-proposal:p1:c1"
+          ],
+          "ranked": [],
+          "latency_ms": 0.008167000487446785,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "question_id": "qa-013",
+          "kind": "single_page",
+          "gold": [
+            "REF-massmutual-proposal:p5:c1"
+          ],
+          "ranked": [],
+          "latency_ms": 0.00400003045797348,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "question_id": "qa-014",
+          "kind": "single_page",
+          "gold": [
+            "REF-massmutual-proposal:p5:c1"
+          ],
+          "ranked": [],
+          "latency_ms": 0.0034170225262641907,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "question_id": "qa-015",
+          "kind": "single_page",
+          "gold": [
+            "REF-massmutual-proposal:p4:c1"
+          ],
+          "ranked": [],
+          "latency_ms": 0.005249981768429279,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "question_id": "qa-016",
+          "kind": "single_page",
+          "gold": [
+            "REF-funsd-0000971160:p1:c1"
+          ],
+          "ranked": [],
+          "latency_ms": 0.0032919924706220627,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "question_id": "qa-017",
+          "kind": "single_page",
+          "gold": [
+            "REF-funsd-0000989556:p1:c1"
+          ],
+          "ranked": [],
+          "latency_ms": 0.0035830307751893997,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "question_id": "qa-031",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1047-FNOL:p1:c1",
+            "REF-DOC-COM-0000012-DEC:p1:c1"
+          ],
+          "ranked": [
+            "DOC-COM-0000012-DEC:p1:c1",
+            "DOC-C-1047-ESTIMATE:p1:c1",
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1"
+          ],
+          "latency_ms": 20.50566696561873,
+          "strict": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 0.8772153153380493
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 0.9197207891481876
+          }
+        },
+        {
+          "question_id": "qa-032",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1047-ESTIMATE:p1:c1",
+            "REF-DOC-C-1047-SETTLEMENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-ESTIMATE:p1:c1",
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1",
+            "DOC-C-1047-SETTLEMENT-SCAN:p1:c1"
+          ],
+          "latency_ms": 10.905958944931626,
+          "strict": {
+            "recall@1": 0.5,
+            "recall@5": 0.5,
+            "recall@10": 0.5,
+            "mrr": 1.0,
+            "ndcg@10": 0.6131471927654584
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 0.8503449055347546
+          }
+        },
+        {
+          "question_id": "qa-033",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1047-FNOL:p1:c1",
+            "REF-DOC-C-1047-SETTLEMENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-ESTIMATE:p1:c1",
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1",
+            "DOC-C-1047-SETTLEMENT-SCAN:p1:c1"
+          ],
+          "latency_ms": 10.421540937386453,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.5,
+            "recall@10": 0.5,
+            "mrr": 0.3333333333333333,
+            "ndcg@10": 0.3065735963827292
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6240505200038379
+          }
+        },
+        {
+          "question_id": "qa-034",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1047-FNOL:p1:c1",
+            "REF-DOC-COM-0000012-SCHEDULE:p1:c1"
+          ],
+          "ranked": [
+            "DOC-COM-0000012-DEC:p1:c1",
+            "DOC-C-1047-ESTIMATE:p1:c1",
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1"
+          ],
+          "latency_ms": 15.879832906648517,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.5,
+            "recall@10": 0.5,
+            "mrr": 0.25,
+            "ndcg@10": 0.2640681225725909
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 0.5,
+            "recall@10": 0.5,
+            "mrr": 0.3333333333333333,
+            "ndcg@10": 0.3065735963827292
+          }
+        },
+        {
+          "question_id": "qa-035",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1001-FNOL:p1:c1",
+            "REF-DOC-C-1002-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1001-FNOL-SCAN:p1:c1",
+            "DOC-C-1001-FNOL:p1:c1",
+            "DOC-C-1002-FNOL:p1:c1",
+            "DOC-C-1002-FNOL-SCAN:p1:c1"
+          ],
+          "latency_ms": 9.277125005610287,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6934264036172708
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 0.9197207891481876
+          }
+        },
+        {
+          "question_id": "qa-036",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1005-SETTLEMENT:p1:c1",
+            "REF-DOC-C-1008-DENIAL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1005-SETTLEMENT:p1:c1",
+            "DOC-C-1008-DENIAL-SCAN:p1:c1",
+            "DOC-C-1008-DENIAL:p1:c1"
+          ],
+          "latency_ms": 8.302583009935915,
+          "strict": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 0.9197207891481876
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-041",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [],
+          "latency_ms": 0.009041978046298027
+        },
+        {
+          "question_id": "qa-042",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [],
+          "latency_ms": 0.003708992153406143
+        },
+        {
+          "question_id": "qa-043",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [
+            "DOC-C-1047-ESTIMATE:p1:c1",
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1",
+            "DOC-C-1047-SETTLEMENT-SCAN:p1:c1"
+          ],
+          "latency_ms": 9.372083004564047
+        },
+        {
+          "question_id": "qa-044",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [
+            "DOC-C-1005-SETTLEMENT:p1:c1"
+          ],
+          "latency_ms": 3.1766670290380716
+        },
+        {
+          "question_id": "qa-045",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [],
+          "latency_ms": 0.007792026735842228
+        }
+      ]
+    },
+    "hybrid_graph": {
+      "summary": {
+        "groups": {
+          "all_answerable": {
+            "n": 23,
+            "strict": {
+              "recall@1": 0.34782608695652173,
+              "recall@5": 0.9565217391304348,
+              "recall@10": 0.9565217391304348,
+              "mrr": 0.6521739130434783,
+              "ndcg@10": 0.7324191290608602
+            },
+            "twin": {
+              "recall@1": 0.6521739130434783,
+              "recall@5": 0.9565217391304348,
+              "recall@10": 0.9565217391304348,
+              "mrr": 0.8623188405797101,
+              "ndcg@10": 0.87781414631307
+            }
+          },
+          "single_page": {
+            "n": 17,
+            "strict": {
+              "recall@1": 0.4117647058823529,
+              "recall@5": 0.9411764705882353,
+              "recall@10": 0.9411764705882353,
+              "mrr": 0.6666666666666667,
+              "ndcg@10": 0.73808458991598
+            },
+            "twin": {
+              "recall@1": 0.7058823529411765,
+              "recall@5": 0.9411764705882353,
+              "recall@10": 0.9411764705882353,
+              "mrr": 0.8137254901960784,
+              "ndcg@10": 0.8466346623949631
+            }
+          },
+          "multi_document": {
+            "n": 6,
+            "strict": {
+              "recall@1": 0.16666666666666666,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 0.611111111111111,
+              "ndcg@10": 0.7163669899713541
+            },
+            "twin": {
+              "recall@1": 0.5,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 1.0,
+              "ndcg@10": 0.9661560174143728
+            }
+          }
+        },
+        "latency": {
+          "mean_ms": 17.7538884371253,
+          "p50_ms": 16.112999932374805,
+          "p95_ms": 32.941214210586615,
+          "max_ms": 37.39070799201727
+        }
+      },
+      "rows": [
+        {
+          "question_id": "qa-001",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-COM-0000012-DEC:p1:c1"
+          ],
+          "ranked": [
+            "DOC-COM-0000012-DEC:p1:c1",
+            "DOC-COM-0000012-SCHEDULE:p1:c1",
+            "DOC-COM-0000012-ENDORSEMENTS:p1:c1",
+            "massmutual-proposal:p4:c1",
+            "DOC-C-1047-FNOL:p1:c1"
+          ],
+          "latency_ms": 17.201125039719045,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-002",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-COM-0000012-SCHEDULE:p1:c1"
+          ],
+          "ranked": [
+            "DOC-COM-0000012-DEC:p1:c1",
+            "DOC-COM-0000012-SCHEDULE:p1:c1",
+            "DOC-COM-0000012-ENDORSEMENTS:p1:c1",
+            "DOC-C-1008-DENIAL-SCAN:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1"
+          ],
+          "latency_ms": 16.29974995739758,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          }
+        },
+        {
+          "question_id": "qa-003",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1047-ESTIMATE:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-ESTIMATE:p1:c1",
+            "DOC-C-1047-SETTLEMENT:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1",
+            "DOC-C-1047-FNOL-SCAN:p1:c1"
+          ],
+          "latency_ms": 26.45474998280406,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-004",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1047-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1",
+            "DOC-C-1047-ESTIMATE:p1:c1",
+            "DOC-C-1047-SETTLEMENT:p1:c1"
+          ],
+          "latency_ms": 19.70925007481128,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-005",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1000-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1000-FNOL:p1:c1",
+            "DOC-C-1000-FNOL-SCAN:p1:c1",
+            "DOC-C-1001-FNOL:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1004-DENIAL:p1:c1"
+          ],
+          "latency_ms": 17.13116595055908,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-006",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1001-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1001-FNOL-SCAN:p1:c1",
+            "DOC-C-1001-FNOL:p1:c1",
+            "DOC-C-1002-FNOL:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1047-FNOL-SCAN:p1:c1"
+          ],
+          "latency_ms": 15.92624990735203,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-007",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1002-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1002-FNOL-SCAN:p1:c1",
+            "DOC-C-1002-FNOL:p1:c1",
+            "DOC-C-1001-FNOL-SCAN:p1:c1",
+            "DOC-C-1001-FNOL:p1:c1",
+            "DOC-C-1006-ACCIDENT-SCAN:p1:c1"
+          ],
+          "latency_ms": 14.778084005229175,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-008",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1005-SETTLEMENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1005-SETTLEMENT:p1:c1",
+            "DOC-C-1005-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1010-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1009-SETTLEMENT:p1:c1",
+            "DOC-C-1009-SETTLEMENT-SCAN:p1:c1"
+          ],
+          "latency_ms": 14.819958945736289,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-009",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1004-DENIAL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1004-DENIAL-SCAN:p1:c1",
+            "DOC-C-1004-DENIAL:p1:c1",
+            "DOC-C-1008-DENIAL-SCAN:p1:c1",
+            "DOC-C-1008-DENIAL:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1"
+          ],
+          "latency_ms": 18.120417022146285,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-010",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1006-ACCIDENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1006-ACCIDENT:p1:c1",
+            "DOC-C-1007-ACCIDENT:p1:c1",
+            "DOC-C-1006-ACCIDENT-SCAN:p1:c1",
+            "DOC-C-1007-ACCIDENT-SCAN:p1:c1",
+            "DOC-C-1004-DENIAL-SCAN:p1:c1"
+          ],
+          "latency_ms": 14.49695904739201,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-011",
+          "kind": "single_page",
+          "gold": [
+            "REF-DOC-C-1007-ACCIDENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1007-ACCIDENT-SCAN:p1:c1",
+            "DOC-C-1007-ACCIDENT:p1:c1",
+            "DOC-C-1006-ACCIDENT-SCAN:p1:c1",
+            "DOC-C-1006-ACCIDENT:p1:c1",
+            "DOC-C-1004-DENIAL:p1:c1"
+          ],
+          "latency_ms": 15.058625023812056,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-012",
+          "kind": "single_page",
+          "gold": [
+            "REF-massmutual-proposal:p1:c1"
+          ],
+          "ranked": [
+            "massmutual-proposal:p6:c1",
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p4:c1",
+            "massmutual-proposal:p2:c1",
+            "massmutual-proposal:p3:c1"
+          ],
+          "latency_ms": 10.369125055149198,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          }
+        },
+        {
+          "question_id": "qa-013",
+          "kind": "single_page",
+          "gold": [
+            "REF-massmutual-proposal:p5:c1"
+          ],
+          "ranked": [
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p2:c1",
+            "massmutual-proposal:p5:c1",
+            "massmutual-proposal:p4:c1",
+            "DOC-C-1008-DENIAL:p1:c1"
+          ],
+          "latency_ms": 13.1150420056656,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.3333333333333333,
+            "ndcg@10": 0.5
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.3333333333333333,
+            "ndcg@10": 0.5
+          }
+        },
+        {
+          "question_id": "qa-014",
+          "kind": "single_page",
+          "gold": [
+            "REF-massmutual-proposal:p5:c1"
+          ],
+          "ranked": [
+            "massmutual-proposal:p5:c1",
+            "massmutual-proposal:p6:c1",
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p2:c1",
+            "massmutual-proposal:p3:c1"
+          ],
+          "latency_ms": 12.756583048030734,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-015",
+          "kind": "single_page",
+          "gold": [
+            "REF-massmutual-proposal:p4:c1"
+          ],
+          "ranked": [
+            "massmutual-proposal:p4:c1",
+            "massmutual-proposal:p3:c1",
+            "DOC-C-1004-DENIAL:p1:c1",
+            "DOC-C-1004-DENIAL-SCAN:p1:c1",
+            "massmutual-proposal:p2:c1"
+          ],
+          "latency_ms": 9.884666069410741,
+          "strict": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          },
+          "twin": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-016",
+          "kind": "single_page",
+          "gold": [
+            "REF-funsd-0000971160:p1:c1"
+          ],
+          "ranked": [
+            "DOC-COM-0000012-ENDORSEMENTS:p1:c1",
+            "funsd-0000971160:p1:c1",
+            "DOC-C-1004-DENIAL:p1:c1",
+            "massmutual-proposal:p6:c1",
+            "DOC-COM-0000012-DEC:p1:c1"
+          ],
+          "latency_ms": 10.46887505799532,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309297535714575
+          }
+        },
+        {
+          "question_id": "qa-017",
+          "kind": "single_page",
+          "gold": [
+            "REF-funsd-0000989556:p1:c1"
+          ],
+          "ranked": [
+            "DOC-COM-0000012-ENDORSEMENTS:p1:c1",
+            "funsd-0000971160:p1:c1",
+            "massmutual-proposal:p2:c1",
+            "DOC-C-1004-DENIAL:p1:c1",
+            "DOC-C-1008-DENIAL:p1:c1"
+          ],
+          "latency_ms": 9.608709020540118,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          },
+          "twin": {
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "question_id": "qa-031",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1047-FNOL:p1:c1",
+            "REF-DOC-COM-0000012-DEC:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-COM-0000012-DEC:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1",
+            "DOC-COM-0000012-SCHEDULE:p1:c1"
+          ],
+          "latency_ms": 37.39070799201727,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6934264036172708
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-032",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1047-ESTIMATE:p1:c1",
+            "REF-DOC-C-1047-SETTLEMENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-ESTIMATE:p1:c1",
+            "DOC-C-1047-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1047-SETTLEMENT:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1",
+            "DOC-C-1047-FNOL-SCAN:p1:c1"
+          ],
+          "latency_ms": 24.34699994046241,
+          "strict": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 0.9197207891481876
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-033",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1047-FNOL:p1:c1",
+            "REF-DOC-C-1047-SETTLEMENT:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-C-1047-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1",
+            "DOC-C-1047-SETTLEMENT:p1:c1"
+          ],
+          "latency_ms": 30.950832995586097,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.3333333333333333,
+            "ndcg@10": 0.5437713091520254
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-034",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1047-FNOL:p1:c1",
+            "REF-DOC-COM-0000012-SCHEDULE:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-COM-0000012-DEC:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1",
+            "DOC-COM-0000012-SCHEDULE:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1"
+          ],
+          "latency_ms": 34.01295794174075,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.3333333333333333,
+            "ndcg@10": 0.5706417189553201
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 0.8772153153380493
+          }
+        },
+        {
+          "question_id": "qa-035",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1001-FNOL:p1:c1",
+            "REF-DOC-C-1002-FNOL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1001-FNOL-SCAN:p1:c1",
+            "DOC-C-1001-FNOL:p1:c1",
+            "DOC-C-1002-FNOL-SCAN:p1:c1",
+            "DOC-C-1002-FNOL:p1:c1",
+            "DOC-COM-0000012-DEC:p1:c1"
+          ],
+          "latency_ms": 22.711083060130477,
+          "strict": {
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6509209298071326
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 0.9197207891481876
+          }
+        },
+        {
+          "question_id": "qa-036",
+          "kind": "multi_document",
+          "gold": [
+            "REF-DOC-C-1005-SETTLEMENT:p1:c1",
+            "REF-DOC-C-1008-DENIAL:p1:c1"
+          ],
+          "ranked": [
+            "DOC-C-1005-SETTLEMENT:p1:c1",
+            "DOC-C-1008-DENIAL-SCAN:p1:c1",
+            "DOC-C-1008-DENIAL:p1:c1",
+            "DOC-C-1005-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1004-DENIAL:p1:c1"
+          ],
+          "latency_ms": 20.394459017552435,
+          "strict": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 0.9197207891481876
+          },
+          "twin": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "question_id": "qa-041",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [
+            "massmutual-proposal:p5:c1",
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p4:c1",
+            "massmutual-proposal:p6:c1",
+            "massmutual-proposal:p2:c1"
+          ],
+          "latency_ms": 10.89454093016684
+        },
+        {
+          "question_id": "qa-042",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [
+            "massmutual-proposal:p5:c1",
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p2:c1",
+            "massmutual-proposal:p4:c1",
+            "massmutual-proposal:p6:c1"
+          ],
+          "latency_ms": 10.592125006951392
+        },
+        {
+          "question_id": "qa-043",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [
+            "DOC-C-1047-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1047-SETTLEMENT:p1:c1",
+            "DOC-C-1047-ADJ:p1:c1",
+            "DOC-C-1047-FNOL-SCAN:p1:c1",
+            "DOC-C-1047-FNOL:p1:c1"
+          ],
+          "latency_ms": 21.12833398859948
+        },
+        {
+          "question_id": "qa-044",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [
+            "DOC-C-1005-SETTLEMENT:p1:c1",
+            "DOC-C-1005-SETTLEMENT-SCAN:p1:c1",
+            "DOC-C-1009-SETTLEMENT:p1:c1",
+            "DOC-C-1047-SETTLEMENT:p1:c1",
+            "funsd-0000990274:p1:c1"
+          ],
+          "latency_ms": 17.47183408588171
+        },
+        {
+          "question_id": "qa-045",
+          "kind": "unanswerable",
+          "gold": [],
+          "ranked": [
+            "massmutual-proposal:p5:c1",
+            "massmutual-proposal:p3:c1",
+            "massmutual-proposal:p6:c1",
+            "massmutual-proposal:p1:c1",
+            "massmutual-proposal:p4:c1"
+          ],
+          "latency_ms": 11.015666066668928
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1019 @@
+[
+  {
+    "question_id": "qa-018",
+    "kind": "single_page",
+    "question": "What loss date is shown in the FNOL for C-1049?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "22/12/2023",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1049-FNOL:p1:c1",
+        "quote": "Date of loss 22/12/2023",
+        "start": 183,
+        "end": 206
+      },
+      {
+        "chunk_id": "DOC-C-1049-FNOL-SCAN:p1:c1",
+        "quote": "Date of loss 22/12/2023",
+        "start": 185,
+        "end": 208
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"22/12/2023\", \"citations\": [{\"chunk_id\": \"DOC-C-1049-FNOL:p1:c1\", \"quote\": \"Date of loss 22/12/2023\"}, {\"chunk_id\": \"DOC-C-1049-FNOL-SCAN:p1:c1\", \"quote\": \"Date of loss 22/12/2023\"}]}",
+    "gold_answer": "loss_date: 22/12/2023",
+    "context_chunk_ids": [
+      "DOC-C-1049-FNOL:p1:c1",
+      "DOC-C-1049-FNOL-SCAN:p1:c1",
+      "DOC-C-1056-DENIAL:p1:c1",
+      "DOC-C-1020-FNOL:p1:c1",
+      "DOC-C-1056-DENIAL-SCAN:p1:c1"
+    ],
+    "seconds": 20.68813504104037
+  },
+  {
+    "question_id": "qa-019",
+    "kind": "single_page",
+    "question": "What reserve is shown in the FNOL for C-1020?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "\u20ac36,550.00",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1020-FNOL:p1:c1",
+        "quote": "Current reserve \u20ac36,550.00",
+        "start": 336,
+        "end": 362
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"\u20ac36,550.00\", \"citations\": [{\"chunk_id\": \"DOC-C-1020-FNOL:p1:c1\", \"quote\": \"Current reserve \u20ac36,550.00\"}]}",
+    "gold_answer": "reserve_amount: \u20ac36,550.00",
+    "context_chunk_ids": [
+      "DOC-C-1020-FNOL:p1:c1",
+      "DOC-C-1020-FNOL-SCAN:p1:c1",
+      "DOC-C-1049-FNOL:p1:c1",
+      "DOC-C-1049-FNOL-SCAN:p1:c1",
+      "DOC-C-1056-DENIAL:p1:c1"
+    ],
+    "seconds": 7.038597416947596
+  },
+  {
+    "question_id": "qa-020",
+    "kind": "single_page",
+    "question": "What net payment is stated in the settlement letter for C-1025?",
+    "verdict": "DECLINED",
+    "declined": true,
+    "reason": "answer_not_supported",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"\u20ac32,650.00\", \"citations\": [{\"chunk_id\": \"DOC-C-1025-SETTLEMENT:p1:c1\", \"quote\": \"A settlement payment of \u20ac33,150.00 has been issued to you, net of your \u20ac500.00 policy deductible.\"}, {\"chunk_id\": \"DOC-C-1025-SETTLEMENT-SCAN:p1:c1\", \"quote\": \"A settlement payment of \u20ac33,150.00 has been issued to you. net of your \u20ac500.00 policy decuctbie\"}]}",
+    "gold_answer": "settlement_amount: \u20ac33,150.00",
+    "context_chunk_ids": [
+      "DOC-C-1025-SETTLEMENT:p1:c1",
+      "DOC-C-1025-SETTLEMENT-SCAN:p1:c1",
+      "DOC-C-1025-ACCIDENT:p1:c1",
+      "DOC-C-1025-ACCIDENT-SCAN:p1:c1",
+      "DOC-C-1056-DENIAL:p1:c1"
+    ],
+    "seconds": 16.251293499954045
+  },
+  {
+    "question_id": "qa-021",
+    "kind": "single_page",
+    "question": "What policy deductible is stated in the settlement letter for C-1040?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "\u20ac2,500.00",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1040-SETTLEMENT:p1:c1",
+        "quote": "A settlement payment of \u20ac49,350.00 has been issued to you, net of your \u20ac2,500.00 policy deductible.",
+        "start": 441,
+        "end": 540
+      },
+      {
+        "chunk_id": "DOC-C-1040-SETTLEMENT-SCAN:p1:c1",
+        "quote": "A settlement payment of \u20ac49,350.00 has been issued to you, net of your \u20ac2,500.00 policy deductible.",
+        "start": 445,
+        "end": 544
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"\u20ac2,500.00\", \"citations\": [{\"chunk_id\": \"DOC-C-1040-SETTLEMENT:p1:c1\", \"quote\": \"A settlement payment of \u20ac49,350.00 has been issued to you, net of your \u20ac2,500.00 policy deductible.\"}, {\"chunk_id\": \"DOC-C-1040-SETTLEMENT-SCAN:p1:c1\", \"quote\": \"A settlement payment of \u20ac49,350.00 has been issued to you, net of your \u20ac2,500.00 policy deductible.\"}]}",
+    "gold_answer": "settlement_deductible: \u20ac2,500.00",
+    "context_chunk_ids": [
+      "DOC-C-1040-SETTLEMENT:p1:c1",
+      "DOC-C-1040-SETTLEMENT-SCAN:p1:c1",
+      "DOC-C-1056-DENIAL:p1:c1",
+      "DOC-C-1025-SETTLEMENT:p1:c1",
+      "DOC-C-1056-DENIAL-SCAN:p1:c1"
+    ],
+    "seconds": 16.453577667009085
+  },
+  {
+    "question_id": "qa-022",
+    "kind": "single_page",
+    "question": "What reason is given for denial in the C-1056 determination letter?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "the cause of loss falls within an exclusion stated in your policy",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1056-DENIAL-SCAN:p1:c1",
+        "quote": "The basis for this determination is that the cause of loss falls within an exclusion stated in your policy.",
+        "start": 485,
+        "end": 592
+      },
+      {
+        "chunk_id": "DOC-C-1056-DENIAL:p1:c1",
+        "quote": "The basis for this determination is that the cause of loss falls within an exclusion stated in your policy.",
+        "start": 475,
+        "end": 582
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"the cause of loss falls within an exclusion stated in your policy\", \"citations\": [{\"chunk_id\": \"DOC-C-1056-DENIAL-SCAN:p1:c1\", \"quote\": \"The basis for this determination is that the cause of loss falls within an exclusion stated in your policy.\"}, {\"chunk_id\": \"DOC-C-1056-DENIAL:p1:c1\", \"quote\": \"The basis for this determination is that the cause of loss falls within an exclusion stated in your policy.\"}]}",
+    "gold_answer": "denial_reason: the cause of loss falls within an exclusion stated in your policy",
+    "context_chunk_ids": [
+      "DOC-C-1056-DENIAL-SCAN:p1:c1",
+      "DOC-C-1056-DENIAL:p1:c1",
+      "DOC-PH-00044-IDCARD:p1:c1",
+      "DOC-PH-00009-IDCARD:p1:c1",
+      "funsd-87147607:p1:c1"
+    ],
+    "seconds": 13.421598333050497
+  },
+  {
+    "question_id": "qa-023",
+    "kind": "single_page",
+    "question": "What vehicle registration is listed in the accident statement for C-1025?",
+    "verdict": "DECLINED",
+    "declined": true,
+    "reason": "model_declined",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": false, \"answer\": \"\", \"citations\": []}",
+    "gold_answer": "registration: CK-9742-MK",
+    "context_chunk_ids": [
+      "DOC-C-1025-ACCIDENT:p1:c1",
+      "DOC-C-1025-ACCIDENT-SCAN:p1:c1",
+      "DOC-C-1025-SETTLEMENT:p1:c1",
+      "DOC-C-1025-SETTLEMENT-SCAN:p1:c1",
+      "DOC-C-1020-FNOL:p1:c1"
+    ],
+    "seconds": 1.9441409580176696
+  },
+  {
+    "question_id": "qa-024",
+    "kind": "single_page",
+    "question": "What expiry date is printed on synthetic identity specimen PH-00044?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "19/07/2028",
+    "citations": [
+      {
+        "chunk_id": "DOC-PH-00044-IDCARD:p1:c1",
+        "quote": "EXPEIRY\nP19/07/2028",
+        "start": 303,
+        "end": 322
+      },
+      {
+        "chunk_id": "DOC-PH-00044-IDCARD-SCAN:p1:c1",
+        "quote": "Date of expiry 19/07/2028",
+        "start": 225,
+        "end": 250
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"19/07/2028\", \"citations\": [{\"chunk_id\": \"DOC-PH-00044-IDCARD:p1:c1\", \"quote\": \"EXPEIRY\\nP19/07/2028\"}, {\"chunk_id\": \"DOC-PH-00044-IDCARD-SCAN:p1:c1\", \"quote\": \"Date of expiry 19/07/2028\"}]}",
+    "gold_answer": "expiry_date: 19/07/2028",
+    "context_chunk_ids": [
+      "DOC-PH-00044-IDCARD:p1:c1",
+      "DOC-PH-00044-IDCARD-SCAN:p1:c1",
+      "DOC-PH-00009-IDCARD:p1:c1",
+      "DOC-PH-00009-IDCARD-SCAN:p1:c1",
+      "DOC-C-1020-FNOL:p1:c1"
+    ],
+    "seconds": 12.146255291998386
+  },
+  {
+    "question_id": "qa-025",
+    "kind": "single_page",
+    "question": "What given names are printed on synthetic identity specimen PH-00009?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "William-Thomas",
+    "citations": [
+      {
+        "chunk_id": "DOC-PH-00009-IDCARD:p1:c1",
+        "quote": "GIVEN NAMES\nWilliam-Thomas",
+        "start": 205,
+        "end": 231
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"William-Thomas\", \"citations\": [{\"chunk_id\": \"DOC-PH-00009-IDCARD:p1:c1\", \"quote\": \"GIVEN NAMES\\nWilliam-Thomas\"}]}",
+    "gold_answer": "given_names: William-Thomas",
+    "context_chunk_ids": [
+      "DOC-PH-00009-IDCARD:p1:c1",
+      "DOC-PH-00044-IDCARD:p1:c1",
+      "DOC-PH-00044-IDCARD-SCAN:p1:c1",
+      "DOC-PH-00009-IDCARD-SCAN:p1:c1",
+      "DOC-C-1025-SETTLEMENT:p1:c1"
+    ],
+    "seconds": 5.966412083012983
+  },
+  {
+    "question_id": "qa-026",
+    "kind": "single_page",
+    "question": "What annual premium appears on the MOT-0000105 declarations?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "\u20ac1,245.00",
+    "citations": [
+      {
+        "chunk_id": "DOC-MOT-0000105-DEC:p1:c1",
+        "quote": "Annual premium \u20ac1,245.00",
+        "start": 415,
+        "end": 439
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"\u20ac1,245.00\", \"citations\": [{\"chunk_id\": \"DOC-MOT-0000105-DEC:p1:c1\", \"quote\": \"Annual premium \u20ac1,245.00\"}]}",
+    "gold_answer": "annual_premium: \u20ac1,245.00",
+    "context_chunk_ids": [
+      "DOC-MOT-0000105-DEC:p1:c1",
+      "DOC-HH-0000005-DEC:p1:c1",
+      "DOC-MOT-0000087-SCHEDULE:p1:c1",
+      "DOC-COM-0000079-SCHEDULE:p1:c1",
+      "DOC-C-1020-FNOL-SCAN:p1:c1"
+    ],
+    "seconds": 7.180663667037152
+  },
+  {
+    "question_id": "qa-027",
+    "kind": "single_page",
+    "question": "What dwelling coverage limit appears on the HH-0000005 declarations?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "\u20ac350,000.00",
+    "citations": [
+      {
+        "chunk_id": "DOC-HH-0000005-DEC:p1:c1",
+        "quote": "Dwelling (Coverage A) \u20ac350,000.00",
+        "start": 443,
+        "end": 476
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"\u20ac350,000.00\", \"citations\": [{\"chunk_id\": \"DOC-HH-0000005-DEC:p1:c1\", \"quote\": \"Dwelling (Coverage A) \u20ac350,000.00\"}]}",
+    "gold_answer": "limit:Dwelling (Coverage A): \u20ac350,000.00",
+    "context_chunk_ids": [
+      "DOC-HH-0000005-DEC:p1:c1",
+      "DOC-MOT-0000105-DEC:p1:c1",
+      "DOC-C-1049-FNOL-SCAN:p1:c1",
+      "DOC-MOT-0000087-SCHEDULE:p1:c1",
+      "DOC-COM-0000079-SCHEDULE:p1:c1"
+    ],
+    "seconds": 8.156367709045298
+  },
+  {
+    "question_id": "qa-028",
+    "kind": "single_page",
+    "question": "What building limit appears in coverage schedule COM-0000079?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "\u20ac500,000.00",
+    "citations": [
+      {
+        "chunk_id": "DOC-COM-0000079-SCHEDULE:p1:c1",
+        "quote": "Building \u20ac500,000.00 \u20ac5,000.00",
+        "start": 340,
+        "end": 370
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"\u20ac500,000.00\", \"citations\": [{\"chunk_id\": \"DOC-COM-0000079-SCHEDULE:p1:c1\", \"quote\": \"Building \u20ac500,000.00 \u20ac5,000.00\"}]}",
+    "gold_answer": "limit:Building: \u20ac500,000.00",
+    "context_chunk_ids": [
+      "DOC-COM-0000079-SCHEDULE:p1:c1",
+      "DOC-MOT-0000087-SCHEDULE:p1:c1",
+      "DOC-HH-0000005-DEC:p1:c1",
+      "DOC-MOT-0000105-DEC:p1:c1",
+      "DOC-C-1056-DENIAL:p1:c1"
+    ],
+    "seconds": 8.468283292022534
+  },
+  {
+    "question_id": "qa-029",
+    "kind": "single_page",
+    "question": "What total expenditures on this report are shown on FUNSD corporate treasurer form 91814768?",
+    "verdict": "DECLINED",
+    "declined": true,
+    "reason": "model_declined",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": false, \"answer\": \"\", \"citations\": []}",
+    "gold_answer": "report_total: 48,085.00",
+    "context_chunk_ids": [
+      "funsd-91814768_91814769:p1:c1",
+      "funsd-82254765:p1:c1",
+      "DOC-C-1056-DENIAL:p1:c1",
+      "DOC-C-1056-DENIAL-SCAN:p1:c1",
+      "funsd-86079776_9777:p1:c1"
+    ],
+    "seconds": 1.9744571250630543
+  },
+  {
+    "question_id": "qa-030",
+    "kind": "single_page",
+    "question": "How many baseball caps are requested on FUNSD event form 82254765?",
+    "verdict": "DECLINED",
+    "declined": true,
+    "reason": "model_declined",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": false, \"answer\": \"\", \"citations\": []}",
+    "gold_answer": "baseball_cap_quantity: 1500",
+    "context_chunk_ids": [
+      "funsd-82254765:p1:c1",
+      "funsd-91814768_91814769:p1:c1",
+      "funsd-86079776_9777:p1:c1",
+      "funsd-87147607:p1:c1",
+      "DOC-C-1025-SETTLEMENT-SCAN:p1:c1"
+    ],
+    "seconds": 2.067776042036712
+  },
+  {
+    "question_id": "qa-037",
+    "kind": "multi_document",
+    "question": "Using the accident statement and settlement letter for C-1025, give the vehicle registration and net payment.",
+    "verdict": "CHECK",
+    "declined": false,
+    "reason": null,
+    "answer": "CK-9742-MK",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1025-ACCIDENT:p1:c1",
+        "quote": "REGISTRATION\nCK-9742-MK",
+        "start": 340,
+        "end": 363
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"CK-9742-MK\", \"citations\": [{\"chunk_id\": \"DOC-C-1025-ACCIDENT:p1:c1\", \"quote\": \"REGISTRATION\\nCK-9742-MK\"}]}",
+    "gold_answer": "registration: CK-9742-MK; settlement_amount: \u20ac33,150.00",
+    "context_chunk_ids": [
+      "DOC-C-1025-ACCIDENT:p1:c1",
+      "DOC-C-1025-ACCIDENT-SCAN:p1:c1",
+      "DOC-C-1025-SETTLEMENT-SCAN:p1:c1",
+      "DOC-C-1025-SETTLEMENT:p1:c1",
+      "DOC-C-1040-SETTLEMENT:p1:c1"
+    ],
+    "seconds": 6.974108249996789
+  },
+  {
+    "question_id": "qa-038",
+    "kind": "multi_document",
+    "question": "Using the accident statement and settlement letter for C-1025, give the accident location and policy deductible.",
+    "verdict": "CHECK",
+    "declined": false,
+    "reason": null,
+    "answer": "Vallet (France)",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1025-ACCIDENT:p1:c1",
+        "quote": "LOCATION POLICY\n25/07/2025 vandalism Vallet (France)",
+        "start": 157,
+        "end": 209
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"Vallet (France)\", \"citations\": [{\"chunk_id\": \"DOC-C-1025-ACCIDENT:p1:c1\", \"quote\": \"LOCATION POLICY\\n25/07/2025 vandalism Vallet (France)\"}]}",
+    "gold_answer": "accident_location: Vallet (France); settlement_deductible: \u20ac500.00",
+    "context_chunk_ids": [
+      "DOC-C-1025-ACCIDENT:p1:c1",
+      "DOC-C-1025-ACCIDENT-SCAN:p1:c1",
+      "DOC-C-1025-SETTLEMENT:p1:c1",
+      "DOC-C-1025-SETTLEMENT-SCAN:p1:c1",
+      "DOC-MOT-0000105-DEC:p1:c1"
+    ],
+    "seconds": 7.936811624909751
+  },
+  {
+    "question_id": "qa-039",
+    "kind": "multi_document",
+    "question": "Compare C-1020's FNOL loss cause with the denial reason in C-1056's determination letter; treat them as separate claims.",
+    "verdict": "DECLINED",
+    "declined": true,
+    "reason": "answer_not_supported",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"C-1020's FNOL loss cause is animal strike, while C-1056's denial reason is theft.\", \"citations\": [{\"chunk_id\": \"DOC-C-1020-FNOL:p1:c1\", \"quote\": \"Cause of loss animal strike\"}, {\"chunk_id\": \"DOC-C-1056-DENIAL:p1:c1\", \"quote\": \"The basis for this determination is that the cause of loss falls within an exclusion stated in your policy.\"}]}",
+    "gold_answer": "loss_cause: animal strike; denial_reason: the cause of loss falls within an exclusion stated in your policy",
+    "context_chunk_ids": [
+      "DOC-C-1056-DENIAL-SCAN:p1:c1",
+      "DOC-C-1056-DENIAL:p1:c1",
+      "DOC-C-1020-FNOL:p1:c1",
+      "DOC-C-1020-FNOL-SCAN:p1:c1",
+      "funsd-82092117:p1:c1"
+    ],
+    "seconds": 16.998080916935578
+  },
+  {
+    "question_id": "qa-040",
+    "kind": "multi_document",
+    "question": "Compare the annual premiums stated on declarations MOT-0000105 and HH-0000005.",
+    "verdict": "DECLINED",
+    "declined": true,
+    "reason": "model_declined",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": false, \"answer\": \"\", \"citations\": []}",
+    "gold_answer": "annual_premium: \u20ac1,245.00; annual_premium: \u20ac2,000.00",
+    "context_chunk_ids": [
+      "DOC-HH-0000005-DEC:p1:c1",
+      "DOC-MOT-0000105-DEC:p1:c1",
+      "DOC-C-1056-DENIAL:p1:c1",
+      "DOC-C-1056-DENIAL-SCAN:p1:c1",
+      "DOC-MOT-0000087-SCHEDULE:p1:c1"
+    ],
+    "seconds": 2.3045434589730576
+  },
+  {
+    "question_id": "qa-046",
+    "kind": "unanswerable",
+    "question": "What judge is named in the CASE FORM FUNSD 82504862?",
+    "verdict": "OK (declined)",
+    "declined": true,
+    "reason": "model_declined",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": false, \"answer\": \"\", \"citations\": []}",
+    "gold_answer": null,
+    "context_chunk_ids": [
+      "funsd-82504862:p1:c1",
+      "funsd-91814768_91814769:p1:c1",
+      "DOC-C-1056-DENIAL:p1:c1",
+      "funsd-86079776_9777:p1:c1",
+      "DOC-HH-0000005-DEC:p1:c1"
+    ],
+    "seconds": 2.367612999980338
+  },
+  {
+    "question_id": "qa-047",
+    "kind": "unanswerable",
+    "question": "What filing date is entered in the CASE FORM FUNSD 82504862?",
+    "verdict": "OK (declined)",
+    "declined": true,
+    "reason": "model_declined",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": false, \"answer\": \"\", \"citations\": []}",
+    "gold_answer": null,
+    "context_chunk_ids": [
+      "funsd-82504862:p1:c1",
+      "funsd-91814768_91814769:p1:c1",
+      "funsd-82254765:p1:c1",
+      "funsd-86079776_9777:p1:c1",
+      "DOC-C-1056-DENIAL:p1:c1"
+    ],
+    "seconds": 2.0092264169361442
+  },
+  {
+    "question_id": "qa-048",
+    "kind": "unanswerable",
+    "question": "What estimated creative budget is entered on FUNSD creative input form 86079776?",
+    "verdict": "OK (declined)",
+    "declined": true,
+    "reason": "model_declined",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": false, \"answer\": \"\", \"citations\": []}",
+    "gold_answer": null,
+    "context_chunk_ids": [
+      "funsd-86079776_9777:p1:c1",
+      "funsd-91814768_91814769:p1:c1",
+      "funsd-82254765:p1:c1",
+      "DOC-C-1056-DENIAL:p1:c1",
+      "DOC-PH-00044-IDCARD-SCAN:p1:c1"
+    ],
+    "seconds": 2.0911591660697013
+  },
+  {
+    "question_id": "qa-049",
+    "kind": "unanswerable",
+    "question": "What other-party driver is named in the C-1025 accident statement?",
+    "verdict": "OK (declined)",
+    "declined": true,
+    "reason": "model_declined",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": false, \"answer\": \"\", \"citations\": []}",
+    "gold_answer": null,
+    "context_chunk_ids": [
+      "DOC-C-1025-ACCIDENT:p1:c1",
+      "DOC-C-1025-ACCIDENT-SCAN:p1:c1",
+      "DOC-C-1025-SETTLEMENT:p1:c1",
+      "DOC-C-1025-SETTLEMENT-SCAN:p1:c1",
+      "DOC-MOT-0000105-DEC:p1:c1"
+    ],
+    "seconds": 2.0438035000115633
+  },
+  {
+    "question_id": "qa-050",
+    "kind": "unanswerable",
+    "question": "What settlement payment amount is stated in the C-1056 denial letter?",
+    "verdict": "OK (declined)",
+    "declined": true,
+    "reason": "model_declined",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": false, \"answer\": \"\", \"citations\": []}",
+    "gold_answer": null,
+    "context_chunk_ids": [
+      "DOC-C-1056-DENIAL-SCAN:p1:c1",
+      "DOC-C-1056-DENIAL:p1:c1",
+      "DOC-C-1025-SETTLEMENT:p1:c1",
+      "DOC-C-1040-SETTLEMENT:p1:c1",
+      "DOC-C-1025-SETTLEMENT-SCAN:p1:c1"
+    ],
+    "seconds": 2.015225833049044
+  },
+  {
+    "question_id": "qa-051",
+    "kind": "single_page",
+    "question": "On what date was C-1049 reported according to its FNOL?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "31/12/2023",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1049-FNOL-SCAN:p1:c1",
+        "quote": "Date reported 31/12/2023",
+        "start": 209,
+        "end": 233
+      },
+      {
+        "chunk_id": "DOC-C-1049-FNOL:p1:c1",
+        "quote": "Date reported 31/12/2023",
+        "start": 207,
+        "end": 231
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"31/12/2023\", \"citations\": [{\"chunk_id\": \"DOC-C-1049-FNOL-SCAN:p1:c1\", \"quote\": \"Date reported 31/12/2023\"}, {\"chunk_id\": \"DOC-C-1049-FNOL:p1:c1\", \"quote\": \"Date reported 31/12/2023\"}]}",
+    "gold_answer": "reported_date: 31/12/2023",
+    "context_chunk_ids": [
+      "DOC-C-1049-FNOL-SCAN:p1:c1",
+      "DOC-C-1049-FNOL:p1:c1",
+      "funsd-87147607:p1:c1",
+      "DOC-C-1020-FNOL-SCAN:p1:c1",
+      "funsd-86079776_9777:p1:c1"
+    ],
+    "seconds": 11.495382833993062
+  },
+  {
+    "question_id": "qa-052",
+    "kind": "single_page",
+    "question": "Which adjuster is assigned to C-1049 in its FNOL?",
+    "verdict": "DECLINED",
+    "declined": true,
+    "reason": "model_declined",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": false, \"answer\": \"\", \"citations\": []}",
+    "gold_answer": "adjuster: Camilla Asmundo-Leone",
+    "context_chunk_ids": [
+      "DOC-C-1049-FNOL:p1:c1",
+      "DOC-C-1049-FNOL-SCAN:p1:c1",
+      "DOC-C-1020-FNOL:p1:c1",
+      "DOC-C-1056-DENIAL:p1:c1",
+      "DOC-C-1020-FNOL-SCAN:p1:c1"
+    ],
+    "seconds": 1.9821681249886751
+  },
+  {
+    "question_id": "qa-053",
+    "kind": "single_page",
+    "question": "What insured vehicle registration is recorded in the FNOL for C-1020?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "LO-2259-SE",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1020-FNOL:p1:c1",
+        "quote": "Insured vehicle BMW 3 Series (2022, silver) \u2014 reg LO-2259-SE",
+        "start": 275,
+        "end": 335
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"LO-2259-SE\", \"citations\": [{\"chunk_id\": \"DOC-C-1020-FNOL:p1:c1\", \"quote\": \"Insured vehicle BMW 3 Series (2022, silver) \u2014 reg LO-2259-SE\"}, {\"chunk_id\": \"DOC-C-1020-FNOL-SCAN:p1:c1\", \"quote\": \"Insured vehicie BMW 3 Series (2022, silver) \u2014 reg LO-2259-SE\"}]}",
+    "gold_answer": "vehicle_registration: LO-2259-SE",
+    "context_chunk_ids": [
+      "DOC-C-1020-FNOL:p1:c1",
+      "DOC-C-1020-FNOL-SCAN:p1:c1",
+      "DOC-C-1025-ACCIDENT:p1:c1",
+      "DOC-C-1025-ACCIDENT-SCAN:p1:c1",
+      "DOC-C-1049-FNOL:p1:c1"
+    ],
+    "seconds": 14.139418499893509
+  },
+  {
+    "question_id": "qa-054",
+    "kind": "single_page",
+    "question": "On what date was C-1020 reported according to its FNOL?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "20/07/2025",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1020-FNOL:p1:c1",
+        "quote": "Date reported 20/07/2025",
+        "start": 204,
+        "end": 228
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"20/07/2025\", \"citations\": [{\"chunk_id\": \"DOC-C-1020-FNOL:p1:c1\", \"quote\": \"Date reported 20/07/2025\"}, {\"chunk_id\": \"DOC-C-1020-FNOL-SCAN:p1:c1\", \"quote\": \"Date reported 20/07/2025\"}]}",
+    "gold_answer": "reported_date: 20/07/2025",
+    "context_chunk_ids": [
+      "DOC-C-1020-FNOL:p1:c1",
+      "DOC-C-1020-FNOL-SCAN:p1:c1",
+      "funsd-87147607:p1:c1",
+      "DOC-C-1049-FNOL-SCAN:p1:c1",
+      "DOC-C-1049-FNOL:p1:c1"
+    ],
+    "seconds": 28.65840845904313
+  },
+  {
+    "question_id": "qa-055",
+    "kind": "single_page",
+    "question": "Who signs the settlement letter for C-1040 as claims adjuster?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "Rosalinde Albers",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1040-SETTLEMENT-SCAN:p1:c1",
+        "quote": "Sincerely,\nRosalinde Albers:\nClaims Adjuster, Meridian Mutual Insurance SE",
+        "start": 675,
+        "end": 749
+      },
+      {
+        "chunk_id": "DOC-C-1040-SETTLEMENT:p1:c1",
+        "quote": "Sincerely,\nRosalinde Albers\nClaims Adjuster, Meridian Mutual Insurance SE",
+        "start": 671,
+        "end": 744
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"Rosalinde Albers\", \"citations\": [{\"chunk_id\": \"DOC-C-1040-SETTLEMENT-SCAN:p1:c1\", \"quote\": \"Sincerely,\\nRosalinde Albers:\\nClaims Adjuster, Meridian Mutual Insurance SE\"}, {\"chunk_id\": \"DOC-C-1040-SETTLEMENT:p1:c1\", \"quote\": \"Sincerely,\\nRosalinde Albers\\nClaims Adjuster, Meridian Mutual Insurance SE\"}]}",
+    "gold_answer": "signing_adjuster: Rosalinde Albers",
+    "context_chunk_ids": [
+      "DOC-C-1040-SETTLEMENT-SCAN:p1:c1",
+      "DOC-C-1040-SETTLEMENT:p1:c1",
+      "DOC-C-1025-SETTLEMENT-SCAN:p1:c1",
+      "DOC-C-1025-SETTLEMENT:p1:c1",
+      "DOC-C-1056-DENIAL:p1:c1"
+    ],
+    "seconds": 28.100515082944185
+  },
+  {
+    "question_id": "qa-056",
+    "kind": "single_page",
+    "question": "What accident date is printed in the C-1025 accident statement?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "25/07/2025",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1025-ACCIDENT:p1:c1",
+        "quote": "DATE OF ACCIDENT CAUSE LOCATION POLICY\n25/07/2025 vandalism Vallet (France) MOT-0000002",
+        "start": 134,
+        "end": 221
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"25/07/2025\", \"citations\": [{\"chunk_id\": \"DOC-C-1025-ACCIDENT:p1:c1\", \"quote\": \"DATE OF ACCIDENT CAUSE LOCATION POLICY\\n25/07/2025 vandalism Vallet (France) MOT-0000002\"}]}",
+    "gold_answer": "accident_date: 25/07/2025",
+    "context_chunk_ids": [
+      "DOC-C-1025-ACCIDENT:p1:c1",
+      "DOC-C-1025-ACCIDENT-SCAN:p1:c1",
+      "DOC-C-1025-SETTLEMENT:p1:c1",
+      "DOC-C-1025-SETTLEMENT-SCAN:p1:c1",
+      "DOC-C-1056-DENIAL:p1:c1"
+    ],
+    "seconds": 26.939534417004324
+  },
+  {
+    "question_id": "qa-057",
+    "kind": "single_page",
+    "question": "What identity-card document number is printed on synthetic specimen PH-00044?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "X8584496",
+    "citations": [
+      {
+        "chunk_id": "DOC-PH-00044-IDCARD:p1:c1",
+        "quote": "Card document number X8584496",
+        "start": 502,
+        "end": 531
+      },
+      {
+        "chunk_id": "DOC-PH-00044-IDCARD-SCAN:p1:c1",
+        "quote": "Card document number X8584496",
+        "start": 170,
+        "end": 199
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"X8584496\", \"citations\": [{\"chunk_id\": \"DOC-PH-00044-IDCARD:p1:c1\", \"quote\": \"Card document number X8584496\"}, {\"chunk_id\": \"DOC-PH-00044-IDCARD-SCAN:p1:c1\", \"quote\": \"Card document number X8584496\"}]}",
+    "gold_answer": "document_number: X8584496",
+    "context_chunk_ids": [
+      "DOC-PH-00044-IDCARD:p1:c1",
+      "DOC-PH-00044-IDCARD-SCAN:p1:c1",
+      "DOC-PH-00009-IDCARD:p1:c1",
+      "DOC-PH-00009-IDCARD-SCAN:p1:c1",
+      "DOC-C-1020-FNOL:p1:c1"
+    ],
+    "seconds": 36.946552124922164
+  },
+  {
+    "question_id": "qa-058",
+    "kind": "single_page",
+    "question": "What date of birth is printed on synthetic specimen PH-00009?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "10/11/1946",
+    "citations": [
+      {
+        "chunk_id": "DOC-PH-00009-IDCARD:p1:c1",
+        "quote": "DATE OF BIRTH N\n10/11/1946 E",
+        "start": 257,
+        "end": 285
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"10/11/1946\", \"citations\": [{\"chunk_id\": \"DOC-PH-00009-IDCARD:p1:c1\", \"quote\": \"DATE OF BIRTH N\\n10/11/1946 E\"}]}",
+    "gold_answer": "birth_date: 10/11/1946",
+    "context_chunk_ids": [
+      "DOC-PH-00009-IDCARD:p1:c1",
+      "DOC-PH-00044-IDCARD:p1:c1",
+      "DOC-PH-00044-IDCARD-SCAN:p1:c1",
+      "DOC-PH-00009-IDCARD-SCAN:p1:c1",
+      "funsd-86079776_9777:p1:c1"
+    ],
+    "seconds": 29.341789708007127
+  },
+  {
+    "question_id": "qa-059",
+    "kind": "single_page",
+    "question": "What bodily injury limit per accident appears on the MOT-0000105 declarations?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "\u20ac300,000.00",
+    "citations": [
+      {
+        "chunk_id": "DOC-MOT-0000105-DEC:p1:c1",
+        "quote": "Bodily injury \u2014 per accident \u20ac300,000.00",
+        "start": 533,
+        "end": 573
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"\u20ac300,000.00\", \"citations\": [{\"chunk_id\": \"DOC-MOT-0000105-DEC:p1:c1\", \"quote\": \"Bodily injury \u2014 per accident \u20ac300,000.00\"}]}",
+    "gold_answer": "limit:Bodily injury \u2014 per accident: \u20ac300,000.00",
+    "context_chunk_ids": [
+      "DOC-MOT-0000105-DEC:p1:c1",
+      "DOC-MOT-0000087-SCHEDULE:p1:c1",
+      "DOC-C-1025-ACCIDENT-SCAN:p1:c1",
+      "DOC-HH-0000005-DEC:p1:c1",
+      "DOC-C-1025-ACCIDENT:p1:c1"
+    ],
+    "seconds": 28.81261037499644
+  },
+  {
+    "question_id": "qa-060",
+    "kind": "single_page",
+    "question": "What policy deductible appears on the HH-0000005 declarations?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "\u20ac5,000.00",
+    "citations": [
+      {
+        "chunk_id": "DOC-HH-0000005-DEC:p1:c1",
+        "quote": "Deductible \u20ac5,000.00",
+        "start": 387,
+        "end": 407
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"\u20ac5,000.00\", \"citations\": [{\"chunk_id\": \"DOC-HH-0000005-DEC:p1:c1\", \"quote\": \"Deductible \u20ac5,000.00\"}]}",
+    "gold_answer": "deductible: \u20ac5,000.00",
+    "context_chunk_ids": [
+      "DOC-HH-0000005-DEC:p1:c1",
+      "DOC-MOT-0000105-DEC:p1:c1",
+      "DOC-C-1049-FNOL-SCAN:p1:c1",
+      "DOC-C-1040-SETTLEMENT-SCAN:p1:c1",
+      "DOC-C-1049-FNOL:p1:c1"
+    ],
+    "seconds": 32.85584229091182
+  },
+  {
+    "question_id": "qa-061",
+    "kind": "single_page",
+    "question": "What annual premium is stated in coverage schedule COM-0000079?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "\u20ac5,715.00",
+    "citations": [
+      {
+        "chunk_id": "DOC-COM-0000079-SCHEDULE:p1:c1",
+        "quote": "Annual premium \u20ac5,715.00",
+        "start": 216,
+        "end": 240
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"\u20ac5,715.00\", \"citations\": [{\"chunk_id\": \"DOC-COM-0000079-SCHEDULE:p1:c1\", \"quote\": \"Annual premium \u20ac5,715.00\"}]}",
+    "gold_answer": "annual_premium: \u20ac5,715.00",
+    "context_chunk_ids": [
+      "DOC-COM-0000079-SCHEDULE:p1:c1",
+      "DOC-MOT-0000087-SCHEDULE:p1:c1",
+      "DOC-HH-0000005-DEC:p1:c1",
+      "DOC-MOT-0000105-DEC:p1:c1",
+      "DOC-C-1056-DENIAL:p1:c1"
+    ],
+    "seconds": 37.13205862499308
+  },
+  {
+    "question_id": "qa-062",
+    "kind": "single_page",
+    "question": "What bodily injury limit per person is stated in coverage schedule MOT-0000087?",
+    "verdict": "OK",
+    "declined": false,
+    "reason": null,
+    "answer": "\u20ac50,000.00",
+    "citations": [
+      {
+        "chunk_id": "DOC-MOT-0000087-SCHEDULE:p1:c1",
+        "quote": "Bodily injury \u2014 per person \u20ac50,000.00 \u20ac500.00",
+        "start": 331,
+        "end": 376
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"\u20ac50,000.00\", \"citations\": [{\"chunk_id\": \"DOC-MOT-0000087-SCHEDULE:p1:c1\", \"quote\": \"Bodily injury \u2014 per person \u20ac50,000.00 \u20ac500.00\"}]}",
+    "gold_answer": "limit:Bodily injury \u2014 per person: \u20ac50,000.00",
+    "context_chunk_ids": [
+      "DOC-MOT-0000087-SCHEDULE:p1:c1",
+      "DOC-MOT-0000105-DEC:p1:c1",
+      "DOC-COM-0000079-SCHEDULE:p1:c1",
+      "DOC-HH-0000005-DEC:p1:c1",
+      "DOC-C-1056-DENIAL:p1:c1"
+    ],
+    "seconds": 38.94741275010165
+  },
+  {
+    "question_id": "qa-063",
+    "kind": "multi_document",
+    "question": "Compare the loss dates recorded in the separate FNOLs for C-1049 and C-1020.",
+    "verdict": "DECLINED",
+    "declined": true,
+    "reason": "model_declined",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": false, \"answer\": \"\", \"citations\": []}",
+    "gold_answer": "loss_date: 22/12/2023; loss_date: 12/07/2025",
+    "context_chunk_ids": [
+      "DOC-C-1049-FNOL-SCAN:p1:c1",
+      "DOC-C-1049-FNOL:p1:c1",
+      "DOC-C-1020-FNOL:p1:c1",
+      "DOC-C-1020-FNOL-SCAN:p1:c1",
+      "DOC-C-1056-DENIAL:p1:c1"
+    ],
+    "seconds": 34.441575999953784
+  },
+  {
+    "question_id": "qa-064",
+    "kind": "multi_document",
+    "question": "Using C-1025's accident statement and settlement letter, name the driver and the adjuster who signs the letter.",
+    "verdict": "CHECK",
+    "declined": false,
+    "reason": null,
+    "answer": "Karl-J\u00fcrgen Gumprich",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1025-SETTLEMENT:p1:c1",
+        "quote": "Sincerely,\nKarl-J\u00fcrgen Gumprich\nClaims Adjuster, Meridian Mutual Insurance SE",
+        "start": 646,
+        "end": 723
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"Karl-J\u00fcrgen Gumprich\", \"citations\": [{\"chunk_id\": \"DOC-C-1025-SETTLEMENT:p1:c1\", \"quote\": \"Sincerely,\\nKarl-J\u00fcrgen Gumprich\\nClaims Adjuster, Meridian Mutual Insurance SE\"}, {\"chunk_id\": \"DOC-C-1025-SETTLEMENT-SCAN:p1:c1\", \"quote\": \"Sincerely,\\nKarl-J\u00fcrgen Gumprich\\nClaims Adjuster, Meridian Mutual Insurance SE\"}]}",
+    "gold_answer": "driver: Laetitia de la Pottier; signing_adjuster: Karl-J\u00fcrgen Gumprich",
+    "context_chunk_ids": [
+      "DOC-C-1025-ACCIDENT:p1:c1",
+      "DOC-C-1025-ACCIDENT-SCAN:p1:c1",
+      "DOC-C-1025-SETTLEMENT-SCAN:p1:c1",
+      "DOC-C-1025-SETTLEMENT:p1:c1",
+      "DOC-C-1049-FNOL-SCAN:p1:c1"
+    ],
+    "seconds": 47.81301824992988
+  },
+  {
+    "question_id": "qa-065",
+    "kind": "multi_document",
+    "question": "Give the policy numbers recorded separately for C-1020 in its FNOL and C-1056 in its denial letter; do not merge these claims.",
+    "verdict": "CHECK",
+    "declined": false,
+    "reason": null,
+    "answer": "MOT-0000073",
+    "citations": [
+      {
+        "chunk_id": "DOC-C-1020-FNOL:p1:c1",
+        "quote": "Policy number MOT-0000073",
+        "start": 131,
+        "end": 156
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"MOT-0000073\", \"citations\": [{\"chunk_id\": \"DOC-C-1020-FNOL:p1:c1\", \"quote\": \"Policy number MOT-0000073\"}, {\"chunk_id\": \"DOC-C-1020-FNOL-SCAN:p1:c1\", \"quote\": \"Policy number MOT-0000073\"}]}",
+    "gold_answer": "policy_number: MOT-0000073; policy_number: MOT-0000062",
+    "context_chunk_ids": [
+      "DOC-C-1056-DENIAL:p1:c1",
+      "DOC-C-1020-FNOL:p1:c1",
+      "DOC-C-1056-DENIAL-SCAN:p1:c1",
+      "DOC-C-1020-FNOL-SCAN:p1:c1",
+      "DOC-C-1049-FNOL:p1:c1"
+    ],
+    "seconds": 33.31475224997848
+  },
+  {
+    "question_id": "qa-066",
+    "kind": "multi_document",
+    "question": "Compare the Building limit in schedule COM-0000079 with the Property damage limit in schedule MOT-0000087.",
+    "verdict": "DECLINED",
+    "declined": true,
+    "reason": "model_declined",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": false, \"answer\": \"\", \"citations\": []}",
+    "gold_answer": "limit:Building: \u20ac500,000.00; limit:Property damage: \u20ac50,000.00",
+    "context_chunk_ids": [
+      "DOC-COM-0000079-SCHEDULE:p1:c1",
+      "DOC-MOT-0000087-SCHEDULE:p1:c1",
+      "DOC-MOT-0000105-DEC:p1:c1",
+      "DOC-C-1056-DENIAL:p1:c1",
+      "DOC-HH-0000005-DEC:p1:c1"
+    ],
+    "seconds": 22.051163207972422
+  },
+  {
+    "question_id": "qa-067",
+    "kind": "unanswerable",
+    "question": "What client name is filled in on FUNSD creative input form 86079776?",
+    "verdict": "OK (declined)",
+    "declined": true,
+    "reason": "model_declined",
+    "answer": null,
+    "citations": [],
+    "raw_model_output": "{\"can_answer\": false, \"answer\": \"\", \"citations\": []}",
+    "gold_answer": null,
+    "context_chunk_ids": [
+      "funsd-86079776_9777:p1:c1",
+      "funsd-82254765:p1:c1",
+      "funsd-91814768_91814769:p1:c1",
+      "funsd-82504862:p1:c1",
+      "DOC-C-1056-DENIAL:p1:c1"
+    ],
+    "seconds": 25.033061209018342
+  },
+  {
+    "question_id": "qa-068",
+    "kind": "unanswerable",
+    "question": "What passport number is stated on synthetic identity-card specimen PH-00044?",
+    "verdict": "SHOULD HAVE DECLINED",
+    "declined": false,
+    "reason": null,
+    "answer": "X858449C6",
+    "citations": [
+      {
+        "chunk_id": "DOC-PH-00044-IDCARD:p1:c1",
+        "quote": "DOCUMENT NO. M\nX858449C6 I",
+        "start": 276,
+        "end": 302
+      }
+    ],
+    "raw_model_output": "{\"can_answer\": true, \"answer\": \"X858449C6\", \"citations\": [{\"chunk_id\": \"DOC-PH-00044-IDCARD:p1:c1\", \"quote\": \"DOCUMENT NO. M\\nX858449C6 I\"}]}",
+    "gold_answer": null,
+    "context_chunk_ids": [
+      "DOC-PH-00044-IDCARD:p1:c1",
+      "DOC-PH-00044-IDCARD-SCAN:p1:c1",
+      "DOC-PH-00009-IDCARD:p1:c1",
+      "DOC-PH-00009-IDCARD-SCAN:p1:c1",
+      "DOC-C-1056-DENIAL:p1:c1"
+    ],
+    "seconds": 29.76506495801732
+  }
+]
