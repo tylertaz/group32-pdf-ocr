@@ -4,6 +4,36 @@ Phase 1 prepares PDFs and scanned forms for information extraction and
 source-grounded question answering. The parser routes pages to native text
 extraction or Tesseract OCR and produces page records and source-linked chunks.
 
+## Repository layout
+
+The repository is organized into code, data, and evaluations.
+
+**Code**
+- `src/` holds the library code for every phase:
+  - Phase 1 parsing and page routing: `parsing.py`, `routing.py`, `preprocessing.py`
+  - Phase 2 extraction: `src/extraction/`
+  - Phase 3 knowledge graph: `src/kg/`
+  - Phase 4 retrieval and answering: `src/retrieval/`
+  - The web demo: `src/app/`
+- `scripts/` holds the command-line entry points for each phase.
+- `tests/` holds unit and integration tests.
+- `config/` holds the ontology, the router model, prompts and frozen settings.
+
+**Data**
+- `data/selection/` holds the document selection and the frozen development and test splits.
+- `data/handoff/` explains how to restore the Phase 1 output that later phases read.
+- `handoff/phase2/` holds the 457 validated triplets loaded into the knowledge graph.
+- The raw PDFs are not committed. `scripts/prepare_data.py` downloads them into `data/raw/` (see [Datasets](#datasets)).
+
+**Evaluations**
+- `reports/` holds every evaluation result as JSON or Markdown tables:
+  - parsing and OCR
+  - router
+  - extraction (dev and test)
+  - knowledge-graph verification
+  - retrieval and answering (dev and test)
+- `docs/` holds the phase reports that explain those results.
+
 ## Quick start
 
 Install Python 3 and Tesseract first. On macOS, use `brew install tesseract`.
@@ -113,6 +143,36 @@ caffeinate -i .venv/bin/python scripts/run_phase2_llm.py --split test --frozen \
 - Results are reported per dataset and never pooled: Strata is synthetic, MassMutual is one
   real proposal (development only), and FUNSD is a non-insurance control.
 - Records are joined across documents only through printed claim and policy numbers, never by name.
+
+## Phase 3: knowledge graph
+
+Branch: `tyler/phase3-kg` (owner: Tyler). Phase 3 loads the Phase 2 triplets into a Neo4j knowledge graph. Every fact in the graph links back to its supporting text and source document. Phase 4 uses the graph for retrieval.
+
+### Pipeline
+
+1. **Plan** (`src/kg/contract.py`). This step checks each triplet against the Phase 3 input contract (`docs/phase3_input_contract.md`) and builds the import plan offline.
+2. **Load** (`src/kg/loader.py`). This step creates constraints and indexes, then merges the documents, entities, facts and evidence into Neo4j.
+3. **Verify** (`src/kg/verify.py`). Using read-only transactions, this step checks that every expected node, property, link and citation is in the database.
+4. **Query** (`src/kg/queries.py`). This step finds the source text for a claim or policy field, or the facts connected to a retrieved chunk.
+
+### Results
+
+The final Phase 2 file has 457 triplets, and all 457 were accepted, with none flagged. Loaded into a fresh Neo4j 5.26 instance, they gave 1,273 nodes and 2,027 relationships. Read-only verification found no differences, no facts without a source and no orphan nodes.
+
+The graph covers 50 source documents and 395 entities. They support 371 distinct facts backed by 457 pieces of evidence. Details are in `docs/phase3_handoff.md` and `reports/phase3_corpus.json`.
+
+### Run
+
+```sh
+.venv/bin/python -m pip install -r requirements-kg.txt
+# Set NEO4J_URI, NEO4J_USER, NEO4J_PASSWORD (and NEO4J_DATABASE if needed) locally; never commit them.
+.venv/bin/python scripts/kg_cli.py plan handoff/phase2/triplets_validated.jsonl
+.venv/bin/python scripts/kg_cli.py load handoff/phase2/triplets_validated.jsonl
+.venv/bin/python scripts/kg_cli.py verify handoff/phase2/triplets_validated.jsonl --report /tmp/phase3_verify.json
+# Example lookups
+.venv/bin/python scripts/kg_cli.py cite C-1047 --predicate has_field --field paid_to_date --split development
+.venv/bin/python scripts/kg_cli.py counts
+```
 
 ## Phase 4: retrieval and cited question answering
 
