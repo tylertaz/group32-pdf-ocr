@@ -1,0 +1,64 @@
+{
+  "data": "SYNTHETIC FIXTURE - not a result on the team corpus",
+  "input": "tests/fixtures/phase3_SYNTHETIC_triplets.jsonl",
+  "contract_version": "0.1-proposed",
+  "summary": {
+    "records_seen": 15,
+    "records_accepted": 13,
+    "records_flagged": 2,
+    "flagged_by_reason": {
+      "missing_provenance": 2
+    },
+    "documents": 4,
+    "entities": 13,
+    "entities_by_identity_basis": {
+      "identifier": 3,
+      "value": 4,
+      "document_local": 3,
+      "redacted": 2,
+      "ambiguous": 1
+    },
+    "facts": 11,
+    "evidence": 13
+  },
+  "flagged": [
+    {
+      "record_index": 13,
+      "triplet_id": "fx-14",
+      "reasons": [
+        "missing_provenance:document_id,page,supporting_text"
+      ]
+    },
+    {
+      "record_index": 14,
+      "triplet_id": "fx-15",
+      "reasons": [
+        "missing_provenance:page,supporting_text"
+      ]
+    }
+  ],
+  "graph_counts_after_load": {
+    "node:Claim": 2,
+    "node:Coverage": 1,
+    "node:Date": 3,
+    "node:Document": 4,
+    "node:Entity": 13,
+    "node:Evidence": 13,
+    "node:Fact": 11,
+    "node:Identifier": 2,
+    "node:Money": 1,
+    "node:Person": 2,
+    "node:Policy": 2,
+    "nodes": 41,
+    "rel:FROM_DOCUMENT": 13,
+    "rel:HAS_FIELD": 7,
+    "rel:LIMIT": 1,
+    "rel:OBJECT": 11,
+    "rel:PROVIDES_COVERAGE": 1,
+    "rel:SUBJECT": 11,
+    "rel:SUPPORTED_BY": 13,
+    "rel:UNDER_POLICY": 2,
+    "relationships": 59
+  },
+  "untraceable_facts": []
+}
