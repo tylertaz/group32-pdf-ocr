@@ -1,8 +1,77 @@
 # Group 32 — Insurance Document Parsing and Grounded QA
 
-Phase 1 prepares PDFs and scanned forms for information extraction and
-source-grounded question answering. The parser routes pages to native text
-extraction or Tesseract OCR and produces page records and source-linked chunks.
+CSE 573, Fall 2026, Group 32, Project 14 (PDF/OCR processing).
+
+This project turns insurance PDFs and scanned forms into answers that cite their
+source. It runs in four phases:
+
+1. **Parse.** Route each page to native text extraction (pdfplumber) or Tesseract OCR,
+   then split it into source-linked chunks.
+2. **Extract.** Turn the chunks into evidence-grounded (subject, predicate, object)
+   triplets with a regex + spaCy baseline and local LLMs, then keep only triplets
+   whose evidence appears in the text.
+3. **Build the graph.** Load the triplets into a Neo4j knowledge graph in which every
+   fact links back to its evidence and source document.
+4. **Answer.** Retrieve passages with BM25, semantic and graph search, answer with a
+   local LLM, and keep an answer only if its quote and numbers appear in a cited
+   passage. Otherwise the system declines.
+
+All four phases are merged into `main`. The branches named below are kept for history.
+
+## Team
+
+| Phase | Owner | Merged from |
+| --- | --- | --- |
+| 1. Data preparation, parsing and OCR | Aarav Shah | `aarav/data-inventory` (PRs #1, #2) |
+| 2. Entity and relation extraction | Prakruti Dangi | `phase2-extraction` (PR #3) |
+| 3. Knowledge graph | Tyler Sheets | `tyler/phase3-kg` (PR #4) |
+| 4. Retrieval, cited answers and web demo | Jayati Ghori | `jayati/phase4-retrieval` (PR #5) |
+
+## Results at a glance
+
+The Phase 1, 2 and 4 numbers come from the sealed test split, which was run once with
+frozen settings. The Phase 3 numbers cover the whole graph. The committed files in
+`reports/` are the official results.
+
+| Phase | Result | Details |
+| --- | --- | --- |
+| 1. Parsing | The page router reaches 24.57% CER and 35.77% WER on 26 test pages, against 29.17% / 41.00% for OCR only | [docs/phase1_report.md](docs/phase1_report.md) |
+| 2. Extraction | The rules baseline reaches 0.775 relaxed triplet F1 on Strata. No LLM method beat it significantly (best hybrid +0.008, Holm p = 1.0) | [docs/phase2_report.md](docs/phase2_report.md) |
+| 3. Knowledge graph | All 457 triplets were loaded as 1,273 nodes and 2,027 relationships. Verification found no differences and no facts without a source | [docs/phase3_handoff.md](docs/phase3_handoff.md) |
+| 4. Retrieval and QA | Hybrid + graph retrieval reaches Recall@5 1.000 and MRR 0.924. 20 of 33 answerable questions were answered correctly and 6 of 7 unanswerable ones were declined | [docs/phase4_handoff.md](docs/phase4_handoff.md) |
+
+## How to reproduce
+
+The command examples below were written on macOS. On Windows, use
+`.venv\Scripts\python` instead of `.venv/bin/python`, install Tesseract and Ollama from
+their own installers, and skip `caffeinate` (it only keeps a Mac awake). On Windows, also
+set `PYTHONUTF8=1` before running the tests.
+
+- **Tests only.** No data, database or model is needed:
+  `python -m unittest discover -s tests`. Tests that need Neo4j, Tesseract or the
+  Phase 1 output are skipped when those are missing.
+- **Phase 1** needs Python 3 and Tesseract, and downloads its data with
+  `scripts/prepare_data.py` (see [Phase 1](#phase-1-data-preparation-parsing-and-ocr)).
+- **Phases 2 and 4** read the Phase 1 handoff, which is not committed because it holds
+  the reference answers. Ask the team for `group32-phase1-handoff.zip` and check it
+  against the SHA-256 in [data/handoff/README.md](data/handoff/README.md). Phase 2 reads
+  it from `data/handoff/phase1/`. Phase 4 reads it from `data/processed/phase1/` and the
+  triplets from `data/processed/phase2/triplets_validated.jsonl` (copy them from
+  `handoff/phase2/`). `python scripts/check_phase4_inputs.py` checks that everything is in place.
+- **Phases 2 and 4** need [Ollama](https://ollama.com) with `qwen2.5:7b-instruct`
+  (Phase 2 also uses `mistral:7b-instruct`).
+- **Phases 3 and 4** need Neo4j 5.26. One way to start it is with Docker:
+
+  ```sh
+  docker run -d --name kg-neo4j \
+    -e NEO4J_AUTH=neo4j/<your-password> \
+    -p 7474:7474 -p 7687:7687 \
+    neo4j:5.26-community
+  export NEO4J_URI=bolt://localhost:7687 NEO4J_USER=neo4j
+  export NEO4J_PASSWORD='<your-password>'   # at least 8 characters; never commit it
+  ```
+
+  Then load the graph with the [Phase 3](#phase-3-knowledge-graph) commands before running Phase 4.
 
 ## Repository layout
 
@@ -34,7 +103,13 @@ The repository is organized into code, data, and evaluations.
   - retrieval and answering (dev and test)
 - `docs/` holds the phase reports that explain those results.
 
-## Quick start
+## Phase 1: data preparation, parsing and OCR
+
+Owner: Aarav. Merged from `aarav/data-inventory` (PRs #1, #2). Phase 1 prepares PDFs
+and scanned forms for extraction and question answering. The parser routes each page to
+native text extraction or Tesseract OCR and produces page records and source-linked chunks.
+
+### Quick start
 
 Install Python 3 and Tesseract first. On macOS, use `brew install tesseract`.
 
@@ -51,7 +126,7 @@ The parser runs the pilot selection by default and writes `pages.jsonl`,
 Use `--selection` and `--output-root` to run a different selection in its own
 directory.
 
-## Datasets
+### Datasets
 
 - [Strata](https://huggingface.co/datasets/NikolaiSachok/strata-insurance-corpus)
   provides synthetic insurance policies and claims.
@@ -62,7 +137,7 @@ directory.
 Keep evaluation references under `data/reference/` separate from extraction,
 graph construction, and retrieval inputs.
 
-## Results and handoff
+### Results and handoff
 
 - [Phase 1 report](docs/phase1_report.md) covers the datasets, parser comparisons,
   and held-out results.
@@ -72,7 +147,7 @@ graph construction, and retrieval inputs.
 
 ## Phase 2: entity and relation extraction
 
-Branch: `phase2-extraction` (owner: Prakruti). Phase 2 turns the Phase 1 chunks into
+Owner: Prakruti. Merged from `phase2-extraction` (PR #3). Phase 2 turns the Phase 1 chunks into
 evidence-grounded triplets for the Phase 3 knowledge graph. Extraction reads only the
 parser text in `ingestion/chunks.jsonl`. The Phase 1 references are used only for scoring
 and for development-only prompt design.
@@ -88,7 +163,7 @@ and for development-only prompt design.
 | Final triplets for Phase 3 | **published**: `handoff/phase2/triplets_validated.jsonl` from the frozen baseline (rules beat the LLMs on dev for every dataset) |
 | Sealed test evaluation | done once, 2026-11-26: `reports/phase2_test.json`, `reports/phase2_test_tables.md`. Criterion (ii) not met |
 | Report | `docs/phase2_report.md` |
-| Human audit and Cohen's kappa | sheets in `reports/audit/`; labels pending |
+| Human audit and Cohen's kappa | not completed: the sampled sheets are in `reports/audit/` and the scoring scripts are `scripts/score_audit.py` and `scripts/cohen_kappa.py`, but the sheets were not labeled, so no audit results are reported |
 
 Progress checklist: `docs/phase2_progress.md`.
 
@@ -146,7 +221,7 @@ caffeinate -i .venv/bin/python scripts/run_phase2_llm.py --split test --frozen \
 
 ## Phase 3: knowledge graph
 
-Branch: `tyler/phase3-kg` (owner: Tyler). Phase 3 loads the Phase 2 triplets into a Neo4j knowledge graph. Every fact in the graph links back to its supporting text and source document. Phase 4 uses the graph for retrieval.
+Owner: Tyler. Merged from `tyler/phase3-kg` (PR #4). Phase 3 loads the Phase 2 triplets into a Neo4j knowledge graph. Every fact in the graph links back to its supporting text and source document. Phase 4 uses the graph for retrieval.
 
 ### Pipeline
 
@@ -168,7 +243,7 @@ The graph covers 50 source documents and 395 entities. They support 371 distinct
 # Set NEO4J_URI, NEO4J_USER, NEO4J_PASSWORD (and NEO4J_DATABASE if needed) locally; never commit them.
 .venv/bin/python scripts/kg_cli.py plan handoff/phase2/triplets_validated.jsonl
 .venv/bin/python scripts/kg_cli.py load handoff/phase2/triplets_validated.jsonl
-.venv/bin/python scripts/kg_cli.py verify handoff/phase2/triplets_validated.jsonl --report /tmp/phase3_verify.json
+.venv/bin/python scripts/kg_cli.py verify handoff/phase2/triplets_validated.jsonl --report tmp/phase3_verify.json
 # Example lookups
 .venv/bin/python scripts/kg_cli.py cite C-1047 --predicate has_field --field paid_to_date --split development
 .venv/bin/python scripts/kg_cli.py counts
@@ -176,7 +251,7 @@ The graph covers 50 source documents and 395 entities. They support 371 distinct
 
 ## Phase 4: retrieval and cited question answering
 
-Branch: `jayati/phase4-retrieval` (owner: Jayati). Phase 4 answers questions about the documents. It finds the best passages with BM25, semantic and knowledge-graph search, asks a local model to answer from those passages only, and checks the answer before showing it. When the documents do not support an answer, it declines. Retrieval reads the Phase 1 chunks and the Phase 3 Neo4j graph. The Phase 1 references are used only for scoring.
+Owner: Jayati. Merged from `jayati/phase4-retrieval` (PR #5). Phase 4 answers questions about the documents. It finds the best passages with BM25, semantic and knowledge-graph search, asks a local model to answer from those passages only, and checks the answer before showing it. When the documents do not support an answer, it declines. Retrieval reads the Phase 1 chunks and the Phase 3 Neo4j graph. The Phase 1 references are used only for scoring.
 
 ### Status
 
@@ -203,7 +278,7 @@ Branch: `jayati/phase4-retrieval` (owner: Jayati). Phase 4 answers questions abo
 conda create -n phase4 python=3.12 -y && conda activate phase4
 pip install -r requirements-phase4.txt
 brew services start ollama && ollama pull qwen2.5:7b-instruct
-docker start kg-neo4j          # Neo4j 5.26 from Phase 3, wait about 30 seconds
+docker start kg-neo4j          # container from "How to reproduce", loaded in Phase 3; wait about 30 seconds
 export NEO4J_URI=bolt://localhost:7687 NEO4J_USER=neo4j
 export NEO4J_PASSWORD='your-own-password'   # never commit it
 ```
